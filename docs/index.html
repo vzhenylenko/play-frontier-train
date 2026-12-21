@@ -536,9 +536,9 @@ html:has(#atlas[open]){overflow:hidden}
 .yard .practice .caseN{font:600 13px/1.3 var(--mono)}
 .yard .practice .caseOut{font-size:12px;line-height:1.25}
 .yard .practice .case.blank[aria-pressed=true]{--lamp:var(--accent)}
-.yard .practice .condition-editor{max-width:100%;vertical-align:middle}
-.yard .practice #condition{min-width:0}
-.yard .practice .examples{flex-shrink:0}
+.yard .condition-editor{max-width:100%;vertical-align:middle}
+.yard #condition{min-width:0}
+.yard .examples{flex-shrink:0}
 .yard .practice .repairs{display:flex;flex-wrap:wrap;gap:9px;padding:10px 18px 4px}
 .yard .practice .repairs button{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font:600 14px/1.4 var(--mono);max-width:100%}
 .yard .practice .repairs [aria-pressed=true]{border-color:var(--accent);background:var(--edit);color:var(--accent)}
@@ -555,11 +555,263 @@ html:has(#atlas[open]){overflow:hidden}
  .yard .practice .repairs button{min-height:42px;padding:6px 9px}
  .yard .practice .caseN,.yard .practice .caseOut{font-size:11px}
 }
+
+.yard .risk-head,.yard .reference-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.yard .risk-head{justify-content:space-between}
+.yard .risk-head .mini{margin:0}
+.yard #flow-guide{padding:5px 8px;min-height:32px;color:var(--accent);font-size:13px}
+.yard #lesson-help{color:var(--accent)}
+@media(pointer:coarse){.yard #flow-guide{min-height:44px}}
+
+/* Travel guide uses the lesson palette, typefaces and native button styles. */
+#travel-guide {
+  --guide-blue:#9acbff;
+  --wire:var(--good);
+  --span:44px;
+  width:min(100%,1024px);
+  margin:18px auto;
+  border:1px solid var(--edge);
+  box-shadow:0 3px var(--ink),0 0 0 2px var(--ink);
+  border-radius:3px;
+  background:var(--well);
+  container-type:inline-size;
+  overflow-wrap:anywhere;
+}
+#travel-guide * { min-width:0 }
+#travel-guide button { white-space:normal }
+#travel-guide .guide-top,
+#travel-guide .guide-bottom,
+#travel-guide .guide-stripe {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 16px;
+}
+#travel-guide .guide-top { padding:14px 24px;background:var(--panel) }
+#travel-guide .guide-top strong { font:400 44px/.95 var(--face) }
+#travel-guide .guide-tabs {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:var(--panel);
+  border-top:1px solid var(--edge);
+}
+#travel-guide .guide-tabs button {
+  border:0;
+  border-radius:0;
+  padding:12px 8px;
+  box-shadow:inset 0 -1px var(--edge);
+  color:var(--dim);
+  background:transparent;
+}
+#travel-guide .guide-tabs button[aria-current] {
+  color:var(--accent);
+  background:var(--well);
+  box-shadow:inset 0 -3px var(--accent);
+}
+#travel-guide .guide-tabs button:focus-visible,
+#travel-guide .guide-lines button:focus-visible { outline-offset:-3px }
+#travel-guide .guide-content { padding:20px 24px }
+#travel-guide h2 { font-size:clamp(32px,4.3cqw,40px) }
+#travel-guide h2:first-child { margin-top:0 }
+#travel-guide p { max-width:84ch }
+#travel-guide .guide-detail { margin-top:12px;color:var(--dim);font-size:15px }
+#travel-guide .guide-bottom {
+  margin-top:20px;
+  padding-top:16px;
+  border-top:1px solid var(--edge);
+  color:var(--dim);
+  font:14px/1.4 var(--mono);
+}
+#travel-guide .guide-bottom button,
+#travel-guide .guide-samples [aria-pressed=true] {
+  background:var(--accent);
+  color:var(--ink);
+  border-color:#ffe3a3;
+}
+#travel-guide .guide-anatomy {
+  display:grid;
+  grid-template-columns:minmax(310px,1fr) 1fr;
+  margin-top:16px;
+  border:1px solid var(--edge);
+  background:var(--ink);
+}
+#travel-guide .guide-lines { padding:14px 0 }
+#travel-guide .guide-lines .mini { padding:0 16px 9px;color:var(--dim) }
+#travel-guide .guide-lines button {
+  display:block;
+  width:100%;
+  border:0;
+  border-radius:0;
+  border-left:3px solid transparent;
+  box-shadow:none;
+  background:transparent;
+  font:15px/1.5 var(--mono);
+  white-space:pre-wrap;
+  text-align:left;
+  padding:4px 9px 4px 13px;
+}
+#travel-guide .guide-lines button:hover { background:var(--panel) }
+#travel-guide .guide-lines [aria-pressed=true] {
+  background:var(--edit);
+  border-left-color:var(--accent);
+}
+#travel-guide .guide-meaning {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  padding:18px;
+  background:var(--panel);
+  border-left:1px solid var(--edge);
+}
+#travel-guide .guide-diagram { margin-top:20px }
+#travel-guide .reasoning { --wire:var(--guide-blue) }
+#travel-guide .guide-stripe { margin-bottom:8px;gap:5px 12px }
+#travel-guide .guide-stripe strong {
+  font:700 13px/1.4 var(--mono);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--wire);
+}
+#travel-guide .guide-stripe span,
+#travel-guide .guide-path span {
+  font:13px/1.35 var(--mono);
+  color:var(--dim);
+}
+#travel-guide .guide-path {
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:var(--span);
+  margin:0;
+  padding:0;
+}
+#travel-guide .guide-path li {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  background:var(--panel);
+  border:1px solid var(--edge);
+  padding:12px 14px;
+}
+#travel-guide .guide-path code {
+  font:600 15px/1.4 var(--mono);
+  color:var(--text);
+  background:transparent;
+}
+#travel-guide .guide-path li:last-child { border-color:var(--wire) }
+#travel-guide .guide-path li:last-child code { color:var(--wire) }
+#travel-guide .guide-path li + li::before,
+#travel-guide .guide-path li + li::after {
+  content:"";
+  position:absolute;
+  top:calc(50% - 1px);
+  left:calc(7px - var(--span));
+  width:calc(var(--span) - 14px);
+  border-top:2px solid var(--wire);
+}
+#travel-guide .reasoning .guide-path li + li::before { border-top-style:dashed }
+#travel-guide .guide-path li + li::after {
+  width:9px;
+  height:9px;
+  border-right:2px solid var(--wire);
+  left:-17px;
+  top:calc(50% - 4.5px);
+  transform:rotate(45deg);
+}
+#travel-guide .guide-picker {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:8px;
+  margin-bottom:20px;
+}
+#travel-guide .guide-picker button { font:20px/1 var(--mono);min-width:44px }
+#travel-guide select {
+  width:100%;
+  background:var(--raised);
+  color:var(--text);
+  border:1px solid #607998;
+  border-radius:2px;
+  padding:9px;
+  font:600 16px/1.4 var(--body);
+}
+#travel-guide select:focus-visible { outline:3px solid var(--accent);outline-offset:3px }
+#travel-guide .guide-samples { display:flex;gap:8px;flex-wrap:wrap;margin-top:16px }
+#travel-guide .guide-samples button { font:600 14px/1.3 var(--mono) }
+#travel-guide .guide-note {
+  margin-top:18px;
+  padding:13px 16px;
+  background:var(--panel);
+  border-left:3px solid var(--accent);
+}
+#travel-guide .guide-note strong { display:block;margin-bottom:4px;color:var(--accent);font:600 15px/1.45 var(--mono) }
+#travel-guide details { margin-top:18px }
+#travel-guide summary { color:var(--accent);font-weight:bold;line-height:1.4;padding:5px 0 }
+#travel-guide dl {
+  display:grid;
+  grid-template-columns:minmax(115px,auto) 1fr;
+  gap:10px 18px;
+  margin:10px 0 0;
+  background:var(--panel);
+  padding:16px;
+}
+#travel-guide dt { color:var(--good);font:600 14px/1.6 var(--mono) }
+#travel-guide dd { margin:0;font-size:15px }
+
+@container (max-width:660px) {
+  #travel-guide .guide-content { padding:16px }
+  #travel-guide .guide-top { padding:14px 16px }
+  #travel-guide .guide-anatomy { grid-template-columns:1fr }
+  #travel-guide .guide-meaning { border-left:none;border-top:1px solid var(--edge);padding:15px }
+  #travel-guide .guide-path { grid-template-columns:1fr;gap:30px }
+  #travel-guide .guide-path li {
+    display:grid;
+    align-items:center;
+    grid-template-columns:1fr 1.2fr;
+    gap:9px;
+    padding:10px 12px;
+  }
+  #travel-guide .guide-path li + li::before {
+    border:none;
+    border-left:2px solid var(--wire);
+    height:20px;
+    width:0;
+    left:33px;
+    top:-26px;
+  }
+  #travel-guide .reasoning .guide-path li + li::before { border-left-style:dashed }
+  #travel-guide .guide-path li + li::after { left:29.5px;top:-16px;transform:rotate(135deg) }
+  #travel-guide .guide-bottom span { flex:1 1 152px }
+}
+@container (max-width:430px) {
+  #travel-guide .guide-top { padding:12px 10px;gap:8px }
+  #travel-guide .guide-top strong { font-size:34px }
+  #travel-guide .guide-top button { font-size:13px;padding:7px }
+  #travel-guide .guide-tabs button { padding:9px 2px;font-size:12px }
+  #travel-guide .guide-content { padding:14px 11px }
+  #travel-guide .guide-lines button { font-size:13px;padding-inline:7px }
+  #travel-guide .guide-picker { gap:6px }
+  #travel-guide .guide-picker button { padding-inline:6px }
+  #travel-guide select { padding-inline:4px }
+  #travel-guide .guide-path span,
+  #travel-guide .guide-stripe span { font-size:12px }
+  #travel-guide .guide-path code { font-size:14px }
+  #travel-guide .guide-samples button { padding:8px }
+  #travel-guide dl { grid-template-columns:1fr;gap:4px }
+  #travel-guide dd + dt { margin-top:7px }
+}
+@media (pointer:coarse) {
+  #travel-guide button,#travel-guide summary,#travel-guide select { min-height:44px }
+}
 </style>
 </head>
 <body>
 <div class="yard">
  <main class="station">
+  <section id="travel-guide" aria-label="Travel guide" hidden></section>
   <header class="navbar">
    <div class="brand">
     <svg viewBox="0 0 40 24" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges">
@@ -573,7 +825,7 @@ html:has(#atlas[open]){overflow:hidden}
      <path d="M2 6 9 3l6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"/>
     </svg><span>Route map</span>
    </button>
-   <button class="mapOpen" id="guide" aria-label="Field guide"><span>Field guide</span></button>
+   <button class="mapOpen" id="guide" aria-label="Travel guide" disabled><span>Travel guide</span></button>
   </header>
   <div class="scene">
     <canvas width="600" height="88" aria-hidden="true"></canvas>
@@ -591,7 +843,10 @@ html:has(#atlas[open]){overflow:hidden}
       <p id="brief"></p>
      </div>
      <div class="risk">
-      <div class="mini"><i data-icon="risk"></i>Risk diagram</div>
+      <div class="risk-head">
+       <div class="mini"><i data-icon="risk"></i>Test cases</div>
+       <button id="flow-guide">See data flow →</button>
+      </div>
       <div class="risks"></div>
       <p class="caption" id="case-caption">Choose a departure to inspect the boundary.</p>
      </div>
@@ -647,7 +902,10 @@ html:has(#atlas[open]){overflow:hidden}
    <span id="destination"></span>
    <button id="next-station">Next →</button>
   </nav>
-  <footer hidden><button class="about" id="source">View source files</button><span class="caption" id="verdict"></span></footer>
+  <footer hidden><div class="reference-links">
+    <button class="about" id="source">View source files</button>
+    <button id="lesson-help">Lesson help</button>
+  </div><span class="caption" id="verdict"></span></footer>
   <dialog class="info" aria-labelledby="dialog-title">
    <div class="dialogHead"><h2 id="dialog-title"></h2><button id="close" aria-label="Close">✕</button></div>
    <div class="dialogBody"></div>
@@ -1272,46 +1530,62 @@ function drawRailway(modal){
     box(x,y-1,1,3,ink);
   }
 
-  // Red locomotive, lit windows and paired driving wheels, as in Signal Box.
-  const engine=document.createElement('canvas');
-  engine.width=56;
-  engine.height=32;
-  const cab=engine.getContext('2d');
-  function paint(x,y,w,h,color){
-    cab.fillStyle=color;
-    cab.fillRect(x-78,y-44,w,h);
-  }
-  paint(89,59,35,12,ink);paint(111,54,13,15,ink);paint(110,53,15,2,ink);
-  paint(111,54,13,1,'#fff2ac');paint(112,56,11,12,'#ec4932');
-  paint(113,57,9,6,ink);paint(114,58,3,4,'#b3d1c4');paint(118,58,3,4,'#ffc963');
-  paint(97,56,6,4,ink);paint(96,55,8,2,steel);
-  paint(90,60,22,7,'#da4635');paint(90,60,21,1,'#ffac60');
-  for(let k=92;k<110;k+=4)paint(k,62,2,4,'#762536');
-  paint(90,67,33,1,'#fff2ac');paint(90,68,33,2,'#e47036');
-  paint(124,62,4,9,ink);paint(124,63,3,6,'#eb5723');paint(126,63,3,3,'#fff4a2');
-  for(const x of [94,100,106,115,121]){
-    paint(x-2,70,5,4,ink);paint(x-1,71,3,2,steel);paint(x,71,1,1,light);
-  }
-  for(let i=0;i<3;i++)paint(124+i*2,69+i,2,4-i,'#ef713b');
-  for(const [x,y] of [[98,52],[94,50],[89,49],[84,46],[79,45]]){
-    paint(x,y,5,2,'#88466a');paint(x+1,y-1,4,1,'#fff1ae');
-  }
-
-  // Center the engine on the grade from Green River to Salt Lake City.
+  // Westbound steam engine. The pilot and lamp are at the left, cab at the
+  // right. Keep the hand-drawn pixels crisp by stepping along the gradient
+  // one column at a time, with the wheels sitting on the upper rail.
+  const colors={
+    '#':ink,S:steel,B:'#324263',R:'#db3031',r:'#8e2032',H:'#ff7141',
+    Y:'#ffbc3c',L:'#fff8b2',W:'#fff7de',M:'#b1bed2',s:'#6b6184'
+  };
+  const train=[
+    '...............................ssss',
+    '.............................ssWWWWss',
+    '............................sWWWWWWMMs',
+    '............................sWWWWWMMMs',
+    '......................ssss..sWMMMMMss',
+    '.....................sWWWWssMMsssss',
+    '..................sssWWWWWMMss',
+    '.................sWWWWWWWMMs',
+    '.................sWWMMMMMss',
+    '.............ssssMMssssss',
+    '...........ssWWWMs',
+    '..........sWWWWMMs',
+    '........ssWWMMsss',
+    '........sMMMss',
+    '........sMMs',
+    '.....########',
+    '.....#YYYYYY#........###########',
+    '.....#SBBBBB#.......#HHHHHHHHHHH#',
+    '......#SBBB#........#############',
+    '.......#SB#....###...#RRRRRRRRR#',
+    '..####.#BB#...#LYY#..#R#######R#',
+    '.#YYY#################R#LL#LL#R#',
+    '.#WWL#SSSYSSSSSYSSSSY#R#YY#YY#R#',
+    '.#WWL#BBBYBBBBBYBBBBY#R#######R#',
+    '.#YYY#BBBYBBBBBYBBBBY#RRHHHHHRR#',
+    '..####################RrrrrrrrR#',
+    '...#HHHHHHHHHHHHHHHHHHHHHHHHHHH#',
+    '...#YYY##########################',
+    '..#RRr#..##...#RRRRR#..#RRRRR#',
+    '.#R#Rr##SSSS##RBB#BBR##RBB#BBR#',
+    '.#R#Rr#SBBBB##R#LYYYYYYYYYLY#R#',
+    '#HRHRr#SBYYBS#RBB#BBR##RBB#BBR#',
+    '########SSSS#.#RRRRR#..#RRRRR#',
+    '........####...#####....#####'
+  ];
   const [east,west]=stops.slice(14,16);
-  const midX=(east.x+west.x)/2*canvas.width/1672;
-  const axle=samples.findIndex(p=>p.x<=midX);
-  const front=samples[axle+36], rear=samples[axle-36];
-  ctx.save();
-  ctx.imageSmoothingEnabled=false;
-  ctx.translate(samples[axle].x,samples[axle].y);
-  ctx.rotate(Math.atan2(rear.y-front.y,rear.x-front.x));
-  ctx.scale(-1,1); // Face west.
-  ctx.drawImage(engine,-30,-28);
-  ctx.restore();
+  const center=Math.round((east.x+west.x)/2*canvas.width/1672);
+  const grade=new Map(samples.map(p=>[Math.round(p.x),Math.round(p.y)]));
+  train.forEach((row,i)=>{
+    for(let j=0;j<row.length;j++){
+      if(row[j]==='.')continue;
+      const x=center+j-16;
+      box(x,grade.get(x)-2-train.length+i,1,1,colors[row[j]]);
+    }
+  });
 }
 
-function initMap(initialId, isCleared, onOpen, enter, starred) {
+function initMap(initialId, isCleared, onOpen, enter, starred, routeGuide) {
   const byId=id=>document.getElementById(id);
   const modal=byId('atlas'), open=byId('map-open'), select=byId('map-select');
   const area=modal.querySelector('.map-scroll');
@@ -1434,6 +1708,8 @@ function initMap(initialId, isCleared, onOpen, enter, starred) {
   open.onclick=()=>display(current);
   new ResizeObserver(()=>{if(modal.open)reveal(false);}).observe(area);
   const restoreRoute=()=>{
+    if(modal.open&&location.hash.startsWith('#/guide/'))modal.close();
+    if(routeGuide(location.hash))return;
     const match=/^#\/(map|signal)(?:\/(\d\d))?$/.exec(location.hash);
     const i=stops.findIndex(s=>s.id===match?.[2]);
     if(match?.[1]==='map'){
@@ -1453,24 +1729,807 @@ function initMap(initialId, isCleared, onOpen, enter, starred) {
 }
 
 return {initMap};})();
-const {compareBound} = (()=>{
-// Practice compares the proposed caller policy with the mission's byte oracle.
-// It never executes learner text or supplies a result to the build grader.
-function compareBound(text,oracle){
-  const parts=/^\s*n\s*(<=|>=|==|!=|[<≤>≥≡≠])\s*(0|[1-9]\d{0,2})\s*$/u.exec(text);
-  if(!parts||Number(parts[2])>256)return null;
-  const k=Number(parts[2]);
-  const op=({'<=':'≤','>=':'≥','==':'≡','!=':'≠'})[parts[1]]??parts[1];
-  const allows={
-    '<':n=>n<k, '≤':n=>n<=k, '>':n=>n>k, '≥':n=>n>=k,
-    '≡':n=>n===k, '≠':n=>n!==k
-  }[op];
-  let correct=0, first=null;
-  for(let n=0;n<oracle.length;n++){
-    if(allows(n)===(oracle[n]!==-1))correct++;
-    else first??=n;
+const {renderGuide} = (()=>{
+// Worked traces explain the lesson. They never grade a submission or issue a
+// proof verdict. The two-digit keys also identify stations in the route map.
+const stations = {
+  '01': {
+    city:'New Orleans', title:'Functions and Booleans',
+    concept:'A signal needs one bit of information. The function clear turns a count of parked cars into true or false. Its return type is bool.',
+    labels:['Parked cars','Is n equal to zero?','Signal'],
+    examples:[
+      ['0 cars','n = 0','true','Green · clear'],
+      ['1 car','n = 1','false','Red · hold'],
+      ['255 cars','n = 255','false','Red · hold']
+    ],
+    rule:'n == 0',
+    note:'Use == to test whether two values are equal. A single parked car already makes this expression false.'
+  },
+  '02': {
+    city:'Baton Rouge', title:'Choosing a branch',
+    concept:'An if expression gives a value. The test decides which branch to take. Both branches here produce a speed of the same type.',
+    labels:['Speeds a, b','Is a > b?','Returned speed'],
+    examples:[
+      ['30 vs 70','30, 70','No · take b','70 mph'],
+      ['70 vs 30','70, 30','Yes · take a','70 mph'],
+      ['50 vs 50','50, 50','No · take b','50 mph']
+    ],
+    rule:'if a > b { a } else { b }',
+    note:'On a tie the condition is false. Choosing b still returns the greatest speed.'
+  },
+  '03': {
+    city:'Alexandria', title:'Specifying the maximum', kind:'Postcondition', initial:1,
+    concept:'A postcondition describes which results are acceptable. The maximum must be at least as large as each input and equal to one of them.',
+    labels:['Proposed output','At least both?','One of the inputs?'],
+    examples:[
+      ['Return 8','3, 8 → 8','Yes','Yes · accept'],
+      ['Return 9','3, 8 → 9','Yes','No · reject'],
+      ['Return 3','3, 8 → 3','No','Yes · still reject']
+    ],
+    rule:'(a ≤ result) × (b ≤ result) × ((result ≡ a) ⊎ (result ≡ b))',
+    note:'In this contract, × means both and ⊎ means either. Returning 9 satisfies the two lower bounds. Only the last part rules out an invented speed.'
+  },
+  '04': {
+    city:'Shreveport', title:'Preconditions', kind:'Precondition', initial:2,
+    concept:'Door codes start at zero. A caller may supply only the six codes the door label function accepts.',
+    labels:['Door code','Caller must show','Permitted result'],
+    examples:[
+      ['Code 0','door = 0','0 < 6 · true','Label 1'],
+      ['Code 5','door = 5','5 < 6 · true','Label 6'],
+      ['Code 6','door = 6','6 < 6 · false','No valid call']
+    ],
+    rule:'requires { door < 6 }',
+    note:'Door 5 gets label 6. Door 6 lies outside the contract even though adding one would still fit in a byte.'
+  },
+  '05': {
+    city:'Marshall', title:'The caller’s guard', initial:1,
+    concept:'A real branch can establish a precondition. Only the branch that has checked the ticket number can call punch.',
+    labels:['Ticket','Is ticket < 6?','Dispatch result'],
+    examples:[
+      ['Ticket 0','ticket = 0','Yes · punch(0)','Seat 1'],
+      ['Ticket 5','ticket = 5','Yes · punch(5)','Seat 6'],
+      ['Ticket 6','ticket = 6','No · skip punch','0 · desk']
+    ],
+    rule:'if ticket < 6 { punch(ticket) } else { 0 }',
+    note:'Seats start at 1. That leaves 0 available as a special result that directs invalid tickets to the desk.'
+  },
+  '06': {
+    city:'Dallas', title:'The guard and the contract', initial:1,
+    concept:'A byte holds 0 through 255. To couple one more car safely, main must decide whether it can call next.',
+    labels:['Cars before','Branch in main','Printed by main'],
+    examples:[
+      ['253 cars','n = 253','Call next(253)','254 · send'],
+      ['254 cars','n = 254','Call next(254)','255 · send'],
+      ['255 cars','n = 255','Skip next','−1 · hold']
+    ],
+    rule:'requires { n < 255 }',
+    note:'The caller runs the if test. The contract explains why adding one is safe inside next. At 255 the caller prints −1 to record a skipped call. A byte can never hold −1.'
+  },
+  '07': {
+    city:'Fort Worth', title:'Preventing underflow',
+    concept:'An unsigned counter cannot represent a negative number. An empty train takes a branch that never subtracts.',
+    labels:['Cars before','Is n > 0?','Cars after'],
+    examples:[
+      ['0 cars','n = 0','No · keep zero','0 left'],
+      ['1 car','n = 1','Yes · subtract one','0 left'],
+      ['2 cars','n = 2','Yes · subtract one','1 left']
+    ],
+    rule:'if n > 0 { n - 1 } else { 0 }',
+    note:'Zero and one give the same result by different paths. Only one of those paths removes a car.'
+  },
+  '08': {
+    city:'Wichita Falls', title:'Safe division', kind:'Precondition',
+    concept:'The number of wagons is the divisor. A zero load is fine when the divisor is positive.',
+    labels:['Load and wagons','Positive divisor?','Permitted result'],
+    examples:[
+      ['14 ÷ 4','14 crates, 4 wagons','Yes','3 per wagon'],
+      ['0 ÷ 4','0 crates, 4 wagons','Yes','0 per wagon'],
+      ['9 ÷ 0','9 crates, 0 wagons','No','No valid call']
+    ],
+    rule:'requires { 0 < wagons }',
+    note:'Integer division drops the remainder. Four wagons can each take three of fourteen crates, with two crates left at the depot.'
+  },
+  '09': {
+    city:'Amarillo', title:'Indexing an array', kind:'Precondition', initial:1,
+    concept:'A board with four slots has valid indices 0, 1, 2 and 3. The length of the array is one past the last index.',
+    labels:['Slot','Is slot < 4?','Board lookup'],
+    examples:[
+      ['Slot 0','slot = 0','Yes','Platform 8'],
+      ['Slot 3','slot = 3','Yes','Platform 1'],
+      ['Slot 4','slot = 4','No','No valid call']
+    ],
+    rule:'board = [8, 5, 3, 1]',
+    note:'The slot is a position. The platform is the value stored there. Converting slot to the index type usize still leaves the caller responsible for checking that the position exists.'
+  },
+  '10': {
+    city:'Trinidad', title:'Narrowing a number', initial:2,
+    concept:'A u16 holds whole numbers up to 65,535. A u8 fits only 0 through 255. Option allows a function to return a value when it fits and report absence otherwise.',
+    labels:['16-bit count','Is n <= 255?','Option<u8>'],
+    examples:[
+      ['254','n = 254','Yes · convert','Some(254)'],
+      ['255','n = 255','Yes · convert','Some(255)'],
+      ['256','n = 256','No · skip cast','None']
+    ],
+    rule:'Some(n as u8)',
+    note:'The cast converts a count to the smaller type. At 256 the function takes the None branch so the conversion never loses information.'
+  },
+  '11': {
+    city:'Pueblo', title:'Moving ownership',
+    concept:'This Ticket cannot be copied or silently discarded. Passing it by value transfers ownership to exactly one clerk.',
+    labels:['Original owner','New owner','Return value'],
+    examples:[
+      ['Ride #8','scan owns #8','spend takes #8','8 · spent'],
+      ['Cancel #8','scan owns #8','refund takes #8','0 · refunded']
+    ],
+    rule:'if cancel { refund(t) } else { spend(t) }',
+    note:'Each clerk consumes the ticket by unpacking it. The number returned is a receipt. The original ticket cannot be spent a second time.'
+  },
+  '12': {
+    city:'Denver', title:'Reading before writing',
+    concept:'Two shared references can read the same count. The exclusive borrow for reset can begin after the last shared read.',
+    labels:['Shared reads','Exclusive write','Returned tuple'],
+    examples:[
+      ['Start at 9','*a = 9, *b = 9','reset sets n to 0','(9, 9, 0)'],
+      ['Start at 0','*a = 0, *b = 0','reset sets n to 0','(0, 0, 0)']
+    ],
+    rule:'&n for reading · &mut n for writing',
+    note:'The two copies keep their original values. Reading through either shared reference again after reset would extend its lifetime across the write.'
+  },
+  '13': {
+    city:'Glenwood Springs', title:'Describing a mutation', kind:'Contract', initial:1,
+    concept:'An exclusive reference lets the function change its caller’s value. The contract relates the count before the call to the count afterward.',
+    labels:['Old value','Entry condition','Required new value'],
+    examples:[
+      ['Old 0','n.old = 0','0 < 12 · true','n.new = 1'],
+      ['Old 11','n.old = 11','11 < 12 · true','n.new = 12'],
+      ['Old 12','n.old = 12','12 < 12 · false','No valid call']
+    ],
+    rule:'ensures { n.new ≡ n.old + 1 }',
+    note:'The promise is exactly one extra car. Merely staying within capacity would also allow an unchanged count.'
+  },
+  '14': {
+    city:'Grand Junction', title:'Maintaining an invariant', initial:1,
+    concept:'An invariant is a fact that must keep holding as a value changes. Each carriage must stay within capacity after a passenger boards.',
+    labels:['Before boarding','Room for one?','Result'],
+    examples:[
+      ['10 aboard','n = 10','Yes · add one','11 aboard'],
+      ['11 aboard','n = 11','Yes · add one','12 aboard'],
+      ['12 aboard','n = 12','No · return early','None']
+    ],
+    rule:'ghost fits: { n ≤ 12 }',
+    note:'The ghost field records the capacity rule for proofs. It occupies no space at runtime. The actual guard stops boarding when the car is full.'
+  },
+  '15': {
+    city:'Green River', title:'Proving both branches', kind:'Proof structure', initial:2,
+    concept:'AnTT is the proof language used here. A case split gives the proof one branch for each way the program can return a value.',
+    labels:['Inputs x, y','Branch evidence','Maximum'],
+    examples:[
+      ['3 and 7','3, 7','inl · x < y','7'],
+      ['7 and 3','7, 3','inr · x ≥ y','7'],
+      ['5 and 5','5, 5','inr · x ≥ y','5']
+    ],
+    rule:'inl and inr identify the two cases',
+    note:'A tie follows the right branch because x < y is false. Both proof branches must establish the same return contract.'
+  },
+  '16': {
+    city:'Salt Lake City', title:'Proving an intermediate fact',
+    concept:'Divide each load by two before adding. A local proof shows that even the largest pair of halves fits in a byte.',
+    labels:['Loads','Integer halves','Combined load'],
+    examples:[
+      ['255 and 255','255, 255','127 + 127','254 crates'],
+      ['9 and 7','9, 7','4 + 3','7 crates'],
+      ['1 and 1','1, 1','0 + 0','0 crates']
+    ],
+    rule:'prove! { x + y ≤ 254 }',
+    note:'Each load is at most 255, so each half is at most 127. The proof justifies the addition without inserting a runtime test.'
+  },
+  '17': {
+    city:'Elko', title:'What the loop remembers', kind:'Loop invariant', initial:2,
+    concept:'For the train 101, a 1 marks an occupied car. At the start of each iteration n counts the occupied cars in the first i positions.',
+    labels:['Cars inspected','Prefix inspected','Occupied count'],
+    examples:[
+      ['i = 0','i = 0','Empty','n = 0'],
+      ['i = 1','i = 1','1','n = 1'],
+      ['i = 2','i = 2','10','n = 1'],
+      ['i = 3','i = 3','101','n = 2']
+    ],
+    rule:'n ≡ occupied (take i cars)',
+    note:'The middle car is empty. The index advances, but the occupied count stays the same. Each iteration leaves one fewer car to inspect.'
+  },
+  '18': {
+    city:'Reno', title:'Why the loop finishes',
+    concept:'Look for the first empty car. Every pass either returns an answer or advances the index by one. A 1 marks an occupied car.',
+    labels:['Cars','Indices visited','Exit'],
+    examples:[
+      ['110','110','0, 1, 2','Free at 2'],
+      ['111','111','0, 1, 2','End at 3'],
+      ['Empty','Empty','None','End at 0']
+    ],
+    rule:'Remaining work · cars.len() − i',
+    note:'Each new iteration starts with less work. If every car is occupied, the loop reaches the length and returns it without reading beyond the slice.'
+  },
+  '19': {
+    city:'Sacramento', title:'Connecting two contracts', initial:1,
+    concept:'One helper turns a ticket numbered from 1 into a slot numbered from 0. The next helper reads the board using that slot.',
+    labels:['Ticket','slot(t) = t − 1','read(slot)'],
+    examples:[
+      ['Ticket 1','t = 1','Slot 0','Track 8'],
+      ['Ticket 4','t = 4','Slot 3','Track 1'],
+      ['Ticket 5','t = 5','Skip both helpers','Desk']
+    ],
+    rule:'1 ≤ t ≤ 4 implies 0 ≤ slot < 4',
+    note:'The first helper’s guarantee supplies the next helper’s precondition. An invalid ticket takes the desk branch before either helper runs.'
+  },
+  '20': {
+    city:'San Francisco', title:'Tracing a whole queue', initial:5,
+    concept:'Four seats are available. Tickets 1 through 4 are valid. B means board and D means divert. Follow the six requests in order.',
+    labels:['Request','Boarding decision','Log · B / D'],
+    examples:[
+      ['1st · 1','Ticket 1','Board','B · 1/0'],
+      ['2nd · 0','Ticket 0','Invalid ticket','BD · 1/1'],
+      ['3rd · 3','Ticket 3','Board','BDB · 2/1'],
+      ['4th · 4','Ticket 4','Board','BDBB · 3/1'],
+      ['5th · 2','Ticket 2','Board · last seat','BDBBB · 4/1'],
+      ['6th · 1','Ticket 1','No seats left','BDBBBD · 4/2']
+    ],
+    rule:'Every request gets one decision',
+    note:'Every pass advances i, including diversions. The final 1 is valid, but the fourth passenger already filled the train. The finished log has four boardings and two diversions.'
   }
-  return {canonical:'n '+op+' '+k,allows,correct,first};
+};
+
+const parts = [
+  ['pub fn next(n: u8) -> u8','The function signature',
+    'pub makes next public. fn declares a function. Its input n is a u8, a whole number from 0 to 255. The arrow gives the type of the returned value.'],
+  ['  requires { n < 255 }','The caller’s responsibility',
+    'Before calling next, a verified caller must establish that n is below 255. This leaves room for one more car. The requires clause adds no runtime guard.'],
+  ['  ensures { result ≡ n + 1 }','The function’s promise',
+    'For each allowed input, next must return exactly one more than it received. The symbol ≡ means equality in the contract. result stands for the returned value.'],
+  ['{ n + 1 }','The executable body',
+    'The last expression supplies the returned value. Rattle checks that the sum fits in a byte. The largest allowed input is 254, so the largest sum is 255.']
+];
+
+const pages = {basics:'Fundamentals',station:'Station guides',game:'Inside the game'};
+
+function element(tag, text, css) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (css) el.className = css;
+  return el;
+}
+
+function action(text, onClick, id) {
+  const button = element('button', text);
+  button.type = 'button';
+  if (id) button.id = id;
+  button.onclick = onClick;
+  return button;
+}
+
+function heading(text) {
+  const title = element('h2', text);
+  title.id = 'guide-heading';
+  title.tabIndex = -1;
+  return title;
+}
+
+function note(label, description) {
+  const box = element('div', undefined, 'guide-note');
+  box.append(element('strong', label), element('p', description));
+  return box;
+}
+
+// A dashed path represents reasoning about code. A solid path follows actual
+// values through an example. Never turn a requires clause into a runtime test.
+function diagram(title, caption, labels, proof = false) {
+  const box = element('div', undefined, 'guide-diagram' + (proof ? ' reasoning' : ''));
+  const header = element('div', undefined, 'guide-stripe');
+  header.append(element('strong', title), element('span', caption));
+  const path = element('ol', undefined, 'guide-path');
+  const outputs = labels.map(label => {
+    const cell = element('li');
+    const value = element('code');
+    cell.append(element('span', label), value);
+    path.append(cell);
+    return value;
+  });
+  box.append(header, path);
+  return {
+    box, path,
+    show(values) {
+      outputs.forEach((el, i) => { el.textContent = values[i]; });
+      return box;
+    }
+  };
+}
+
+function basics(panel, navigate) {
+  panel.append(heading('How a Rattle function works'),
+    element('p','A caller supplies a value. The function makes a promise about the result. Select a line of this Dallas example to see its role.'));
+
+  const anatomy = element('div', undefined, 'guide-anatomy');
+  const source = element('div', undefined, 'guide-lines');
+  source.setAttribute('role','group');
+  source.setAttribute('aria-label','Parts of a Rattle function');
+  source.append(element('strong','Dallas · main.rt','mini'));
+  const meaning = element('div', undefined, 'guide-meaning');
+  meaning.setAttribute('aria-live','polite');
+  const buttons = parts.map(([line], index) => {
+    const button = action('', () => showPart(index));
+    button.dataset.part = index;
+    for (const word of line.split(/(pub fn|requires|ensures|u8|255|1)/)) {
+      if (/^(pub fn|requires|ensures)$/.test(word)) button.append(element('span', word, 'keyword'));
+      else if (/^(u8|255|1)$/.test(word)) button.append(element('span', word, 'type'));
+      else button.append(word);
+    }
+    return button;
+  });
+  function showPart(index) {
+    const [,title,body] = parts[index];
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed',String(i === index)));
+    meaning.replaceChildren(element('strong',title,'mini'),element('p',body));
+  }
+  showPart(1);
+  source.append(...buttons);
+  anatomy.append(source,meaning);
+  panel.append(anatomy,
+    diagram('At build time','What must be true?',['Assume on entry','Prove safety','Prove the result'],true)
+      .show(['n < 255','n + 1 ≤ 255','result ≡ n + 1']),
+    diagram('At run time','What happens to this input?',['Caller checks','Function adds','Caller receives'])
+      .show(['254 < 255','next(254)','255 cars']));
+
+  const glossary = element('details');
+  glossary.append(element('summary','Notation and proof terms'));
+  const terms = element('dl');
+  for (const [token, definition] of [
+    ['u8, u16','Unsigned integers that hold 0 to 255 and 0 to 65,535 respectively.'],
+    ['bool','A value that is either true or false.'],
+    ['if … else','Choose an expression based on a Boolean test. Both branches give the same type of value.'],
+    ['==, !=','Test for equality or inequality in executable code.'],
+    ['≡, ≤, ≥','State equality, an upper bound or a lower bound in a contract.'],
+    ['×, ⊎','Join two claims in a contract. The first requires both, the second allows either.'],
+    ['& and &mut','Borrow a value for shared reading or for exclusive access that allows writing.'],
+    ['#[total]','Require the function to terminate on every allowed input.'],
+    ['AnTT','The proof language used to justify claims about Rattle programs.'],
+    ['Invariant','A fact that stays true as the program changes state, such as at each visit to a loop header.']
+  ]) terms.append(element('dt',token),element('dd',definition));
+  glossary.append(terms);
+  const bottom = element('div', undefined, 'guide-bottom');
+  bottom.append(element('span','Why does the caller need its own check?'),
+    action('Trace Dallas →', () => navigate('station','06'), 'guide-dallas'));
+  panel.append(glossary,bottom);
+}
+
+function stationPage(panel, id, navigate, play, mode) {
+  const entry = stations[id];
+  const ids = Object.keys(stations).sort();
+  const index = ids.indexOf(id);
+  const picker = element('div', undefined, 'guide-picker');
+  const menu = element('select');
+  menu.id = 'guide-station';
+  menu.setAttribute('aria-label','Station and lesson');
+  for (const key of ids) menu.add(new Option(key + ' · ' + stations[key].city, key));
+  menu.value = id;
+  menu.onchange = () => navigate('station',menu.value);
+
+  function step(direction) {
+    const next = ids[index + direction];
+    const forward = direction > 0;
+    const button = action(forward ? '→' : '←', () => navigate('station',next), forward ? 'guide-next' : 'guide-prev');
+    button.disabled = !next;
+    button.setAttribute('aria-label',forward ? 'Next lesson' : 'Previous lesson');
+    return button;
+  }
+  picker.append(step(-1),menu,step(1));
+  const group = id <= '02' ? 'Values and branches' : id <= '06' ? 'Contracts and callers'
+    : id <= '10' ? 'Arithmetic and bounds' : id <= '14' ? 'Ownership and state'
+    : id <= '18' ? 'Proofs and loops' : 'Putting it together';
+  panel.append(picker,element('div',group,'mini'),heading(entry.title), element('p',entry.concept));
+
+  const samples = element('div', undefined, 'guide-samples');
+  samples.setAttribute('role','group');
+  samples.setAttribute('aria-label','Worked examples');
+  const trace = diagram(entry.kind || 'Data flow','Worked example',entry.labels,!!entry.kind);
+  trace.path.id = 'guide-trace';
+  trace.path.setAttribute('aria-live','polite');
+  trace.path.setAttribute('aria-atomic','true');
+  const buttons = entry.examples.map(([label],i) => {
+    const button = action(label, () => choose(i));
+    button.dataset.example = i;
+    return button;
+  });
+  function choose(index) {
+    buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(index === i)));
+    trace.show(entry.examples[index].slice(1));
+  }
+  choose(entry.initial ?? 0);
+  samples.append(...buttons);
+  panel.append(samples,trace.box,note(entry.rule,entry.note));
+
+  const bottom = element('div',undefined,'guide-bottom');
+  const types = {repair:'Guided repair',expression:'Expression practice',dallas:'Practice and reviewed builds'};
+  bottom.append(element('span','Station ' + id + ' of 20 · ' + types[mode(id)]),
+    action('Play this lesson →', () => play(id), 'guide-play'));
+  panel.append(bottom);
+}
+
+function inside(panel, mode) {
+  const ids = Object.keys(stations).sort();
+  const repairs = ids.filter(id => mode(id) === 'repair');
+  panel.append(heading('What checks your answer?'),
+    element('p','Your edits stay in the browser. A practice star records a completed exercise. A Rattle proof belongs to a particular version of the source.'));
+
+  panel.append(
+    diagram('Expression practice','In your browser',['Your expression','Parse and type-check','Compare with the rule'])
+      .show(['n < 200','Boolean guard','Find a mismatch']),
+    element('p','Write your own expression using the names in the lesson. Practice checks it on the stated inputs. A passing score applies only to those inputs.','guide-detail'));
+  const syntax = element('details');
+  syntax.append(element('summary','Supported expression syntax'));
+  const list = element('dl');
+  for (const [kind,text] of [
+    ['Values','Whole numbers, true, false and the names available at the edit point.'],
+    ['Arithmetic','+  −  *  /  % and parentheses. Type a hyphen for subtraction.'],
+    ['Comparison','==  !=  <  >  <=  >=  ≤  ≥  ≡  ≠'],
+    ['Logic','&& for both, || for either and ! for negation. Contracts also use × and ⊎.'],
+    ['Branches','if a > b { a } else { b }'],
+    ['Limits','Up to 256 characters, 128 tokens and 32 levels of nesting. Calls, casts and proof scripts are outside this subset.']
+  ]) list.append(element('dt',kind),element('dd',text));
+  syntax.append(list);
+  panel.append(syntax);
+
+  panel.append(
+    diagram('Guided repairs','Stations ' + repairs.join(', '),
+      ['Your repair','Choice lookup','Feedback']).show(['Selected or typed','Match known text','Authored cases']),
+    diagram('Run Rattle','06 · Dallas',['Accepted build','Browser worker','Grader'])
+      .show(['Linux executable','Emulated x86-64','256 decisions']),
+    note('Where is the compiler?', 'Rattle checks the source before publication. Only a reviewed version with an accepted build can run. The browser cannot compile an edited function or prove a new contract.'),
+    element('p','The Python and TypeScript panels are read-only examples. Run Rust uses WebAssembly compiled from a fixed reference for the selected case. Changing your repair leaves these examples unchanged.','guide-detail'));
+}
+
+// Routing and exercise lifetime belong to the host. This view only changes the
+// contents of its own root, so reading another chapter leaves the draft intact.
+function renderGuide(root, {page, station, home, navigate, play, mode}) {
+  const head = element('div', undefined, 'guide-top');
+  head.append(element('strong','Travel guide'),
+    action('← Return to ' + home, () => play(home), 'guide-return'));
+  const tabs = element('nav', undefined, 'guide-tabs');
+  tabs.setAttribute('aria-label','Travel guide sections');
+  for (const [key,text] of Object.entries(pages)) {
+    const button = action(text, () => navigate(key,station));
+    button.dataset.guidePage = key;
+    if (page === key) button.setAttribute('aria-current','page');
+    tabs.append(button);
+  }
+  const content = element('div', undefined, 'guide-content');
+  if (page === 'station') stationPage(content,station,navigate,play,mode);
+  else if (page === 'game') inside(content,mode);
+  else basics(content,navigate);
+  root.replaceChildren(head,tabs,content);
+  root.querySelector('#guide-heading').focus({preventScroll:true});
+}
+
+return {renderGuide};})();
+const {compileExpression} = (()=>{
+// Bounded practice language. Only the station supplies names and their types.
+// No calls, assignment, property traversal, loops or dynamic JavaScript.
+const limits={u8:255,u16:65535,u32:4294967295,usize:Number.MAX_SAFE_INTEGER,nat:Number.MAX_SAFE_INTEGER};
+const aliases=new Map([['≤','<='],['≥','>='],['≡','=='],['≠','!='],['×','&&'],['⊎','||']]);
+const levels=new Map([
+  ['||',1],['&&',2],
+  ['==',3],['!=',3],['<',3],['>',3],['<=',3],['>=',3],
+  ['+',4],['-',4],['*',5],['/',5],['%',5]
+]);
+
+function tokenize(source){
+  if(typeof source!=='string'||source.length>256)throw Error('Use up to 256 characters.');
+  const tokens=[];
+  const re=/\s+|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|\d+|==|!=|<=|>=|&&|\|\||./gu;
+  for(const [word] of source.matchAll(re)){
+    if(!word.trim())continue;
+    if(tokens.length===128)throw Error('Use up to 128 tokens.');
+    tokens.push(aliases.get(word)??word);
+  }
+  return tokens;
+}
+
+// 'integer' is a decimal literal or a purely literal computation awaiting
+// context. For example, the 1 in n + (1 + 2) inherits n's type.
+function merge(a,b){
+  if(a===b)return a;
+  if(a==='integer'&&b!=='bool')return b;
+  if(b==='integer'&&a!=='bool')return a;
+  throw Error('These types must agree. Found '+a+' and '+b+'.');
+}
+
+function binary(op,left,right){
+  const level=levels.get(op);
+  const operand=merge(left.type,right.type);
+  if(level<3&&operand!=='bool')throw Error(op+' needs two Boolean expressions.');
+  if(level>=3&&operand==='bool'&&op!=='=='&&op!=='!=')throw Error(op+' needs two numbers.');
+  return {op,left,right,operand,type:level<=3?'bool':operand};
+}
+
+function parse(tokens,types){
+  let pos=0;
+  function need(word){
+    if(tokens[pos++]!==word)throw Error('Expected '+word+' here.');
+  }
+  function block(depth){
+    need('{');
+    const value=expression(1,depth+1);
+    need('}');
+    return value;
+  }
+  function head(depth){
+    const word=tokens[pos++];
+    if(word===undefined)throw Error('An expression is missing.');
+    if(word==='('){
+      const value=expression(1,depth+1);
+      need(')');
+      return value;
+    }
+    if(word==='!'){
+      const arg=expression(6,depth+1);
+      if(arg.type!=='bool')throw Error('! needs a Boolean expression.');
+      return {op:'!',type:'bool',arg};
+    }
+    if(word==='if'){
+      const test=expression(1,depth+1);
+      if(test.type!=='bool')throw Error('An if condition must be Boolean.');
+      const yes=block(depth);
+      need('else');
+      const no=tokens[pos]==='if'?expression(6,depth+1):block(depth);
+      return {op:'if',type:merge(yes.type,no.type),test,yes,no};
+    }
+    if(word==='true'||word==='false')return {op:'literal',type:'bool',value:word==='true'};
+    if(/^\d/.test(word)){
+      if(word.length>1&&word[0]==='0')throw Error('Remove the leading zero.');
+      return {op:'literal',type:'integer',value:Number(word)};
+    }
+    if(/^[A-Za-z_]/.test(word)){
+      if(!types.has(word))throw Error('Unknown name '+word+'.');
+      return {op:'name',type:types.get(word),name:word};
+    }
+    throw Error('Unexpected '+word+' in this expression.');
+  }
+  function expression(minimum,depth){
+    if(depth>32)throw Error('Nest at most 32 levels.');
+    let left=head(depth),compared=false;
+    while(levels.get(tokens[pos])>=minimum){
+      const op=tokens[pos++],level=levels.get(op);
+      if(level===3){
+        if(compared)throw Error('Join separate comparisons with && or ||.');
+        compared=true;
+      }
+      left=binary(op,left,expression(level+1,depth+1));
+    }
+    return left;
+  }
+  const tree=expression(1,0);
+  if(pos!==tokens.length)throw Error('Unexpected '+tokens[pos]+' after the expression.');
+  return tree;
+}
+
+function checked(value,type){
+  if(type==='bool'){
+    if(typeof value!=='boolean')throw Error('Expected true or false.');
+  }else if(!Number.isSafeInteger(value)||value<0||value>limits[type]){
+    throw Error('Value outside the '+type+' range (0 to '+limits[type]+').');
+  }
+  return value;
+}
+
+// Each node produces one closure. Both sides are type checked, but an
+// untaken branch never reads its variables or performs its arithmetic.
+function lower(node,type,fallback){
+  const {op}=node;
+  if(op==='literal'){
+    const value=checked(node.value,type);
+    return ()=>value;
+  }
+  if(op==='name'){
+    return env=>{
+      if(!env||!Object.hasOwn(env,node.name))throw Error('Missing value for '+node.name+'.');
+      return checked(env[node.name],type);
+    };
+  }
+  if(op==='!'){
+    const arg=lower(node.arg,'bool',fallback);
+    return env=>!arg(env);
+  }
+  if(op==='if'){
+    const test=lower(node.test,'bool',fallback);
+    const yes=lower(node.yes,type,fallback),no=lower(node.no,type,fallback);
+    return env=>test(env)?yes(env):no(env);
+  }
+  const operand=node.operand==='integer'?(type==='bool'?fallback:type):node.operand;
+  const a=lower(node.left,operand,fallback),b=lower(node.right,operand,fallback);
+  switch(op){
+    case '&&':return env=>a(env)&&b(env);
+    case '||':return env=>a(env)||b(env);
+    case '==':return env=>a(env)===b(env);
+    case '!=':return env=>a(env)!==b(env);
+    case '<':return env=>a(env)<b(env);
+    case '>':return env=>a(env)>b(env);
+    case '<=':return env=>a(env)<=b(env);
+    case '>=':return env=>a(env)>=b(env);
+    case '+':return env=>checked(a(env)+b(env),type);
+    case '*':return env=>checked(a(env)*b(env),type);
+    // Mathematical natural subtraction in AnTT stops at zero. Machine
+    // unsigned subtraction instead needs a guard against underflow.
+    case '-':return type==='nat'?env=>Math.max(0,a(env)-b(env)):env=>checked(a(env)-b(env),type);
+    case '/':case '%':return env=>{
+      const x=a(env),y=b(env);
+      if(y===0)throw Error('The divisor cannot be zero.');
+      return op==='/'?Math.floor(x/y):x%y;
+    };
+    default:throw Error('Unsupported operator.');
+  }
+}
+
+function compileExpression(source,types,expected,options={}){
+  const names=new Map(Object.entries(types));
+  for(const type of [expected,...names.values()]){
+    if(type!=='bool'&&!Object.hasOwn(limits,type))throw Error('Unknown exercise type.');
+  }
+  // A comparison of two constants has no typed operand to infer from.
+  const fallback=options.literalType??(expected==='bool'?'nat':expected);
+  if(!Object.hasOwn(limits,fallback))throw Error('Unknown integer type.');
+  const tree=parse(tokenize(source),names);
+  merge(expected,tree.type);
+  return lower(tree,expected,fallback);
+}
+
+return {compileExpression};})();
+const {lessonMode,checkExpression,expressionInfo} = (()=>{
+
+
+// Each environment corresponds to the *hole* in a lesson, not the whole function.
+// The visible examples and the wider test domain use the same semantic oracle.
+const rules={
+  '01':[{n:'u8'},'bool',e=>e.n===0,'n', [0,1,255]],
+  '02':[{a:'u8',b:'u8'},'u8',e=>Math.max(e.a,e.b),'a,b',[[30,70],[70,30],[50,50],[0,255]]],
+  '03':[{a:'nat',b:'nat',result:'nat'},'bool',e=>e.result===Math.max(e.a,e.b),'a,b,result',
+    [[3,8,8],[8,3,8],[5,5,5],[3,8,9],[5,5,255],[8,3,3]]],
+  '04':[{door:'nat'},'bool',e=>e.door<6,'door',[0,5,6,255]],
+  '05':[{ticket:'u8'},'bool',e=>e.ticket<6,'ticket',[0,5,6,255]],
+  '07':[{n:'u8'},'bool',e=>Math.max(0,e.n-1),'n',[0,1,2,255]],
+  '08':[{load:'nat',wagons:'nat'},'bool',e=>e.wagons>0,'load,wagons',[[9,0],[0,4],[9,1],[14,4],[2,5]]],
+  '09':[{slot:'nat'},'bool',e=>e.slot<4,'slot',[0,1,2,3,4,255]],
+  '10':[{n:'u16'},'bool',e=>e.n<=255,'n',[0,254,255,256,65535]],
+  '13':[{'n.old':'nat','n.new':'nat'},'bool',e=>e['n.old']+1===e['n.new'],'n.old,n.new',
+    [[0,1],[11,12],[4,4],[3,5],[12,13]]],
+  '14':[{n:'u8'},'bool',e=>e.n>=12,'n',[0,10,11,12,13]],
+  '16':[{a:'nat',b:'nat',x:'nat',y:'nat'},'bool',()=>true,'a,b',
+    [[1,1],[9,7],[255,1],[254,254],[255,255]]],
+  '19':[{t:'nat',result:'nat'},'bool',e=>e.result===e.t-1,'t,result',[0,1,2,3,4,5]],
+  '20':[{t:'u8',valid:'bool',b:'u32',i:'usize'},'bool',e=>e.t>=1&&e.t<=4&&e.b<4,'t,b,i',
+    [[],[0,5,9],[1,2,3,4],[4,4,4,4,4],[1,0,3,4,2,1],[0,2,5,1,0,4,8,3]]]
+};
+
+function lessonMode(id){
+  if(id==='06')return 'dallas';
+  return Object.hasOwn(rules,id)?'expression':'repair';
+}
+
+function expressionInfo(id){
+  const [types,expected]=rules[id];
+  const kind=expected==='u8'?'a byte value':'true or false';
+  const scope={
+    '02':'all 65,536 pairs','03':'a sample of maximum claims','08':'all 65,536 pairs',
+    '10':'all 65,536 counts','13':'all permitted entries','16':'all load pairs and extra safety cases',
+    '19':'every valid ticket and proposed slot','20':'all reachable ticket and seat combinations'
+  }[id]||'all 256 inputs';
+  return {kind,scope,variables:Object.keys(types).join(', ')};
+}
+
+function eachInput(id,keys,visit){
+  if(id==='03'){
+    // All byte results for a cross-section of speeds, including ties and limits.
+    const speeds=[0,1,2,3,5,7,8,9,15,16,31,42,50,63,64,70,100,127,128,200,253,254,255];
+    const selected=new Set(speeds);
+    for(let a=0;a<256;a++)for(let b=0;b<256;b++){
+      if(selected.has(a)&&selected.has(b)){
+        for(let result=0;result<256;result++)visit({a,b,result});
+      }else{
+        const value=Math.max(a,b);
+        visit({a,b,result:value});
+        if(value<255)visit({a,b,result:value+1});
+      }
+    }
+  }else if(id==='20'){
+    for(let i=0;i<8;i++)for(let b=0;b<=Math.min(i,4);b++)for(let t=0;t<256;t++)
+      visit({t,b,i,valid:t>=1&&t<=4});
+  }else if(keys.length===1){
+    const limit=id==='10'?65536:256;
+    for(let n=0;n<limit;n++)visit({[keys[0]]:n});
+  }else{
+    const start=id==='19'?1:0,limit=id==='19'?5:id==='13'?12:256;
+    for(let a=start;a<limit;a++)for(let b=0;b<256;b++)visit({[keys[0]]:a,[keys[1]]:b});
+    if(id==='16'){
+      // A vacuous claim such as "true" holds on the real halves but fails to
+      // express a bound. Challenge it with hypothetical unsafe byte sums.
+      for(let x=1;x<256;x++)for(let y=256-x;y<256;y++){
+        visit({a:255,b:255,x,y},true);
+        visit({a:x,b:y,x,y},true);
+      }
+    }
+  }
+}
+
+function checkExpression(id,source){
+  const [types,expected,oracle,variables,samples]=rules[id];
+  const keys=variables.split(',');
+  const fn=compileExpression(source,types,expected);
+  let total=0,correct=0,first=null;
+  const detail=e=>Object.entries(e).map(([k,v])=>k+' = '+v).join(', ');
+  function test(e,challenge=false,count=true){
+    if(id==='16'&&!challenge){e.x=Math.floor(e.a/2);e.y=Math.floor(e.b/2);}
+    const want=challenge?false:oracle(e);
+    let got;
+    try{
+      // The unedited clauses of the displayed contract still apply.
+      got=id==='03'&&(e.result<e.a||e.result<e.b)?false:fn(e);
+    }catch(error){throw Error(detail(e)+' · '+error.message);}
+    // At one car, either branch really does return zero. Check the
+    // executable result, including the forbidden subtraction at zero.
+    if(id==='07')got=got?(e.n===0?'underflow':e.n-1):0;
+    const ok=got===want;
+    if(count){
+      total++;
+      if(ok)correct++;
+      else if(!first)first={input:(challenge?'Hypothetical unsafe sum · ':'')+detail(e),want,got};
+    }
+    return ok;
+  }
+  function visible(row){
+    if(id==='19'){
+      if(row<1||row>4)return true; // The caller never invokes slot.
+      for(let result=0;result<256;result++)if(!test({t:row,result},false,false))return false;
+      return true;
+    }
+    if(id==='20'){
+      let b=0;
+      return row.every((t,i)=>{
+        const e={t,i,b,valid:t>=1&&t<=4};
+        if(!test(e,false,false))return false;
+        if(oracle(e))b++;
+        return true;
+      });
+    }
+    if(id==='13'&&row[0]>=12)return true; // Outside the precondition.
+    const args=Array.isArray(row)?row:[row];
+    return test(Object.fromEntries(keys.map((k,i)=>[k,args[i]])),false,false);
+  }
+  const checked=samples.map(visible);
+  eachInput(id,keys,test);
+  return {total,correct,first,checked};
+}
+
+return {lessonMode,checkExpression,expressionInfo};})();
+const {compareBound} = (()=>{
+
+
+// Dallas uses mathematical values in its precondition. A matching truth table
+// never selects a binary. Only a reviewed spelling can change the build.
+function compareBound(text,oracle,onError){
+  try{
+    const test=compileExpression(text,{n:'nat'},'bool');
+    const parts=/^\s*n\s*(<=|>=|==|!=|[<≤>≥≡≠])\s*(0|[1-9]\d{0,2})\s*$/u.exec(text);
+    const op=parts&&(({'<=':'≤','>=':'≥','==':'≡','!=':'≠'})[parts[1]]??parts[1]);
+    const canonical=parts?'n '+op+' '+parts[2]:null;
+    let correct=0,first=null;
+    const results=oracle.map((target,n)=>{
+      let allowed;
+      try{allowed=test({n});}catch(e){throw Error('n = '+n+' · '+e.message);}
+      if(allowed===(target!==-1))correct++;
+      else first??=n;
+      return allowed;
+    });
+    return {canonical,correct,first,allows:n=>results[n]};
+  }catch(e){
+    onError?.(e.message);
+    return null;
+  }
 }
 
 return {compareBound};})();
@@ -1630,11 +2689,12 @@ function runBatch(request, {signal} = {}) {
 
 return {runBatch,sameRequest};})();
 const {mountPractice} = (()=>{
-// A practice repair is matched against authored scenarios. Learner text is
-// never evaluated as JavaScript or sent to the compiler or to a server.
+// Typed expressions and structural repairs have separate graders. Neither
+// can select a compiled build or issue a proof verdict.
 function mountPractice(item,ui){
-  const {$,node,icon,listing,section,show,log,comparisons,compareBound,saved,save,earn,runRust,travel}=ui;
+  const {$,node,icon,listing,section,show,log,comparisons,lessonMode,checkExpression,expressionInfo,saved,save,earn,runRust,travel}=ui;
   const {id,cases,choices}=item;
+  const info=lessonMode(id)==='expression'?expressionInfo(id):null;
   const proofFile=({'15':'Lib.antt','17':'Invariants.antt'})[id];
   const file=proofFile||'main.rt';
   const refs={};
@@ -1643,18 +2703,18 @@ function mountPractice(item,ui){
   $('.desk').classList.add('practice');
   for(const field of ['principle','brief','task'])$('#'+field).textContent=item[field];
   $('.tools strong').replaceChildren(icon('file'),file);
-  $('.rt .tag').replaceChildren(node('span',proofFile?'AnTT':'Rattle'),node('span','Practice · '+item.group));
+  $('.rt .tag').replaceChildren(node('span',proofFile?'AnTT':'Rattle'),node('span',(info?'Expression':'Guided repair')+' · '+item.group));
   $('#practice').remove();
-  const check=node('button','Check repair','run');check.id='check';check.prepend(icon('tick'));
+  const check=node('button',info?'Check expression':'Check repair','run');check.id='check';check.prepend(icon('tick'));
   $('.actions').replaceChildren(check,$('#reset'));
-  $('#verdict').textContent='Practice · Scenario checks only';
+  $('#verdict').textContent=info?'Practice · Expression evaluator':'Practice · Listed repairs only';
   const field=node('input');
   field.id='condition';
   field.type='text';
   field.autocomplete='off';
   field.spellcheck=false;
   field.autocapitalize='off';
-  field.maxLength=128;
+  field.maxLength=256;
   field.setAttribute('aria-label','Edit the highlighted repair');
   field.setAttribute('aria-describedby','preview');
   const editor=node('span',undefined,'condition-editor');
@@ -1727,8 +2787,6 @@ function mountPractice(item,ui){
     });
     show('One last signal',node('p',item.question),...answers,error);
   }
-  // The first lesson also accepts an original comparison over the byte domain.
-  const oracle=id==='01'?Array.from({length:256},(_,i)=>i===0?0:-1):null;
   function match(){
     // Ignore spacing around comparisons without joining split operators.
     const tokens=s=>s.trim().split(/(<=|>=|==|!=|[<>≤≥≡≠])/u).map(x=>x.trim().replace(/\s+/g,' '));
@@ -1747,37 +2805,51 @@ function mountPractice(item,ui){
     if(persist)save({condition:text});
     checked=null;
     pick(active);
-    const custom=oracle&&compareBound(text,oracle);
-    $('#preview').textContent=custom?'Try a repair or type a comparison with n.':'Choose a repair or type it in the highlighted line.';
+    field.removeAttribute('aria-invalid');
+    $('#preview').textContent=info?'Type an expression using '+info.variables+' or try an example.':'Choose one of these repairs or type it in the highlighted line.';
     log('ready',saved.star?'★ Practiced · Try another repair':'Ready for dispatch',
-      'Check the repair against '+cases.length+' cases, then answer one question to earn a star.');
+      info?'Return '+info.kind+'. Test '+info.scope+', then answer a question to earn a star.':
+        'Check the repair against '+cases.length+' cases, then answer one question to earn a star.');
   }
   field.oninput=()=>edit(field.value);
   select.onchange=()=>edit(select.value);
   field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check.click();}};
   check.onclick=()=>{
     const index=match();
-    const custom=oracle&&compareBound(field.value,oracle);
-    if(index<0&&!custom){
-      log('bad','Unrecognized repair',oracle?'Try n == 0 or another comparison with a whole number from 0 to 256.':
-        'Use one of the suggested repairs. This exercise checks the listed choices only.');
-      $('#result').scrollIntoView({block:'nearest'});
-      return;
+    let score,failure;
+    if(info){
+      let result;
+      try{result=checkExpression(id,field.value);}
+      catch(e){
+        field.setAttribute('aria-invalid','true');
+        log('bad','Check your expression',e.message);
+        $('#result').scrollIntoView({block:'nearest'});
+        return;
+      }
+      checked=result.checked;
+      score=result.correct+' / '+result.total+' checks';
+      const first=result.first;
+      if(first)failure=first.input+' · Expected '+first.want+', got '+first.got+'.';
+    }else{
+      if(index<0){
+        log('bad','Unrecognized repair','Use one of the suggested repairs. This exercise checks the listed choices only.');
+        $('#result').scrollIntoView({block:'nearest'});
+        return;
+      }
+      checked=item.outcomes[index];
+      score=checked.filter(Boolean).length+' / '+cases.length+' cases';
+      if(index!==item.answer)failure=item.feedback[index];
     }
-    checked=custom?cases.map(c=>custom.allows(parseInt(c.label,10))===(c.value===1)):item.outcomes[index];
     const wrong=checked.findIndex(v=>!v);
-    const success=custom?custom.first===null:wrong===-1;
     pick(wrong<0?active:wrong);
-    const feedback=index>=0?item.feedback[index]:success?'Only an empty track gets the green light.':
-      'At '+custom.first+' cars the light should be '+(custom.first===0?'green.':'red.');
-    const score=custom?custom.correct+' / 256 counts':checked.filter(Boolean).length+' / '+cases.length+' cases';
-    if(!success){
-      const reason=wrong<0?'n = '+custom.first:cases[wrong].label;
-      log('bad',score+' · Check '+reason,feedback);
+    if(failure){
+      const reason=wrong<0?'Counterexample':'Check '+cases[wrong].label;
+      log('bad',score+' · '+reason,failure);
+      if(info&&index>=0)$('#result').append(node('p',item.feedback[index]));
       $('#result').scrollIntoView({block:'nearest'});
       return;
     }
-    log('ok',score+' · Repair fits',feedback);
+    log('ok',score+' · Repair fits',item.feedback[item.answer]);
     quiz();
   };
   $('#hint').onclick=()=>{
@@ -1787,9 +2859,9 @@ function mountPractice(item,ui){
     hint=(hint+1)%(hints.length+1);
     $('#hint').textContent=['Hint','Next hint','Solution','Hide'][hint];
   };
-  $('#guide').onclick=()=>show('Field guide',node('p',item.group+' · '+item.principle),
+  $('#lesson-help').onclick=()=>show('Lesson help',node('p',item.group+' · '+item.principle),
     node('p','Read the targets on the left. Pick a repair or type it in the gold box. Check the repair, then solve one new problem to earn a practice star.'),
-    node('p','These scenarios check the listed repairs without compiling them. The Dallas lesson includes a recorded Rattle build and a runnable program.'),
+    node('p','Expression lessons accept alternative answers and check their results in a small interpreter. Guided repairs use the listed choices. Dallas also has a prebuilt Rattle program.'),
     node('p','Python and TypeScript show fixed examples. Run Rust executes the selected case in WebAssembly.'),
     section('Worked solution',item.code.replace('___',choices[item.answer]),true));
   $('#source').onclick=()=>show('Source files',section(file+' · practice excerpt',item.code.replace('___',()=>field.value),true),
@@ -1803,6 +2875,8 @@ function mountPractice(item,ui){
 }
 
 return {mountPractice};})();
+
+
 
 
 
@@ -1963,10 +3037,12 @@ function launch(lesson){
   }
   // A reviewed build applies only when the expression shown is its exact source.
   let comparison=null;
-  const draftLimit=64;
+  const draftLimit=256;
+  let issue='';
   const editor=node('span',undefined,'condition-editor');
   const condition=node('input');
   condition.id='condition';
+  condition.maxLength=draftLimit;
   condition.type='text';
   condition.autocomplete='off';
   condition.spellcheck=false;
@@ -2012,7 +3088,7 @@ function launch(lesson){
   function previewBound(count){
     const preview=$('#preview');
     if(!comparison){
-      preview.textContent='Compare n with a whole number from 0 to 256. Try n < 255 or n <= 254.';
+      preview.textContent=issue||'Type a Boolean expression using n.';
       return;
     }
     const {correct,first,allows}=comparison;
@@ -2077,7 +3153,9 @@ function launch(lesson){
   }
   async function select(persist=false){
     const ticket=++buildId;
-    comparison=compareBound(condition.value,lesson.oracle);
+    issue='';
+    comparison=compareBound(condition.value,lesson.oracle,msg=>{issue=msg;});
+    condition.style.width=Math.min(40,Math.max(10,condition.value.length+2))+'ch';
     condition.setAttribute('aria-invalid',String(!comparison));
     selection=lesson.variants.find(v=>v.choices.bound===condition.value);
     bound.value=selection?.id??'';
@@ -2092,7 +3170,7 @@ function launch(lesson){
     addition.classList.remove('obligation');
     if(!chosen){
       status('No build for this edit','proof-hold');
-      if(!comparison)return log('ready','Finish the comparison','Use <, <=, >, >=, == or != with a whole number from 0 to 256.');
+      if(!comparison)return log('bad','Check your expression',issue);
       if(lesson.variants.some(v=>v.choices.bound===comparison.canonical))
         return log('ready','Press Enter to apply','Use the reviewed spelling '+comparison.canonical+' to see the build status.');
       if(comparison.first===null)
@@ -2335,11 +3413,11 @@ function launch(lesson){
     ...Object.entries(selection.files).map(([path,text])=>section(path,text,true)),
     section('reference.rs',lesson.references.rust.text,true),section('reference.py',lesson.references.python.text,true),
     section('reference.ts',ts.text,true));
-  $('#guide').onclick=()=>{
+  $('#lesson-help').onclick=()=>{
     const dl=node('dl');
     for(const [name,meaning] of Object.entries(lesson.symbols))dl.append(node('dt',name),node('dd',meaning));
-    show('Field guide',node('p','Welcome to Dallas, station 06 of 20. Use Set signals for a short arithmetic puzzle. Type a comparison in the highlighted field or choose an example. Press Enter to apply a matching example.'),
-      node('p','Preview checks a single comparison against all 256 car counts. Use n, then <, <=, >, >=, == or != and a whole number from 0 to 256. A preview only checks your arithmetic.'),
+    show('Lesson help',node('p','Welcome to Dallas, station 06 of 20. Use Set signals for a short arithmetic puzzle. Type a comparison in the highlighted field or choose an example. Press Enter to apply a matching example.'),
+      node('p','Preview evaluates a Boolean expression over all 256 counts. Try n + 1 <= 255 or !(n == 255). Only reviewed code has compiler evidence.'),
       node('p','To clear the station, choose a bound with an accepted build, test all 256 inputs and answer the final question. Practice is separate.'),
       node('p','Proof shows the recorded check and what it covers. Run Rattle needs an accepted executable. Each run computes all 256 cases in an emulator and displays the selected row. Rust runs as WebAssembly.'),
       dl,section('Worked solution',lesson.explanation));
@@ -2392,12 +3470,15 @@ function enter(stop){
   $('h1').textContent=stop.name;
   $('#source').disabled=false;
   $('#verdict').className='caption';
+  $('#guide').disabled=false;
+  $('#guide').onclick=()=>openGuide('basics',currentId);
+  $('#flow-guide').onclick=()=>openGuide('station',currentId);
   $('#prev-station').hidden=stop.id==='01';
   $('#next-station').hidden=stop.id==='20';
   $('#prev-station').onclick=()=>travel(-1);
   $('#next-station').onclick=()=>travel(1);
   activeLesson=stop.id==='06'?launch(dallas):mountPractice(course.lessons[stop.id],{
-    $,node,icon,listing,section,show,log,comparisons,compareBound,saved,save,earn,runRust,travel
+    $,node,icon,listing,section,show,log,comparisons,lessonMode,checkExpression,expressionInfo,saved,save,earn,runRust,travel
   });
   progress();
   $('#loading').hidden=true;
@@ -2406,14 +3487,61 @@ function enter(stop){
   window.scrollTo(0,0);
 }
 
+// The guide has its own URL while the live desk stays mounted. Reading
+// another chapter must not change the active draft, input or earned credit.
+const guide=$('#travel-guide');
+const guideRoute=/^#\/guide\/(basics|game|0[1-9]|1[0-9]|20)$/;
+let chapter,guideHome,returnTo;
+function restoredId(name){
+  const id=history.state?.[name];
+  return typeof id==='string'&&/^(0[1-9]|1[0-9]|20)$/.test(id)?id:null;
+}
+function openGuide(page,id){
+  chapter=id;
+  location.hash='#/guide/'+(page==='station'?id:page);
+}
+function routeGuide(hash){
+  const token=guideRoute.exec(hash)?.[1];
+  if(!token&&guide.hidden)return false;
+  if(token&&guide.hidden){
+    const focused=document.activeElement;
+    returnTo={title:document.title,y:window.scrollY,
+      control:focused?.matches('#flow-guide,#guide')?focused:$('#guide')};
+    activeLesson?.onOpen?.();
+    if($('.info').open)$('.info').close();
+  }
+  for(const selector of ['.navbar','.scene','.desk','.travel','footer'])$(selector).hidden=!!token;
+  if(!token){
+    guide.hidden=true;
+    guide.replaceChildren();
+    document.title=returnTo.title;
+    window.scrollTo(0,returnTo.y);
+    returnTo.control.focus({preventScroll:true});
+    returnTo.control.scrollIntoView({block:'nearest'});
+    chapter=guideHome=returnTo=null;
+    return false;
+  }
+  guide.hidden=false;
+  const page=/^\d/.test(token)?'station':token;
+  chapter=page==='station'?token:restoredId('chapter')||chapter||currentId;
+  guideHome=restoredId('guideHome')||guideHome||currentId;
+  try{history.replaceState({guideHome,chapter},'');}catch{}
+  renderGuide(guide,{page,station:chapter,home:guideHome,mode:lessonMode,
+    navigate:openGuide,play:id=>{location.hash='#/signal/'+id;}});
+  document.title=$('#guide-heading').textContent+' · Travel guide · The Frontier Train';
+  window.scrollTo(0,0);
+  return true;
+}
+
 landscape(panorama,false);
 Promise.all([verified('lesson.json',manifestHash),verified('route.json',routeHash)]).then(([pilot,route])=>{
   dallas=JSON.parse(pilot);
   course=JSON.parse(route);
   const requested=/^#\/(?:signal|map)\/(0[1-9]|1[0-9]|20)$/.exec(location.hash);
-  const first=requested?.[1]??'01';
-  if(!requested)try{history.replaceState(null,'','#/signal/'+first);}catch{}
-  initMap(first,isCleared,()=>activeLesson?.onOpen?.(),enter,starred);
+  const ref=guideRoute.exec(location.hash)?.[1];
+  const first=requested?.[1]??(ref&&restoredId('guideHome')||(/^\d/.test(ref)?ref:'01'));
+  if(!requested&&!ref)try{history.replaceState(null,'','#/signal/'+first);}catch{}
+  initMap(first,isCleared,()=>activeLesson?.onOpen?.(),enter,starred,routeGuide);
 }).catch(e=>{
   $('#loading').textContent='Lesson unavailable. '+e.message+' Use the local preview server or the standalone build.';
 });
