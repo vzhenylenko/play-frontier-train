@@ -1,11 +1,13 @@
 # The Frontier Train
 
-[Play in your browser](https://vzhenylenko.github.io/play-frontier-train/) · [Explore the route](https://vzhenylenko.github.io/play-frontier-train/#/map/01)
+[Play from New Orleans](https://vzhenylenko.github.io/play-frontier-train/) · [Pick a station](https://vzhenylenko.github.io/play-frontier-train/#/map/01) · [Run Rattle in Dallas](https://vzhenylenko.github.io/play-frontier-train/#/signal/06)
 
-Ride from New Orleans through Denver to San Francisco and learn Rattle by solving a railway puzzle.
+Ride from New Orleans through Denver to San Francisco. Each of the 20 stations teaches one idea from Rattle, from testing a signal to proving that a loop will finish.
 
-**Lesson 06 in Dallas is playable.** In *One more car*, decide which trains can take an extra car without overflowing a byte. Type a condition in the highlighted field or choose an example. The preview checks all 256 starting counts. The example with an accepted build enables **Run Rattle** and **Test all 256**. Compare it with Python or run the Rust reference in your browser.
+- Type a comparison or choose a repair. Check the results and answer a follow-up question to earn a practice star.
+- Open **Python**, **Rust** or **TypeScript** beside the puzzle. Select a case in the diagram and choose **Run Rust** to run the Rust example in your browser.
+- At **Dallas**, try `n < 255` and choose **Run Rattle** or **Test all 256**. This example runs a prebuilt Rattle program. The other 19 lessons use practice scenarios. Full station clearance awaits additional build reports.
 
-The other 19 stops preview the curriculum. Station clearance is still in development. The game saves your draft locally in your browser.
+Drafts and practice stars stay in your browser. To play offline, download [the standalone game](docs/index.html) and open it in Chrome.
 
-This repository contains the browser build and [third-party notices](docs/notices.txt).
+[Third-party notices](docs/notices.txt)

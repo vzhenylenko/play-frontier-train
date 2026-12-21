@@ -1,5 +1,5 @@
 The Frontier Train
-Third-party notices for the lesson 06 preview.
+Third-party notices for the twenty-station preview.
 
 
 LICENSE
