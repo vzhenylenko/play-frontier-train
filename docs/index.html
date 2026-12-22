@@ -567,8 +567,6 @@ html:has(#atlas[open]){overflow:hidden}
 /* Travel guide uses the lesson palette, typefaces and native button styles. */
 #travel-guide {
   --guide-blue:#9acbff;
-  --wire:var(--good);
-  --span:44px;
   width:min(100%,1024px);
   margin:18px auto;
   border:1px solid var(--edge);
@@ -666,62 +664,16 @@ html:has(#atlas[open]){overflow:hidden}
   background:var(--panel);
   border-left:1px solid var(--edge);
 }
-#travel-guide .guide-diagram { margin-top:20px }
-#travel-guide .reasoning { --wire:var(--guide-blue) }
 #travel-guide .guide-stripe { margin-bottom:8px;gap:5px 12px }
 #travel-guide .guide-stripe strong {
   font:700 13px/1.4 var(--mono);
   letter-spacing:.06em;
   text-transform:uppercase;
-  color:var(--wire);
+  color:var(--good);
 }
-#travel-guide .guide-stripe span,
-#travel-guide .guide-path span {
+#travel-guide .guide-stripe span {
   font:13px/1.35 var(--mono);
   color:var(--dim);
-}
-#travel-guide .guide-path {
-  list-style:none;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:var(--span);
-  margin:0;
-  padding:0;
-}
-#travel-guide .guide-path li {
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:5px;
-  background:var(--panel);
-  border:1px solid var(--edge);
-  padding:12px 14px;
-}
-#travel-guide .guide-path code {
-  font:600 15px/1.4 var(--mono);
-  color:var(--text);
-  background:transparent;
-}
-#travel-guide .guide-path li:last-child { border-color:var(--wire) }
-#travel-guide .guide-path li:last-child code { color:var(--wire) }
-#travel-guide .guide-path li + li::before,
-#travel-guide .guide-path li + li::after {
-  content:"";
-  position:absolute;
-  top:calc(50% - 1px);
-  left:calc(7px - var(--span));
-  width:calc(var(--span) - 14px);
-  border-top:2px solid var(--wire);
-}
-#travel-guide .reasoning .guide-path li + li::before { border-top-style:dashed }
-#travel-guide .guide-path li + li::after {
-  width:9px;
-  height:9px;
-  border-right:2px solid var(--wire);
-  left:-17px;
-  top:calc(50% - 4.5px);
-  transform:rotate(45deg);
 }
 #travel-guide .guide-picker {
   display:grid;
@@ -767,24 +719,6 @@ html:has(#atlas[open]){overflow:hidden}
   #travel-guide .guide-top { padding:14px 16px }
   #travel-guide .guide-anatomy { grid-template-columns:1fr }
   #travel-guide .guide-meaning { border-left:none;border-top:1px solid var(--edge);padding:15px }
-  #travel-guide .guide-path { grid-template-columns:1fr;gap:30px }
-  #travel-guide .guide-path li {
-    display:grid;
-    align-items:center;
-    grid-template-columns:1fr 1.2fr;
-    gap:9px;
-    padding:10px 12px;
-  }
-  #travel-guide .guide-path li + li::before {
-    border:none;
-    border-left:2px solid var(--wire);
-    height:20px;
-    width:0;
-    left:33px;
-    top:-26px;
-  }
-  #travel-guide .reasoning .guide-path li + li::before { border-left-style:dashed }
-  #travel-guide .guide-path li + li::after { left:29.5px;top:-16px;transform:rotate(135deg) }
   #travel-guide .guide-bottom span { flex:1 1 152px }
 }
 @container (max-width:430px) {
@@ -797,15 +731,483 @@ html:has(#atlas[open]){overflow:hidden}
   #travel-guide .guide-picker { gap:6px }
   #travel-guide .guide-picker button { padding-inline:6px }
   #travel-guide select { padding-inline:4px }
-  #travel-guide .guide-path span,
   #travel-guide .guide-stripe span { font-size:12px }
-  #travel-guide .guide-path code { font-size:14px }
   #travel-guide .guide-samples button { padding:8px }
   #travel-guide dl { grid-template-columns:1fr;gap:4px }
   #travel-guide dd + dt { margin-top:7px }
 }
 @media (pointer:coarse) {
   #travel-guide button,#travel-guide summary,#travel-guide select { min-height:44px }
+}
+
+#travel-guide #guide-heading:focus {outline:none}
+#travel-guide .contract-figure {margin:14px 0 0}
+#travel-guide .contract-matrix {
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  background:var(--board);
+  font:15px/1.45 var(--mono);
+  text-align:center;
+}
+#travel-guide .contract-matrix :is(th,td) {padding:10px 6px;border:1px solid var(--edge)}
+#travel-guide .contract-matrix th {background:var(--panel);color:var(--guide-blue)}
+#travel-guide .contract-matrix th:first-child {text-align:left;padding-left:16px}
+#travel-guide .contract-matrix .agrees {background:#123436;color:var(--good)}
+#travel-guide .contract-matrix .mismatch {background:#3a252a;color:var(--bad);font-weight:700}
+#travel-guide .contract-figure figcaption {
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  background:var(--panel);border:1px solid var(--edge);border-top:0;
+  padding:14px 16px;gap:6px 14px;
+}
+#travel-guide .contract-figure figcaption strong {color:var(--accent)}
+#travel-guide .contract-figure figcaption code {font:15px/1.4 var(--mono);color:var(--guide-blue)}
+#travel-guide .contract-figure figcaption p {max-width:100%;width:100%;font-size:15px}
+#travel-guide .contract-formulas {
+  display:flex;flex-wrap:wrap;gap:8px 28px;
+  margin:12px 0;color:var(--guide-blue);
+}
+#travel-guide .contract-formulas code {font:15px/1.4 var(--mono)}
+@container (max-width:550px){
+  #travel-guide .contract-matrix {font-size:clamp(12px,3.25cqw,14px)}
+  #travel-guide .contract-matrix :is(td,th,th:first-child) {padding:8px 2px;text-align:center}
+  #travel-guide .contract-matrix th:first-child {width:24%}
+  #travel-guide .contract-figure figcaption {padding:10px}
+  #travel-guide .contract-figure figcaption code {font-size:14px}
+}
+
+#travel-guide .station-figure {
+  margin:16px 0 0;
+  border:1px solid var(--edge);
+  background:var(--board) var(--grid);
+  font-family:var(--figure-face);
+}
+#travel-guide .station-figure .guide-stripe {
+  margin:0;
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+  padding:9px 14px;
+}
+#travel-guide .station-figure .guide-stripe strong {color:var(--guide-blue)}
+.station-plot {padding:4px 0}
+.station-plot svg {display:block;width:100%;max-width:850px;height:auto;margin:auto;font-size:15px}
+.station-plot .station-narrow {display:none;max-width:398px}
+.station-plot .plot-label {font:600 13px var(--figure-face)}
+.station-plot .plot-mono {font:600 14px var(--mono)}
+.station-plot .plot-big {font:600 18px var(--mono)}
+#guide-trace {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:var(--panel);
+  border-top:1px solid var(--line);
+}
+#guide-trace div {padding:12px 16px;display:grid;gap:4px}
+#guide-trace div + div {border-left:1px solid var(--edge)}
+#guide-trace span {color:var(--dim);font:500 14px/1.4 var(--figure-face)}
+#guide-trace code {color:var(--text);font:600 15px/1.45 var(--mono)}
+#guide-trace div:last-child code {color:var(--accent)}
+@container (max-width:712px) {
+  .station-plot .station-wide {display:none}
+  .station-plot .station-narrow {display:block}
+  #guide-trace {grid-template-columns:1fr}
+  #guide-trace div {padding:9px 12px;grid-template-columns:1fr 1.1fr;gap:9px;align-items:center}
+  #guide-trace div + div {border-left:0;border-top:1px solid var(--line)}
+  #guide-trace code {font-size:14px}
+}
+
+#travel-guide .guide-chapters {
+  display:flex;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding:9px 24px;
+  gap:7px;
+}
+#travel-guide .guide-chapters button {
+  background:none;
+  color:var(--dim);
+  border:1px solid transparent;
+  box-shadow:none;
+  font:600 14px/1.3 var(--body);
+}
+#travel-guide .guide-chapters [aria-current] {
+  color:var(--accent);
+  border-color:#826c45;
+  background:var(--edit);
+}
+#travel-guide .build-probe h3 {font:400 34px/1 var(--face);margin:0 0 7px}
+#travel-guide .build-probe button {font-size:14px}
+#travel-guide .build-reading {
+  display:grid;
+  grid-template-columns:115px 1fr 110px;
+  gap:14px;
+  padding:14px 0;
+  border-top:1px solid var(--edge);
+}
+#travel-guide .build-reading:first-of-type {margin-top:10px}
+#travel-guide .build-reading strong {color:var(--guide-blue)}
+#travel-guide .build-reading code {font:600 14px/1.5 var(--mono)}
+#travel-guide .build-reading p {color:var(--dim);font-size:15px;margin-top:3px}
+#travel-guide .build-reading b {text-align:right;font:600 15px/1.5 var(--mono);color:var(--good)}
+
+/* The guide keeps the game's display type. Use text faces at drawing scale. */
+#travel-guide {
+  --figure-face:system-ui,-apple-system,sans-serif;
+  --board:#0d192a;
+  --grid:radial-gradient(circle,#35506a80 1px,transparent 1px) 0 0 / 18px 18px;
+}
+#travel-guide .language-list {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin:15px 0 20px;
+}
+#travel-guide .language-list button {
+  background:var(--panel);
+  padding:9px;
+  font:600 15px/1.35 var(--figure-face);
+}
+#travel-guide .language-list small { font:14px var(--mono);color:var(--dim) }
+#travel-guide .language-list [aria-pressed=true] { background:var(--accent);color:var(--ink);border-color:var(--accent) }
+#travel-guide .language-list [aria-pressed=true] small { color:#59390a }
+#travel-guide .guide-content > .build-figure {margin-top:18px}
+#travel-guide .figure-head {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#travel-guide .figure-head h3 { font:600 19px/1.3 var(--figure-face) }
+#travel-guide .figure-head a {color:var(--guide-blue);text-underline-offset:3px;font-size:14px}
+#travel-guide .figure-head a:focus-visible {outline:2px solid var(--accent)}
+#travel-guide .pipeline-intro {color:var(--dim);margin:5px 0 13px;font-size:15px;max-width:100%}
+#travel-guide .pipeline {margin:0;background:var(--board) var(--grid);border:1px solid var(--edge)}
+#travel-guide .pipeline figcaption {
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px 21px;
+  padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg);
+  font:500 13px/1.3 var(--figure-face);color:var(--dim)
+}
+#travel-guide .pipeline figcaption span {display:inline-flex;align-items:center;gap:7px}
+#travel-guide .pipeline figcaption span::before {content:"";width:24px;border-top:2px solid currentColor}
+#travel-guide .pipeline .key-proof::before {border-top:2px dashed var(--guide-blue)}
+#travel-guide .pipeline .key-cache::before {border-top:2px dotted #cdadff}
+#travel-guide .pipeline .key-run::before {border-color:var(--good)}
+#travel-guide .pipeline figcaption .step-tip {color:var(--text);margin-left:auto}
+#travel-guide .compiler-map {display:block;width:100%;height:auto;margin:0 auto;font-family:var(--figure-face)}
+#travel-guide .compiler-map.compiler-narrow {display:none;max-width:416px}
+.compiler-map text {pointer-events:none;user-select:none}
+.compiler-map .map-zone {font-size:13px;font-weight:650;letter-spacing:1px}
+.compiler-map .map-zone:not([fill]) {fill:#b8c9df}
+.compiler-map .map-label {font-size:14px;font-weight:530}
+.compiler-map [data-step] {cursor:pointer;outline:none}
+.compiler-map .map-node {fill:#182a40;stroke:#58728c;stroke-width:1.4}
+.compiler-map .map-title {font-size:17px;font-weight:650;fill:#f2f6fb}
+.compiler-map .map-sub {font-size:14px;fill:#bed0e3}
+.compiler-map .map-index {font:14px var(--mono);fill:var(--tint)}
+.compiler-map [data-step]:hover .map-node {stroke:#c1ddff}
+.compiler-map [aria-pressed=true] .map-node {fill:#352e22;stroke:var(--accent);stroke-width:2}
+.compiler-map [aria-pressed=true] :is(.map-index,.map-title) {fill:var(--accent)}
+.compiler-map [aria-pressed=true] .map-sub {fill:#f4e0b9}
+.compiler-map [data-step]:focus-visible .map-node {outline:2px solid white;outline-offset:3px}
+#travel-guide .step-info {
+  display:grid;grid-template-columns:1fr auto;gap:8px 18px;
+  padding:15px 18px;border:1px solid var(--edge);background:var(--panel);border-top:0;
+}
+#travel-guide .step-info strong {display:block;font:600 16px/1.4 var(--figure-face);color:var(--accent)}
+#travel-guide .step-info code {display:block;margin:4px 0 6px;color:var(--good);font:15px/1.4 var(--mono);overflow-wrap:anywhere}
+#travel-guide .step-info p {font-size:15px;max-width:100%}
+#travel-guide .step-nav {display:flex;gap:10px;align-items:center;align-self:start}
+#travel-guide .step-nav span {color:var(--dim);font:14px/1.4 var(--mono)}
+#travel-guide .step-nav button {font-size:20px}
+#travel-guide .build-compare {margin:26px 0}
+#travel-guide .build-compare h3 {font:400 34px/1 var(--face);margin:0 0 7px}
+#travel-guide .build-compare table {width:100%;margin-top:14px;border-collapse:collapse;text-align:left}
+#travel-guide .build-compare th {font-weight:600;color:var(--guide-blue)}
+#travel-guide .build-compare thead th {color:var(--dim);background:var(--panel);font:600 13px/1.5 var(--figure-face)}
+#travel-guide .build-compare th,#travel-guide .build-compare td {padding:10px 12px 7px}
+#travel-guide .build-compare [colspan] {color:var(--dim);font-size:15px;border-bottom:1px solid var(--line);padding-top:0;padding-bottom:12px}
+@container (max-width:812px){
+  #travel-guide .compiler-map.compiler-wide {display:none}
+  #travel-guide .compiler-map.compiler-narrow {display:block}
+  .compiler-map .map-title {font-size:16px}
+  .compiler-map .map-sub {font-size:13.5px}
+  #travel-guide .guide-chapters {padding:8px 12px;gap:4px;display:grid;grid-template-columns:repeat(3,1fr)}
+  #travel-guide .guide-chapters button {padding:7px 3px;font-size:13px}
+  #travel-guide .pipeline figcaption {gap:7px 12px}
+  #travel-guide .step-info {grid-template-columns:1fr}
+  #travel-guide .step-nav {grid-row:1;justify-content:space-between}
+  #travel-guide .build-reading {grid-template-columns:1fr auto;gap:6px}
+  #travel-guide .build-reading div {grid-row:2;grid-column:1/-1}
+}
+@container (max-width:600px){
+  #travel-guide .language-list {grid-template-columns:1fr 1fr;margin:12px 0 16px;gap:6px}
+  #travel-guide .language-list button {font-size:14px;padding:8px 4px}
+  #travel-guide .language-list small {font-size:12px}
+  #travel-guide .pipeline figcaption {padding:10px;font-size:12px;gap:6px 9px}
+  #travel-guide .pipeline figcaption span::before {width:14px}
+  #travel-guide .pipeline figcaption .step-tip {margin-left:0;width:100%}
+  #travel-guide .step-info {padding:12px}
+  #travel-guide .build-compare :is(table,tbody,tr,td,th) {display:block}
+  #travel-guide .build-compare thead {display:none}
+  #travel-guide .build-compare tbody th {padding:8px 0;margin-top:8px}
+  #travel-guide .build-compare td[data-key] {display:grid;grid-template-columns:80px auto;padding:3px 0;font-size:15px}
+  #travel-guide .build-compare td[data-key]::before {content:attr(data-key);color:var(--dim)}
+  #travel-guide .build-compare [colspan] {padding:8px 0 12px}
+}
+@container (max-width:430px){
+  #travel-guide .guide-chapters {padding:7px}
+  #travel-guide .guide-chapters button {font-size:12px}
+  #travel-guide .build-probe button {font-size:12px;padding:6px}
+  #travel-guide .build-probe .guide-samples {gap:5px}
+}
+#travel-guide .pipeline-quiz {margin-top:16px;border-left:3px solid var(--guide-blue);padding:5px 16px}
+#travel-guide .pipeline-quiz .guide-samples {margin-top:10px}
+#travel-guide .pipeline-quiz p:not(:empty) {margin-top:10px;font-size:15px}
+#travel-guide .pipeline-quiz .right {color:var(--good)}
+#travel-guide .pipeline-quiz .wrong {color:var(--accent)}
+
+#travel-guide .core-example {
+  border-top:1px solid var(--edge);
+  margin-top:26px;
+  padding-top:20px;
+  --core-label:system-ui, sans-serif;
+}
+#travel-guide .core-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+#travel-guide .core-heading h3 {
+  margin:0;
+  font:400 clamp(27px,3.6cqw,34px)/1.05 var(--face);
+}
+#travel-guide .core-figure {
+  margin:14px 0 0;
+  display:grid;
+  grid-template-columns:minmax(278px,34%) minmax(0,1fr);
+  background:#0d192a;
+  border:1px solid var(--edge);
+}
+#travel-guide .core-board {
+  background:radial-gradient(circle,#31465b80 1px,transparent 1px) 0 0 / 18px 18px;
+  padding-block:16px 4px;
+  border-left:1px solid var(--edge);
+  display:flex;
+  flex-direction:column;
+}
+#travel-guide .core-snippet {padding:16px 0;background:#0a1423}
+#travel-guide .core-figure .mini {
+  display:block;
+  font:600 13px/1.3 var(--core-label);
+  color:var(--dim);
+  padding:0 16px 10px;
+}
+#travel-guide .core-board .mini {color:var(--guide-blue)}
+#travel-guide .core-snippet div {
+  display:grid;
+  grid-template-columns:36px auto;
+  white-space:pre-wrap;
+  align-items:baseline;
+  padding:3px 9px;
+  border-left:3px solid transparent;
+}
+#travel-guide .core-snippet span {
+  font:13px/1.5 var(--mono);
+  color:var(--dim);
+}
+#travel-guide .core-snippet samp {font:14px/1.5 var(--mono)}
+#travel-guide .core-snippet .core-current {
+  border-left-color:var(--accent);
+  background:#342f28;
+  color:var(--accent);
+}
+#travel-guide .core-board svg {
+  display:block;
+  width:100%;
+  max-width:640px;
+  margin:auto;
+  height:auto;
+}
+#travel-guide .core-board text {font:500 14px var(--core-label)}
+#travel-guide .core-board .core-math {font:600 14px var(--mono)}
+#travel-guide .core-board .core-small {font:13px var(--core-label)}
+#travel-guide .core-board svg.core-narrow {display:none}
+#travel-guide .core-figure figcaption {
+  grid-column:1/-1;
+  padding:14px 18px;
+  background:var(--panel);
+  border-top:1px solid var(--edge);
+}
+#travel-guide .core-figure figcaption code,
+#travel-guide .core-figure figcaption span {
+  display:inline-block;
+  font:600 15px/1.6 var(--mono);
+  margin-right:20px;
+}
+#travel-guide .core-figure figcaption code {color:var(--good)}
+#travel-guide .core-figure figcaption .core-error {color:var(--bad)}
+#travel-guide .core-figure figcaption p,
+#travel-guide .core-proof p {color:var(--dim);font-size:15px;margin-top:5px;max-width:none}
+#travel-guide .core-proof {margin-top:14px}
+#travel-guide .core-proof > div {
+  display:grid;
+  gap:16px;
+  grid-template-columns:118px 218px 1fr;
+  align-items:baseline;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+#travel-guide .core-proof p {margin-top:0}
+#travel-guide .core-proof .core-proof-intro {color:var(--text);font-size:16px}
+#travel-guide .core-proof strong {color:var(--guide-blue)}
+#travel-guide .core-proof samp {font:14px/1.45 var(--mono)}
+@container (max-width:811px) {
+  #travel-guide .core-figure {grid-template-columns:1fr}
+  #travel-guide .core-board {border:none;border-top:1px solid var(--edge)}
+  #travel-guide .core-proof > div {grid-template-columns:1fr;gap:4px}
+}
+@container (max-width:520px) {
+  #travel-guide .core-board svg.core-wide {display:none}
+  #travel-guide .core-board svg.core-narrow {display:block;max-width:355px}
+  #travel-guide .core-board text {font-size:12px}
+  #travel-guide .core-board .core-math {font-size:13px}
+  #travel-guide .core-board .core-small {font-size:12px}
+  #travel-guide .core-figure figcaption {padding:12px}
+  #travel-guide .core-figure figcaption code,
+  #travel-guide .core-figure figcaption span {font-size:14px;margin-right:10px}
+}
+@container (max-width:430px) {
+  #travel-guide .core-example .guide-samples button {flex:1 0 40%}
+  #travel-guide .core-snippet div {padding:2px 6px;grid-template-columns:29px auto}
+  #travel-guide .core-snippet samp {font-size:13px}
+}
+
+#travel-guide .freight {
+  display:grid;
+  grid-template-columns:minmax(274px, 2fr) 3fr;
+  align-items:start;
+  gap:22px;
+  margin-top:20px;
+}
+#freight-examples {
+  width:100%;
+  border-collapse:collapse;
+  font:14px/1.4 var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+#freight-examples caption {
+  display:table-caption;
+  text-align:left;
+  padding-bottom:10px;
+}
+#freight-examples th,
+#freight-examples td {
+  text-align:right;
+  padding:8px;
+  border-bottom:1px solid var(--line);
+}
+#freight-examples th { background:var(--panel);color:var(--dim) }
+#freight-examples td:last-child { color:var(--dim) }
+#freight-examples td.match,
+#freight-status[data-state=pass] strong { color:var(--good) }
+#freight-examples td.mismatch,
+#freight-status[data-state=fail] strong,
+#freight-status[data-state=error] strong { color:var(--bad) }
+#freight-examples td.mismatch { text-decoration:underline }
+.freight-code {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--ink);
+  border:1px solid var(--edge);
+  margin-top:10px;
+  padding:14px;
+  font:16px/1.4 var(--mono);
+}
+.freight-code code { font:inherit;white-space:nowrap }
+#freight-answer {
+  min-height:78px;
+  resize:vertical;
+  overflow-wrap:anywhere;
+  flex:1;
+  width:100%;
+  background:var(--edit);
+  color:var(--accent);
+  border:1px solid var(--accent);
+  font:inherit;
+  padding:9px;
+}
+#freight-answer:focus-visible { outline:2px solid var(--accent);outline-offset:3px }
+#freight-answer::placeholder { color:var(--text);opacity:.8 }
+.freight-controls { display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 }
+#freight-submit { background:var(--accent);color:var(--ink);border-color:#ffe3a3 }
+#freight-status { padding:12px 14px;background:var(--panel);font-size:15px }
+#freight-status strong { display:block;font:600 14px/1.4 var(--mono);margin-bottom:5px }
+@container (max-width:810px) {
+  #travel-guide .freight { grid-template-columns:1fr;gap:18px }
+}
+@container (max-width:510px) {
+  .freight-code { display:grid;gap:5px;padding:10px }
+  .freight-controls { display:grid;grid-template-columns:1fr 1fr }
+  #travel-guide .freight-controls button { padding-inline:5px }
+  #freight-examples { font-size:13px }
+  #freight-examples th,
+  #freight-examples td { padding:6px 4px }
+}
+
+/* The brake car is always drawn last. Only its position changes. */
+#freight-tip {
+  display:grid;
+  grid-template-columns:3fr 2fr;
+  margin-top:18px;
+  border:1px solid var(--edge);
+  background:#0d192a;
+}
+#freight-tip .guide-stripe,
+#freight-tip .guide-detail {
+  grid-column:1/-1;
+  margin:0;
+  padding:12px 16px;
+}
+#freight-tip .guide-stripe {
+  background:var(--panel);
+  border-bottom:1px solid var(--edge);
+}
+#freight-tip .guide-stripe strong { color:var(--text) }
+#freight-tip .guide-samples { margin:0 }
+#freight-tip .guide-detail { border-top:1px solid var(--edge);max-width:none }
+.freight-track {
+  background:radial-gradient(#263c54 .8px,transparent 1px) center/12px 12px;
+  color:var(--good);
+  padding:18px 10px;
+  align-self:center;
+}
+.freight-track svg { display:block;width:100%;margin:6px 0 }
+.freight-track div {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  text-align:center;
+  font:600 14px/1.4 var(--mono);
+}
+.freight-track div:last-child { color:var(--text) }
+.freight-track span:last-child { color:var(--bad) }
+#freight-tip[data-load="4"] .five-crates,
+#freight-tip[data-load="5"] .four-crates { display:none }
+.freight-outcome {
+  align-self:center;
+  display:grid;
+  gap:6px;
+  padding:14px 20px;
+  border-left:1px solid var(--edge);
+}
+#freight-decision { font:400 30px/1 var(--face);color:var(--good) }
+#freight-tip[data-load="5"] #freight-decision { color:var(--bad) }
+@container (max-width:760px) {
+  #freight-tip { grid-template-columns:1fr }
+  .freight-track { margin:auto;width:min(100%,500px) }
+  .freight-outcome { padding:4px 16px 14px;border:0 }
+}
+@container (max-width:430px) {
+  .freight-track { padding-inline:3px }
+  .freight-track div { font-size:12px }
+  #freight-tip .guide-stripe, #freight-tip .guide-detail, .freight-outcome { padding-inline:10px }
 }
 
 /* A torn telegraph order beside the controls for this stop. */
@@ -1127,7 +1529,31 @@ html:has(#atlas[open]){overflow:hidden}
    </div>
  </dialog>
 </div>
-<template id="licenses"><pre>Jersey10-OFL.txt
+<template id="licenses"><pre>Frontier-Express-LICENSE.txt
+MIT License
+
+Copyright (c) 2026 Viacheslav Zhenylenko (original Frontier Express program code only)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Jersey10-OFL.txt
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -3014,7 +3440,1772 @@ function initMap(initialId, isCleared, onOpen, enter, starred, routeGuide) {
 }
 
 return {initMap};})();
+const {compileExpression} = (()=>{
+// Bounded practice language. Only the station supplies names and their types.
+// No calls, assignment, property traversal, loops or dynamic JavaScript.
+const limits={u8:255,u16:65535,u32:4294967295,usize:Number.MAX_SAFE_INTEGER,nat:Number.MAX_SAFE_INTEGER};
+const aliases=new Map([['≤','<='],['≥','>='],['≡','=='],['≠','!='],['×','&&'],['⊎','||']]);
+const levels=new Map([
+  ['||',1],['&&',2],
+  ['==',3],['!=',3],['<',3],['>',3],['<=',3],['>=',3],
+  ['+',4],['-',4],['*',5],['/',5],['%',5]
+]);
+
+function tokenize(source){
+  if(typeof source!=='string'||source.length>256)throw Error('Use up to 256 characters.');
+  const tokens=[];
+  const re=/\s+|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|\d+|==|!=|<=|>=|&&|\|\||./gu;
+  for(const [word] of source.matchAll(re)){
+    if(!word.trim())continue;
+    if(tokens.length===128)throw Error('Use up to 128 tokens.');
+    tokens.push(aliases.get(word)??word);
+  }
+  return tokens;
+}
+
+// 'integer' is a decimal literal or a purely literal computation awaiting
+// context. For example, the 1 in n + (1 + 2) inherits n's type.
+function merge(a,b){
+  if(a===b)return a;
+  if(a==='integer'&&b!=='bool')return b;
+  if(b==='integer'&&a!=='bool')return a;
+  throw Error('These types must agree. Found '+a+' and '+b+'.');
+}
+
+function binary(op,left,right){
+  const level=levels.get(op);
+  const operand=merge(left.type,right.type);
+  if(level<3&&operand!=='bool')throw Error(op+' needs two Boolean expressions.');
+  if(level>=3&&operand==='bool'&&op!=='=='&&op!=='!=')throw Error(op+' needs two numbers.');
+  return {op,left,right,operand,type:level<=3?'bool':operand};
+}
+
+function parse(tokens,types){
+  let pos=0;
+  function need(word){
+    if(tokens[pos++]!==word)throw Error('Expected '+word+' here.');
+  }
+  function block(depth){
+    need('{');
+    const value=expression(1,depth+1);
+    need('}');
+    return value;
+  }
+  function head(depth){
+    const word=tokens[pos++];
+    if(word===undefined)throw Error('An expression is missing.');
+    if(word==='('){
+      const value=expression(1,depth+1);
+      need(')');
+      return value;
+    }
+    if(word==='!'){
+      const arg=expression(6,depth+1);
+      if(arg.type!=='bool')throw Error('! needs a Boolean expression.');
+      return {op:'!',type:'bool',arg};
+    }
+    if(word==='if'){
+      const test=expression(1,depth+1);
+      if(test.type!=='bool')throw Error('An if condition must be Boolean.');
+      const yes=block(depth);
+      need('else');
+      const no=tokens[pos]==='if'?expression(6,depth+1):block(depth);
+      return {op:'if',type:merge(yes.type,no.type),test,yes,no};
+    }
+    if(word==='true'||word==='false')return {op:'literal',type:'bool',value:word==='true'};
+    if(/^\d/.test(word)){
+      if(word.length>1&&word[0]==='0')throw Error('Remove the leading zero.');
+      return {op:'literal',type:'integer',value:Number(word)};
+    }
+    if(/^[A-Za-z_]/.test(word)){
+      if(!types.has(word))throw Error('Unknown name '+word+'.');
+      return {op:'name',type:types.get(word),name:word};
+    }
+    throw Error('Unexpected '+word+' in this expression.');
+  }
+  function expression(minimum,depth){
+    if(depth>32)throw Error('Nest at most 32 levels.');
+    let left=head(depth),compared=false;
+    while(levels.get(tokens[pos])>=minimum){
+      const op=tokens[pos++],level=levels.get(op);
+      if(level===3){
+        if(compared)throw Error('Join separate comparisons with && or ||.');
+        compared=true;
+      }
+      left=binary(op,left,expression(level+1,depth+1));
+    }
+    return left;
+  }
+  const tree=expression(1,0);
+  if(pos!==tokens.length)throw Error('Unexpected '+tokens[pos]+' after the expression.');
+  return tree;
+}
+
+function checked(value,type){
+  if(type==='bool'){
+    if(typeof value!=='boolean')throw Error('Expected true or false.');
+  }else if(!Number.isSafeInteger(value)||value<0||value>limits[type]){
+    throw Error('Value outside the '+type+' range (0 to '+limits[type]+').');
+  }
+  return value;
+}
+
+// Each node produces one closure. Both sides are type checked, but an
+// untaken branch never reads its variables or performs its arithmetic.
+function lower(node,type,fallback){
+  const {op}=node;
+  if(op==='literal'){
+    const value=checked(node.value,type);
+    return ()=>value;
+  }
+  if(op==='name'){
+    return env=>{
+      if(!env||!Object.hasOwn(env,node.name))throw Error('Missing value for '+node.name+'.');
+      return checked(env[node.name],type);
+    };
+  }
+  if(op==='!'){
+    const arg=lower(node.arg,'bool',fallback);
+    return env=>!arg(env);
+  }
+  if(op==='if'){
+    const test=lower(node.test,'bool',fallback);
+    const yes=lower(node.yes,type,fallback),no=lower(node.no,type,fallback);
+    return env=>test(env)?yes(env):no(env);
+  }
+  const operand=node.operand==='integer'?(type==='bool'?fallback:type):node.operand;
+  const a=lower(node.left,operand,fallback),b=lower(node.right,operand,fallback);
+  switch(op){
+    case '&&':return env=>a(env)&&b(env);
+    case '||':return env=>a(env)||b(env);
+    case '==':return env=>a(env)===b(env);
+    case '!=':return env=>a(env)!==b(env);
+    case '<':return env=>a(env)<b(env);
+    case '>':return env=>a(env)>b(env);
+    case '<=':return env=>a(env)<=b(env);
+    case '>=':return env=>a(env)>=b(env);
+    case '+':return env=>checked(a(env)+b(env),type);
+    case '*':return env=>checked(a(env)*b(env),type);
+    // Mathematical natural subtraction in AnTT stops at zero. Machine
+    // unsigned subtraction instead needs a guard against underflow.
+    case '-':return type==='nat'?env=>Math.max(0,a(env)-b(env)):env=>checked(a(env)-b(env),type);
+    case '/':case '%':return env=>{
+      const x=a(env),y=b(env);
+      if(y===0)throw Error('The divisor cannot be zero.');
+      return op==='/'?Math.floor(x/y):x%y;
+    };
+    default:throw Error('Unsupported operator.');
+  }
+}
+
+function compileExpression(source,types,expected,options={}){
+  const names=new Map(Object.entries(types));
+  for(const type of [expected,...names.values()]){
+    if(type!=='bool'&&!Object.hasOwn(limits,type))throw Error('Unknown exercise type.');
+  }
+  // A comparison of two constants has no typed operand to infer from.
+  const fallback=options.literalType??(expected==='bool'?'nat':expected);
+  if(!Object.hasOwn(limits,fallback))throw Error('Unknown integer type.');
+  const tree=parse(tokenize(source),names);
+  merge(expected,tree.type);
+  return lower(tree,expected,fallback);
+}
+
+return {compileExpression};})();
+const {pipeline} = (()=>{
+// Dependency diagrams for common build configurations. The numbered nodes
+// define a reading order, not a compiler scheduler. Edges name dependencies.
+const paths = {
+  Game: {
+    title:'Practice and station clearance',
+    intro:'A lesson routes your answer to one of two practice checks. In Dallas, Run Rattle takes a separate path from a reviewed file to the mission grader.',
+    question:'Which action can clear Dallas?',
+    answers:['Pass practice','Run Rust','Pass the Rattle mission'],
+    correct:2,
+    feedback:'Clearance needs a verified Rattle build whose actual outputs pass the mission. Practice and comparison code cannot grant it.',
+    alt:'Practice checks typed expressions against a rule or compares a repair with the listed choices. A separate path checks the identity of a Dallas binary, runs it in an emulator and grades all byte inputs.',
+    nodes:[
+      ['file','Your answer','Lesson editor','ticket < 6','Station 05 accepts a Boolean expression. Station 12 asks you to move a line. Each lesson declares the kind of check it supports.'],
+      ['tree','Expression','Parse · type-check','ticket + 1 → number','The practice parser accepts a small expression language. A ticket guard must have type bool. An arithmetic result alone fails this check before any examples run.'],
+      ['graph','Evaluate','Compare cases','ticket ≤ 6 → fails at 6','The evaluator compares each answer with the station rule over the stated inputs. A counterexample can expose an extra accepted ticket. Passing covers the tested inputs only.'],
+      ['choice','Listed repair','Match a choice','let right = *b; reset(&mut n);','Some changes need a whole program or a proof script. Guided repairs match a selected or typed choice with a known edit. They cannot check arbitrary Rattle source.'],
+      ['file','Case notes','Known outcomes','Read both copies before reset','The exercise shows feedback written for that edit. Denver explains why a later shared read would conflict with an earlier exclusive reset.'],
+      ['seal','Practice','Lesson feedback','Check answer → follow-up','A correct repair or expression and its follow-up can earn a practice star. Dallas has a separate signal exercise. Neither a star nor a story clue certifies a build.'],
+      ['binary','Dallas build','Reviewed ELF','exact · n < 255','Select a reviewed variant. Only a successful build with its evidence and executable can start a run. The browser cannot compile an edited function.'],
+      ['shield','Identity','Check digest','SHA-256 of the selected file','The game checks the executable against its recorded digest. This binds the run to the reviewed bytes. Matching a digest alone says nothing about the train rule.'],
+      ['screen','Worker','Run emulator','254 → 255   ·   255 → −1','The worker runs the x86-64 executable in a WebAssembly emulator. Each printed line corresponds to one byte input.'],
+      ['seal','Mission','256 decisions','strict → 1 missed departure','The grader checks the run identity and all 256 outputs. A verified but overly strict program skips 254. Only a reviewed build that meets the mission earns Dallas clearance.']
+    ],
+    links:[[1,2],[2,3],[1,4],[4,5],[3,6],[5,6],[7,8,'proof'],[8,9,'run'],[9,10,'run']],
+    wide:{
+      at:[[102,161],[355,100],[605,100],[355,224],[605,224],[898,161],[102,381],[355,381],[605,381],[898,381]],
+      via:{'1-2':[[225,161],[225,100]],'1-4':[[225,161],[225,224]],'3-6':[[750,100],[750,161]],'5-6':[[750,224],[750,161]]},
+      zones:[[16,968,'Practice · answer checked in the browser']],
+      notes:[[174,309,'Run Rattle · Dallas only','run']],
+      height:450
+    },
+    narrow:{
+      at:[[172,54],[84,176],[84,298],[260,176],[260,298],[172,420],[84,568],[260,568],[260,690],[84,690]],
+      via:{'1-2':[[172,115],[84,115]],'1-4':[[172,115],[260,115]],'3-6':[[84,359],[172,359]],'5-6':[[260,359],[172,359]]},
+      notes:[[172,491,'Run Rattle · Dallas only','run']],
+      height:745
+    }
+  },
+  Rattle: {
+    title:'A verified Linux build',
+    question:'What turns away a full train when Dallas runs?',
+    answers:['The caller’s branch','The requires clause','The proof checker'],
+    correct:0,
+    feedback:'The caller explicitly compares n with 255 before calling next. The contract states a proof obligation at build time. It adds no runtime branch.',
+    intro:'Follow the solid line to the executable. The dashed path supplies evidence that the program satisfies its contract.',
+    source:'https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/README.md',
+    alt:'The front end produces MIR. Both the proof checker and the backend use it. AnTT checks the proof, and the verified backend connects that theorem to executable bytes. Dallas runs those bytes in an emulator.',
+    nodes:[
+      ['file','main.rt','Source + contract','requires { n < 255 }','The body adds one to a byte. The contract limits the inputs the caller may supply. Dallas puts the test in the caller, so there is no extra comparison inside next.'],
+      ['tree','Front end','Parse · type-check','next(n: u8) → u8','Resolve names and check the program’s types before lowering it. The type u8 alone permits 255. A type-correct addition can therefore still need an overflow proof.'],
+      ['graph','Typed MIR','Control flow','n < 255  ⇒  n + 1 ≤ 255','MIR is the compiler’s intermediate representation. The body supplies the operations to compile. Together with the contract, it also gives rise to proof obligations. The translation to MIR is trusted.'],
+      ['file','Lib.antt','Proof script','auto as default_tactic','The Dallas proof module selects a tactic to construct evidence for the arithmetic goals. Tactics can fail. A successful tactic still has to produce a proof the checker accepts.'],
+      ['shield','AnTT checker','Check evidence','255 + 1 = 256  →  reject','AnTT checks the evidence for the claims about MIR. With the weaker assumption n < 256, the witness 255 breaks the byte bound. That reviewed variant has no releasable executable.'],
+      ['seal','Crate theorem','Proved contract','result ≡ n + 1','The theorem covers allowed calls to next. The #[total] annotation adds termination and freedom from panic under the model. The unconfined driver and the game’s scoring rule have separate checks.'],
+      ['gears','Backend','Generate · link','MIR → x86-64 machine code','The verified build uses the program and its checked theorems. The backend generates instructions, assembles and links them. Its refinement theorem carries the MIR guarantees to the modeled Linux process.'],
+      ['binary','Linux ELF','Executable bytes','program.elf','ELF is the executable file format here. The guarantee depends on trusted source translation, the proof checker, library contracts and the machine model. It does not certify the browser emulator.'],
+      ['screen','Browser worker','x86-64 emulator','next(254) → 255','Dallas verifies the artifact digest, then runs that Linux binary in a WebAssembly emulator. The grader compares 256 printed decisions with the mission. A proof of safety alone cannot rule out a needless refusal.']
+    ],
+    // Edges use the one-based numbers printed on the diagram.
+    links:[[1,2],[2,3],[3,7],[3,5,'proof'],[4,5,'proof'],[5,6,'proof'],[6,7,'proof'],[7,8],[8,9,'run']],
+    wide:{
+      at:[[102,100],[301,100],[500,100],[102,274],[500,274],[699,274],[699,100],[898,100],[898,274]],
+      zones:[[16,567,'Source translation'],[604,180,'Code generation'],[804,180,'Distribution']],
+      labels:[[299,258,'default tactic','proof'],[400,191,'Proof obligations','proof'],[627,191,'evidence','proof'],[891,191,'load ELF','run']],
+      notes:[[102,202,'Proof input'],[898,351,'Game runtime','run']]
+    },
+    narrow:{
+      at:[[84,54],[260,54],[260,176],[84,176],[84,298],[84,420],[260,420],[260,542],[84,542]],
+      via:{'3-5':[[172,176],[172,298]],'3-7':[]},
+      labels:[[250,298,'MIR bodies'],[172,238,'goals','proof']]
+    }
+  },
+  Rust: {
+    title:'One program, two build targets',
+    question:'When n is 255, what does run_next return to JavaScript?',
+    answers:['None','−1','255'],
+    correct:1,
+    feedback:'checked_add returns None in Rust. The exported run_next converts that value to the signed integer −1. The game translates it back to the word None.',
+    intro:'The game builds reference.rs as a WebAssembly library. A native application can reuse the function with a main entry point. Choose the target before compiling.',
+    source:'https://rustc-dev-guide.rust-lang.org/overview.html',
+    alt:'From expanded syntax to type checking and MIR borrow checks, then code generation for either a native executable or a WebAssembly module. Each has a different execution environment.',
+    nodes:[
+      ['file','reference.rs','Rust source','fn next(n: u8) -> Option<u8>','The return type exposes both possible outcomes. A caller must handle the missing value to recover a byte on every path.'],
+      ['tree','Expanded AST','Parse · expand','tokens → syntax tree','rustc parses tokens into an abstract syntax tree, expands macros and resolves names. The compiler can now analyze program structure rather than raw text.'],
+      ['graph','HIR and MIR','Types · borrows','u8::checked_add → Option<u8>','Type checking uses the high-level representation (HIR). Borrow checking reasons about control flow in MIR. Neither decides the game’s overflow policy. The explicit checked_add operation returns None if the sum will not fit.'],
+      ['gears','Native target','LLVM · link','reference.rs + main → executable','For a typical native application, rustc specializes generic code. LLVM optimizes and generates target instructions, and a linker assembles the final executable with its dependencies.'],
+      ['chip','Native process','Host CPU','254u8.checked_add(1) → Some(255)','The operating system loads the executable. The processor runs machine instructions for the selected architecture. This is the native alternative to the game’s browser build.'],
+      ['binary','WebAssembly','LLVM · Wasm link','wasm32-unknown-unknown','For the browser target the toolchain emits a portable .wasm module. The Dallas reference exports run_next, which maps a missing byte to the integer −1.'],
+      ['screen','Wasm engine','Browser','None → −1 → None','The browser instantiates the module and calls its export. At 255, checked_add returns None. The wrapper sends −1 across the boundary and the UI displays None. The Rust function runs directly as Wasm.']
+    ],
+    links:[[1,2],[2,3],[3,4],[4,5,'run'],[3,6],[6,7,'run']],
+    wide:{
+      at:[[102,183],[301,183],[500,183],[699,104],[898,104],[699,270],[898,270]],
+      via:{'3-4':[[600,183],[600,104]],'3-6':[[600,183],[600,270]]},
+      zones:[[16,567,'Shared compiler stages'],[613,371,'Target-specific builds']],
+      notes:[[699,198,'Game target','run']],labels:[[301,91,'source → AST → HIR → MIR'],[301,280,'Ownership checked before execution','proof']]
+    },
+    narrow:{
+      at:[[84,54],[260,54],[172,176],[84,320],[84,448],[260,320],[260,448]],
+      via:{'2-3':[[260,115],[172,115]],'3-4':[[172,244],[84,244]],'3-6':[[172,244],[260,244]]},
+      labels:[[84,227,'native'],[260,227,'wasm32']],height:506
+    }
+  },
+  Python: {
+    title:'An imported module in CPython',
+    question:'On a fresh import, what can a valid .pyc skip?',
+    answers:['Module execution','Source compilation','Both steps'],
+    correct:1,
+    feedback:'The cache supplies a code object. Python still executes the module so its functions and other names become available.',
+    intro:'Consider a fresh interpreter importing a source module from disk. A valid cache bypasses compilation. Both paths still execute the module.',
+    source:'https://docs.python.org/3/reference/import.html#cached-bytecode-invalidation',
+    alt:'If cached bytecode is valid, CPython loads a code object directly. Otherwise it parses source, compiles instructions and assembles a code object. Either way CPython executes bytecode.',
+    nodes:[
+      ['file','reference.py','Module source','import reference','Assume the module is absent from sys.modules. The import machinery locates a source file and its possible bytecode cache. This differs from reusing an already loaded module.'],
+      ['choice','Valid .pyc?','Check cache','timestamp + size, or a hash','The source loader checks the bytecode version and applicable invalidation policy. A missing or stale cache normally sends the loader down the source compilation path.'],
+      ['tree','Syntax tree','Parse · scopes','if not 0 <= n < 255:','The parser creates an abstract syntax tree. Symbol analysis resolves scopes, so the compiler knows that n is a local parameter. Python annotations alone do not enforce argument types at runtime.'],
+      ['gears','Compile','Optimize CFG','AST → instructions → bytecode','CPython generates instructions, organizes them into a control-flow graph (CFG), optimizes the graph and assembles a code object. The importer may save compiled code in __pycache__.'],
+      ['cache','Cached code','Read .pyc','__pycache__/…pyc','On a cache hit the loader reconstructs the code object without recompiling the source. The cache stores compiled code, not the result of calling next_car.'],
+      ['binary','Code object','Bytecode + data','instructions · names · constants','The module code object includes bytecode and the data it references. Executing the module defines the function. Calling the function later executes its own code.'],
+      ['chip','CPython VM','Interpreter','next_car(254.5) → 255.5','At a call, the interpreter evaluates operations on actual objects. The range check accepts a float between 0 and 255. Python in this game is a read-only reference.']
+    ],
+    links:[[1,2],[2,3],[3,4],[2,5,'cache'],[4,6],[5,6,'cache'],[6,7,'run']],
+    wide:{
+      at:[[102,100],[301,100],[500,100],[699,100],[301,274],[699,274],[898,274]],
+      zones:[[16,368,'Import loader'],[413,368,'Source compilation'],[804,180,'Execution']],
+      labels:[[401,85,'miss'],[301,188,'hit','cache'],[500,257,'reuse bytecode','cache'],[699,187,'assemble']],
+      notes:[[898,96,'CPython'],[898,124,'Module import','run']]
+    },
+    narrow:{
+      at:[[172,54],[172,172],[260,298],[260,420],[84,420],[172,542],[172,664]],height:720,
+      via:{'2-5':[[172,236],[84,236]],'2-3':[[172,236],[260,236]],'4-6':[[260,481],[172,481]],'5-6':[[84,481],[172,481]]},
+      labels:[[84,298,'hit','cache'],[259,222,'miss']]
+    }
+  },
+  TypeScript: {
+    title:'Type checking and JavaScript emission',
+    question:'Which flag blocks output on type errors but emits JavaScript on success?',
+    answers:['--noEmit','--strict','--noEmitOnError'],
+    correct:2,
+    feedback:'--noEmitOnError gates emission on diagnostics. --strict changes which checks run. --noEmit suppresses JavaScript even on a clean build.',
+    intro:'For a JavaScript target, tsc can report type errors and still write output. The project’s emit settings control that decision.',
+    source:'https://www.typescriptlang.org/tsconfig/noEmitOnError.html',
+    alt:'The program is analyzed for type diagnostics and transformed for output. With noEmitOnError, errors also block the emitter. The runtime executes JavaScript, without the erased number annotation.',
+    nodes:[
+      ['file','Project files','.ts + tsconfig','n: number','The project defines root files, dependencies and compiler options. The number type includes fractional values. A whole-number check belongs in executable code.'],
+      ['tree','Program','Parse · bind','source files → syntax + symbols','The compiler parses source files and binds declarations to symbols. The checker and emitter use the resulting program. These paths describe dependencies rather than a fixed order.'],
+      ['shield','Type checker','Static analysis','const n: number = "4"','An assignment from a string to a number produces a diagnostic. These type checks need no execution of the JavaScript program.'],
+      ['alert','Diagnostics','Type errors','TS2322 · string → number','A type error can coexist with emitted JavaScript. The process can report failure even when an output file exists. Setting noEmitOnError blocks emission on reported errors.'],
+      ['choice','Emit policy','Compiler flags','--noEmit  /  --noEmitOnError','--noEmit skips JavaScript, declarations and source maps. Incremental builds may still write metadata. With --noEmitOnError, errors prevent emission. For an ordinary JavaScript build with both flags off, this type error alone need not block the emitter.'],
+      ['binary','JavaScript','Erase types','(n: number) → (n)','The emitter removes type annotations and transforms syntax as required by the target. The explicit Number.isInteger(n) call survives because it is a runtime operation.'],
+      ['screen','JS engine','Browser or Node','nextCar(254.5) → null','The JavaScript engine runs the emitted code. The number annotation has disappeared, but Number.isInteger still rejects 254.5. The game shows the reference as text.']
+    ],
+    links:[[1,2],[2,3,'proof'],[3,4,'proof'],[2,5],[4,5,'proof'],[5,6],[6,7,'run']],
+    wide:{
+      at:[[102,182],[301,182],[500,100],[699,100],[500,274],[699,274],[898,274]],
+      via:{'2-3':[[400,182],[400,100]],'2-5':[[400,182],[400,274]],'4-5':[[699,186],[500,186]]},
+      zones:[[16,368,'Project'],[414,369,'Analysis and emit'],[804,180,'Execution']],
+      labels:[[598,184,'noEmitOnError','proof'],[235,278,'--noEmit skips JavaScript']],
+      notes:[[898,96,'Runtime'],[898,124,'Types erased','run']]
+    },
+    narrow:{
+      at:[[84,54],[260,54],[84,176],[84,298],[260,389],[260,511],[84,511]],height:570,
+      via:{'2-3':[[260,115],[84,115]],'4-5':[[84,389]]},
+      labels:[[260,226,'emit path'],[114,370,'if noEmitOnError','proof']]
+    }
+  }
+};
+
+// Inline vector art stays sharp in the offline copy. The layouts use the
+// same nodes and edges but route them separately for narrow pages.
+const glyphs = {
+  file:'M5 2H14L19 7V22H5Z M14 2V8H19 M8 12H16 M8 16H14',
+  tree:'M9 2H15V8H9Z M12 8V12H5V16 M12 12H19V16 M2 16H8V22H2Z M16 16H22V22H16Z',
+  graph:'M2 2H9V8H2Z M15 16H22V22H15Z M2 16H9V22H2Z M5 8V16 M9 5H19V16',
+  gears:'M3 5H9V11H3Z M15 13H21V19H15Z M9 8H20 M17 5L20 8L17 11 M15 16H4 M7 13L4 16L7 19',
+  shield:'M12 2L21 5V11Q21 18 12 22Q3 18 3 11V5Z M7.5 11.5L11 15L17 8',
+  seal:'M4 3H20V16H4Z M8 7H16 M8 11H13 M8 16V22L12 20L16 22V16',
+  binary:'M2 5H6V11H2Z M10 5V11 M15 5V11 M19 5H22V11H19Z M4 15V21 M8 15H12V21H8Z M16 15H20V21H16Z',
+  chip:'M5 5H19V19H5Z M9 9H15V15H9Z M9 2V5 M15 2V5 M9 19V22 M15 19V22 M2 9H5 M2 15H5 M19 9H22 M19 15H22',
+  screen:'M2 4H22V18H2Z M12 18V21 M7 21H17 M6 8L9 11L6 14 M12 14H17',
+  cache:'M3 6C3 1 21 1 21 6V18C21 23 3 23 3 18Z M3 6C3 11 21 11 21 6 M3 12C3 17 21 17 21 12',
+  choice:'M12 1L23 12L12 23L1 12Z M9 10C9 6 15 6 15 10Q15 12 12 13V14 M12 17H12.1',
+  alert:'M12 2L23 21H1Z M12 9V14 M12 17H12.1'
+};
+const inks = {code:'#b8c9df',proof:'#8dc6ff',cache:'#cdadff',run:'#78e4c0'};
+
+function draw(tag, attrs, parent, content) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  if(content !== undefined) el.textContent = content;
+  parent.append(el);
+  return el;
+}
+
+// Trim a rectilinear connector to the node outlines. Round only the bends,
+// preserving straight terminal segments for arrowheads.
+function route(from, to, bends, halfWidth, halfHeight) {
+  const inset = ([x,y],[u,v],pad) => [
+    x + Math.sign(u-x)*(halfWidth+pad), y + Math.sign(v-y)*(halfHeight+pad)
+  ];
+  const start = inset(from, bends[0] || to, 1);
+  const end = inset(to, bends.at(-1) || from, 3);
+  const between = ([x,y],[u,v])=>[x+Math.sign(u-x)*5,y+Math.sign(v-y)*5];
+  let d = 'M'+start;
+  bends.forEach((point,i)=>{
+    d += ' L'+between(point,bends[i-1] || start)+' Q'+point+' '+between(point,bends[i+1] || end);
+  });
+  return d+' L'+end;
+}
+
+function schematic(lang,compact,select) {
+  const layout = compact ? lang.narrow : lang.wide;
+  const width = compact ? 344 : 1000;
+  const height = layout.height || (compact ? 598 : 368);
+  const w = compact ? 144 : 162;
+  const h = compact ? 86 : 94;
+  const host = document.createDocumentFragment();
+  const svg = draw('svg',{class:'compiler-map '+(compact?'compiler-narrow':'compiler-wide'),role:'group',
+    'aria-label':lang.title,viewBox:'0 0 '+width+' '+height},host);
+  draw('desc',{},svg,lang.alt);
+  const defs = draw('defs',{},svg);
+  const key = compact ? 'port' : 'land';
+  for(const [kind,color] of Object.entries(inks)) {
+    const marker = draw('marker',{id:key+'-arrow-'+kind,markerWidth:6,markerHeight:6,
+      refX:5,refY:3,orient:'auto',viewBox:'0 0 6 6'},defs);
+    draw('path',{d:'M0 0L6 3L0 6L1.5 3Z',fill:color},marker);
+  }
+  for(const [x,span,name] of layout.zones || []){
+    draw('text',{x:x+3,y:27,class:'map-zone'},svg,name.toUpperCase());
+    draw('path',{d:'M'+x+' 40v-5h'+span+'v5',stroke:'#42617e',fill:'none'},svg);
+  }
+  for(const [from,to,kind='code'] of lang.links) {
+    const bends = layout.via?.[from+'-'+to] || [];
+    const d = route(layout.at[from-1], layout.at[to-1], bends, w/2, h/2);
+    draw('path',{d,fill:'none',stroke:inks[kind],'stroke-width':2,
+      'data-edge':from+'-'+to,'stroke-dasharray':kind==='proof'?'5 4':kind==='cache'?'2 4':'none',
+      'marker-end':'url(#'+key+'-arrow-'+kind+')'},svg);
+  }
+  function caption(x,y,text,kind='code',note=false) {
+    if(!note) {
+      const span = text.length*8.25+14;
+      draw('rect',{x:x-span/2,y:y-11,width:span,height:22,rx:4,fill:'#0d192a'},svg);
+    }
+    draw('text',{x,y:y+5,fill:inks[kind],'text-anchor':'middle',class:note?'map-zone':'map-label'},svg,
+      note ? text.toUpperCase() : text);
+  }
+  for(const label of layout.labels || []) caption(...label);
+  for(const [x,y,text,kind] of layout.notes || []) caption(x,y,text,kind,true);
+
+  lang.nodes.forEach(([icon,title,sub],i)=>{
+    const [cx,cy] = layout.at[i];
+    const tone = lang.links.find(([,to])=>to===i+1)?.[2] || 'code';
+    const item = draw('g',{transform:'translate('+(cx-w/2)+' '+(cy-h/2)+')',
+      'data-step':i+1,'aria-label':(i+1)+'. '+title+', '+sub,
+      role:'button','aria-controls':'build-detail',tabindex:0,style:'--tint:'+inks[tone]},svg);
+    const fold = icon==='file'||icon==='binary'||icon==='seal';
+    if(fold) {
+      draw('path',{d:'M0 0H'+(w-14)+'L'+w+' 14V'+h+'H0Z',class:'map-node'},item);
+      draw('path',{d:'M'+(w-14)+' 0v14h14',stroke:'var(--tint)',fill:'none'},item);
+    } else {
+      draw('rect',{x:0,y:0,width:w,height:h,rx:icon==='choice'?19:7,class:'map-node'},item);
+    }
+    draw('path',{transform:'translate(12 10) scale(.9)',d:glyphs[icon],stroke:'var(--tint)',
+      'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},item);
+    draw('text',{x:w-(fold?22:13),y:26,'text-anchor':'end',class:'map-index'},item,String(i+1).padStart(2,'0'));
+    draw('text',{x:12,y:h-34,class:'map-title'},item,title);
+    draw('text',{x:12,y:h-13,class:'map-sub'},item,sub);
+    item.addEventListener('click',()=>select(i,true));
+    item.addEventListener('keydown',evt=>{
+      if(evt.altKey || evt.ctrlKey || evt.metaKey || evt.shiftKey)return;
+      const delta = {ArrowLeft:-1,ArrowRight:1,ArrowDown:1,ArrowUp:-1,Enter:0,' ':0}[evt.key];
+      if(!Number.isInteger(delta))return;
+      evt.preventDefault();
+      const next = (i+delta+lang.nodes.length)%lang.nodes.length;
+      select(next);
+      svg.querySelector('[data-step="'+(next+1)+'"]').focus();
+    });
+  });
+  return svg;
+}
+
+function pipeline(name, {element,action}) {
+  const lang = paths[name];
+  const section = element('section',undefined,'build-figure');
+  const top = element('div',undefined,'figure-head');
+  top.append(element('h3',lang.title));
+  if(lang.source) {
+    const link = element('a','Documentation ↗');
+    link.href=lang.source;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.setAttribute('aria-label',name+' documentation (opens a new tab)');
+    top.append(link);
+  }
+  section.append(top,element('p',lang.intro,'pipeline-intro'));
+  const figure = element('figure',undefined,'pipeline');
+  const legend = element('figcaption');
+  const keys = {code:'Program',proof:'Evidence',cache:'Cache hit',run:'Execution'};
+  if(name==='Game') { keys.code='Practice'; keys.proof='Build identity'; }
+  if(name==='TypeScript') keys.proof='Type analysis';
+  for(const [key,label] of Object.entries(keys)) {
+    if(lang.links.some(edge=>(edge[2]||'code')===key))
+      legend.append(element('span',label,'key-'+key));
+  }
+  legend.append(element('b','Select a stage to inspect it','step-tip'));
+  const detail = element('div',undefined,'step-info');
+  detail.id='build-detail';
+  const title = element('strong');
+  const code = element('code');
+  const why = element('p');
+  const live = element('div');
+  live.setAttribute('aria-live','polite');
+  live.setAttribute('aria-atomic','true');
+  live.append(title,code,why);
+  const control = element('div',undefined,'step-nav');
+  let step = 0;
+  const move = delta=>select((step+delta+lang.nodes.length)%lang.nodes.length);
+  const previous=action('←',()=>move(-1));
+  previous.setAttribute('aria-label','Previous step');
+  const next=action('→',()=>move(1));
+  next.setAttribute('aria-label','Next step');
+  const position = element('span');
+  control.append(previous,position,next);
+  detail.append(live,control);
+  function select(index,reveal=false) {
+    step=index;
+    for(const node of figure.querySelectorAll('[data-step]')){
+      const active=Number(node.dataset.step)===index+1;
+      node.setAttribute('aria-pressed',String(active));
+      node.setAttribute('tabindex',active?'0':'-1');
+    }
+    const [,label,,example,explanation] = lang.nodes[step];
+    position.textContent=(index+1)+' / '+lang.nodes.length;
+    title.textContent=label;
+    code.textContent=example;
+    why.textContent=explanation;
+    // A tap near the top of a tall figure can otherwise update an unseen panel.
+    if(reveal && detail.getBoundingClientRect().top > window.innerHeight-100)
+      detail.scrollIntoView({block:'nearest'});
+  }
+  figure.append(legend,schematic(lang,false,select),schematic(lang,true,select));
+  select(0);
+  const quiz=element('div',undefined,'pipeline-quiz');
+  const controls=element('div',undefined,'guide-samples');
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label',lang.question);
+  const feedback=element('p');
+  feedback.setAttribute('role','status');
+  const choices=lang.answers.map((answer,i)=>{
+    const button=action(answer,()=>{
+      choices.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+      const correct=i===lang.correct;
+      const result=element('strong',correct?'Correct. ':'Try again. ');
+      result.className=correct?'right':'wrong';
+      feedback.replaceChildren(result,lang.feedback);
+    });
+    button.dataset.prediction=i;
+    return button;
+  });
+  controls.append(...choices);
+  quiz.append(element('strong',lang.question),controls,feedback);
+  section.append(figure,detail,quiz);
+  return section;
+}
+
+return {pipeline};})();
+const {buildPaths} = (()=>{
+
+
+// These are common build paths and worked examples, never a compiler invocation.
+// Outputs follow the four Dallas references. The last probe is outside u8.
+const builds = [
+  {
+    name:'Rattle', ext:'.rt', steps:['Types + proofs','x86-64 ELF','Linux on x86-64'],
+    game:'Dallas runs a prebuilt executable in an x86-64 emulator. Typing a new expression uses the practice checker.',
+    guard:'n < 255', results:['255','Skip · −1','Outside u8'],
+    why:['The caller admits 254. The proved function adds one.','The caller skips the call and prints −1. The requires clause adds no runtime branch.','A byte parameter cannot receive a fraction directly. There is no implicit conversion in this example.'],
+  },
+  {
+    name:'Rust', ext:'.rs', steps:['Types + borrows','Native binary','Target CPU'],
+    game:'Here Rust targets WebAssembly instead. Run Rust calls a precompiled .wasm reference in the browser.',
+    guard:'n.checked_add(1)', results:['Some(255)','None','Outside u8'],
+    why:['The sum fits, so the function returns Some(255).','The input fits in a byte. Its successor does not, so checked_add returns None.','A fraction cannot be passed directly as a u8. Converting it first would be a different program.'],
+  },
+  {
+    name:'Python', ext:'.py', steps:['CPython compiler','Bytecode','CPython VM'],
+    game:'The Python panel shows the reference as text. These examples follow its explicit range check.',
+    guard:'0 <= n < 255', results:['255','None','255.5'],
+    why:['The range check passes and the function returns 254 + 1.','The explicit check fails at 255. The function returns None.','The range check admits a float. To accept only Python integers and exclude booleans, also require type(n) is int.'],
+  },
+  {
+    name:'TypeScript', ext:'.ts', steps:['tsc checks + emits','JavaScript','JavaScript engine'],
+    game:'The TypeScript panel shows source only. The integer and range checks in the reference survive compilation.',
+    guard:'Number.isInteger(n) && n >= 0 && n < 255', results:['255','null','null'],
+    why:['The value is an integer in range. The addition produces 255.','The value passes the integer check but fails the upper bound.','The number type allows fractions. Number.isInteger rejects this value at runtime.'],
+  }
+];
+
+function buildPaths(panel, {element, action, heading, navigate}) {
+  panel.append(heading('From source to execution'));
+  const selector = element('div',undefined,'language-list');
+  selector.setAttribute('role','group');
+  selector.setAttribute('aria-label','Choose a compilation diagram');
+  const figure = element('div');
+  figure.id = 'toolchain';
+  const tabs = builds.map(({name,ext},i)=>{
+    const button = action(name,()=>choose(i));
+    button.append(element('small',ext));
+    button.dataset.build = name;
+    button.setAttribute('aria-controls',figure.id);
+    return button;
+  });
+  function choose(index) {
+    tabs.forEach((button,i)=>button.setAttribute('aria-pressed',String(index === i)));
+    figure.replaceChildren(pipeline(builds[index].name,{element,action}));
+  }
+  selector.append(...tabs);
+  choose(0);
+  panel.append(selector,figure);
+
+  const compare = element('section',undefined,'build-compare');
+  compare.append(element('h3','What reaches the player?'),
+    element('p','The four panels show the same operation. Only two languages ship executable examples in this game.'));
+  const table = element('table');
+  table.setAttribute('aria-label','Common tools, outputs and game runtimes');
+  const header = table.createTHead().insertRow();
+  const labels = ['Language','Build step','Output','Runtime'];
+  for (const label of labels) {
+    const cell = element('th',label);
+    cell.scope = 'col';
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const {name,steps,game} of builds) {
+    const row = body.insertRow();
+    const cell = element('th',name);
+    cell.scope = 'row';
+    row.append(cell);
+    steps.forEach((text,i)=>{
+      const td = row.insertCell();
+      td.dataset.key = labels[i+1];
+      td.textContent = text;
+    });
+    const context = body.insertRow().insertCell();
+    context.colSpan=4;
+    context.textContent=game;
+  }
+  compare.append(table);
+  panel.append(compare);
+
+  const probe = element('section',undefined,'build-probe');
+  const title = element('h3','Who checks the input?');
+  const controls = element('div',undefined,'guide-samples');
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Compare Dallas inputs');
+  const readings = element('div',undefined,'build-readings');
+  readings.id = 'build-readings';
+  readings.setAttribute('aria-live','polite');
+  const inputs = ['254','255','254.5'];
+  const inputsUI = inputs.map((n,i)=>{
+    const button = action('n = '+n,()=>trace(i));
+    button.dataset.probe = n;
+    button.setAttribute('aria-controls',readings.id);
+    return button;
+  });
+  function trace(index) {
+    inputsUI.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    const context = index===2
+      ? 'Outside the mission · Pass the fraction directly, with no rounding or conversion.'
+      : 'Dallas · Add one car only when the new count still fits in a byte.';
+    readings.replaceChildren(element('p',context,'guide-detail'));
+    for (const {name,guard,results,why} of builds) {
+      const row = element('div',undefined,'build-reading');
+      row.dataset.language = name;
+      const code = element('div');
+      code.append(element('code',guard),element('p',why[index]));
+      row.append(element('strong',name),code,element('b',results[index]));
+      readings.append(row);
+    }
+  }
+  controls.append(...inputsUI);
+  trace(1);
+  probe.append(title,element('p','Predict which reference would let half a car through. Check your prediction against the three worked examples.'),controls,readings);
+  const bottom = element('div',undefined,'guide-bottom');
+  bottom.append(element('span','Next · Values, contracts, borrowing and loops'),
+    action('Read Rattle core →',()=>navigate('basics/core')));
+  panel.append(probe,bottom);
+}
+
+return {buildPaths};})();
+const {coreExamples} = (()=>{
+// Worked examples. Only the guide state changes when the reader steps through a figure.
+const blue = 'var(--guide-blue)', green = 'var(--good)', yellow = 'var(--accent)';
+const red = 'var(--bad)', muted = 'var(--dim)', edge = 'var(--edge)', ink = '#0d192a';
+
+function svg(parent, tag, attributes, text) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+// Keep text readable at phone widths. Each drawing uses a separate narrow layout.
+function plot(parent, compact, height, description) {
+  const width = compact ? 268 : 532;
+  const root = svg(parent, 'svg', {
+    viewBox:'0 0 ' + width + ' ' + height, role:'img', 'aria-label':description,
+    class:compact ? 'core-narrow' : 'core-wide'
+  });
+  const text = (x,y,value,fill=muted,anchor='middle',css='') =>
+    svg(root,'text',{x,y,fill,'text-anchor':anchor,class:css},value);
+  const line = (d,stroke=edge,props={}) =>
+    svg(root,'path',{d,fill:'none',stroke,'stroke-width':1.5,...props});
+  const rect = (x,y,w,h,fill,props={}) =>
+    svg(root,'rect',{x,y,width:w,height:h,fill,...props});
+  return {root,width,text,line,rect};
+}
+
+function lifetimes(parent, compact, early) {
+  const {root,width,text,line,rect} = plot(parent,compact,238,early
+    ? 'Shared borrow b lasts until line 5. The exclusive reset at line 4 would overlap b.'
+    : 'Shared borrow a ends at line 3 and b at line 4. Exclusive reset at line 5 is allowed.');
+  const start = compact ? 78 : 144;
+  const step = (width - start - (compact ? 22 : 46)) / 4;
+  const x = i => start + step * (i-1);
+  const end = early ? 5 : 4, reset = early ? 4 : 5;
+  const radius = compact ? 12 : 22;
+
+  text(10,24,'Line',muted,'start');
+  const labels = ['Bind a','Bind b','Read a',early ? 'Reset' : 'Read b',early ? 'Read b' : 'Reset'];
+  labels.forEach((label,i)=>{
+    const position = x(i+1);
+    const color = reset === i+1 ? (early ? red : yellow) : muted;
+    line('M'+position+' 47V182',edge,{'stroke-dasharray':'3 4'});
+    text(position,24,'0'+(i+1),color,'middle','core-math');
+    if (!compact) text(position,42,label,color);
+  });
+  for (const [y,name,access] of [[72,'a','shared'],[118,'b','shared'],[164,'&mut n','exclusive']]) {
+    text(10,y-3,name,access==='shared' ? blue : yellow,'start','core-math');
+    text(10,y+13,access,muted,'start','core-small');
+    line('M'+(start-radius)+' '+y+'H'+(width-8));
+  }
+  if (early) {
+    rect(x(reset)-radius,99,radius*2,84,red,{opacity:0.16,class:'core-overlap'});
+    for (const sign of [-1,1]) line('M'+(x(reset)+sign*radius)+' 99V183',red,{'stroke-dasharray':'3 3'});
+  }
+  for (const [y,from,to] of [[72,1,3],[118,2,end]]) {
+    rect(x(from),y-8,x(to)-x(from),16,blue,{opacity:0.15});
+    line('M'+x(from)+' '+y+'H'+x(to),blue,{'stroke-width':2,'stroke-dasharray':'6 3'});
+    svg(root,'circle',{cx:x(from),cy:y,r:5,fill:ink,stroke:blue,'stroke-width':2});
+    rect(x(to)-5,y-5,10,10,blue);
+  }
+  rect(x(reset)-radius,156,radius*2,16,early ? red : yellow,{rx:2});
+  if (early) {
+    svg(root,'circle',{cx:x(reset),cy:118,r:10,fill:ink,stroke:red,'stroke-width':2});
+    line('M'+(x(reset)-4)+' 114l8 8m0 -8l-8 8',red,{'stroke-width':2});
+  }
+  text(width/2,203,early ? 'Line 04 overlaps b' : 'Line 05 has exclusive access',early ? red : yellow);
+  svg(root,'circle',{cx:width/2-84,cy:224,r:4,fill:ink,stroke:blue,'stroke-width':2});
+  text(width/2-73,228,'Borrow',muted,'start','core-small');
+  rect(width/2+9,220,8,8,blue);
+  text(width/2+24,228,'Last read',muted,'start','core-small');
+}
+
+// The cursor is a boundary. At i = length it sits after the last car and no read occurs.
+function inspection(parent, compact, index, cars, count) {
+  const exit = index === cars.length;
+  const {root,width,text,line,rect} = plot(parent,compact,compact ? 279 : 244,
+    'Cars 1, 0, 1. Inspected '+index+' cars. Occupied '+count+'. '+
+    (exit ? 'The guard fails and returns '+count+'.' : 'Next read is car '+index+', containing '+cars[index]+'. Advance i and retest.'));
+  root.dataset.branch = exit ? 'exit' : 'repeat';
+  const dx = compact ? 67 : 126;
+  const left = (width - dx*cars.length) / 2;
+  const cursor = left + index*dx;
+  const side = compact ? 6 : 10;
+  line('M14 77H'+(width-14)+'M14 81H'+(width-14));
+  for (const [i,bit] of [...cars].entries()) {
+    const center = left + dx*(i+.5);
+    const color = i < index ? green : i === index ? yellow : muted;
+    const bodyWidth = dx - side*2;
+    rect(center-bodyWidth/2,38,bodyWidth,30,ink,{stroke:color,'stroke-width':1.5,rx:3});
+    rect(center-bodyWidth/2,38,bodyWidth,30,color,{opacity:i<index ? 0.18 : 0.05});
+    line('M'+(center-dx/2+1)+' 61h'+side+'M'+(center+dx/2-1)+' 61h-'+side,color);
+    for (const sign of [-1,1]) {
+      svg(root,'circle',{cx:center+sign*bodyWidth*.3,cy:72,r:4,stroke:color,fill:ink,'stroke-width':2});
+    }
+    text(center,58,bit,color,'middle','core-math');
+    text(center,99,i<index ? 'Seen' : i===index ? 'Next' : 'Unread',color);
+  }
+  text(cursor,17,'i = '+index,yellow,'middle','core-math');
+  line('M'+cursor+' 25V86',yellow,{'stroke-dasharray':'3 3'});
+  svg(root,'path',{d:'M'+(cursor-5)+' 23h10l-5 7Z',fill:yellow});
+
+  // Back-edge and exit are both visible. Only the route taken at this guard is lit.
+  const again = exit ? edge : green;
+  const done = exit ? green : edge;
+  const testX = compact ? 62 : 94, atY = 146;
+  const readX = compact ? 200 : 268;
+  const advanceX = compact ? readX : 448, advanceY = compact ? 211 : atY;
+  const readWidth = compact ? 104 : 130;
+  const branch = exit ? muted : green, result = exit ? green : muted;
+  const arrow = (x,y,rotate,color) => svg(root,'path',{
+    d:'M-8 -4L0 0L-8 4Z',transform:'translate('+x+' '+y+') rotate('+rotate+')',fill:color
+  });
+  const node = (x,y,w,stroke,label) => {
+    rect(x-w/2,y-18,w,36,ink,{rx:3,stroke,'stroke-width':1.5});
+    text(x,y+5,label,stroke===edge ? muted : stroke,'middle','core-math');
+  };
+  line('M'+testX+' 117l44 29-44 29-44-29Z',yellow);
+  text(testX,151,'i < 3',yellow,'middle','core-math');
+  const readLeft = readX - readWidth/2;
+  line('M'+(testX+44)+' 146H'+readLeft,again);
+  arrow(readLeft,146,0,again);
+  text((testX+44+readLeft)/2,137,'Yes',branch);
+  node(readX,146,readWidth,again,exit ? 'Read car' : cars[index]==='1' ? 'n += 1' : 'Keep n');
+  if (compact) {
+    line('M200 164V193',again);
+    arrow(200,193,90,again);
+    line('M200 229V245Q200 256 189 256H19Q8 256 8 245V157Q8 146 18 146',again);
+    arrow(18,146,0,again);
+    text(103,248,'Retest',branch);
+  } else {
+    line('M333 146H396',again);
+    arrow(396,146,0,again);
+    line('M448 164V201Q448 212 437 212H185Q174 212 174 201V173Q174 160 161 160H118',again);
+    arrow(118,160,180,again);
+    text(310,202,'Retest the guard',branch);
+  }
+  node(advanceX,advanceY,104,again,'i += 1');
+  line('M'+testX+' 175V193',done);
+  arrow(testX,193,90,done);
+  text(testX+11,188,'No',result,'start');
+  node(testX,211,94,done,exit ? 'return '+count : 'return n');
+}
+
+function coreExamples(panel, {element, action, navigate}) {
+  function example(id, title, city, station, intro) {
+    const section = element('section', undefined, 'core-example');
+    section.id = id;
+    const header = element('div', undefined, 'core-heading');
+    header.append(element('h3', title),
+      action(city + ' →', () => navigate('station', station), 'core-' + city.toLowerCase()));
+    section.append(header, element('p', intro));
+    panel.append(section);
+    return section;
+  }
+
+  function figure(section, name, choices, label, sourceTitle, diagramTitle, render) {
+    const controls = element('div',undefined,'guide-samples');
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label',label);
+    const fig = element('figure',undefined,'core-figure');
+    const source = element('div',undefined,'core-snippet');
+    const board = element('div',undefined,'core-board');
+    const caption = element('figcaption');
+    caption.setAttribute('aria-live','polite');
+    caption.setAttribute('aria-atomic','true');
+    fig.id = section.id+'-trace';
+    const buttons = choices.map(([value,text])=>{
+      const b = action(text,()=>select(value));
+      b.dataset[name] = value;
+      b.setAttribute('aria-controls',fig.id);
+      return b;
+    });
+    function select(value) {
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(value===b.dataset[name])));
+      const {lines,active,draw,summary,reason} = render(value);
+      source.replaceChildren(element('strong',sourceTitle,'mini'));
+      lines.forEach((text,i)=>{
+        const row = element('div',undefined,active.includes(i+1) ? 'core-current' : '');
+        row.append(element('span',String(i+1).padStart(2,'0')),element('samp',text));
+        source.append(row);
+      });
+      board.replaceChildren(element('strong',diagramTitle,'mini'));
+      for (const compact of [false,true]) draw(board,compact);
+      caption.replaceChildren(...summary,element('p',reason));
+    }
+    controls.append(...buttons);
+    fig.append(source,board,caption);
+    section.append(controls,fig);
+    select(choices[0][0]);
+  }
+
+  const borrow = example('core-borrow','Ownership and borrowing','Denver','12',
+    'Passing Pueblo’s ticket by value transfers ownership. In Denver, a and b borrow a counter that starts at 9. Reset writes zero through an exclusive borrow. Can it run before the final read?');
+  figure(borrow,'borrow',[['after','Read B, then reset'],['during','Reset, then read B']],
+    'When to reset the counter','Rattle · inspect(9)','Borrow lifetimes',order=>{
+      const early = order === 'during';
+      const read = 'let right = *b;', reset = 'reset(&mut n);';
+      return {
+        lines:['let a = &n;','let b = &n;','let left = *a;',early ? reset : read,early ? read : reset,'(left, right, n)'],
+        active:[4,5],draw:(board,compact)=>lifetimes(board,compact,early),
+        summary:[element('span','Can this run?'),element('code',early ? 'Rejected' : 'Yes · (9, 9, 0)',early ? 'core-error' : '')],
+        reason:early
+          ? 'The read on line 05 keeps b live across the reset on line 04. Shared and exclusive access would overlap. The borrow checker rejects this order before execution.'
+          : 'The shared borrows end at the last reads on lines 03 and 04. Reset gets exclusive access on line 05. The two copies keep 9 while the original becomes 0.'
+      };
+    });
+
+  const loop = example('core-loop','Invariants and termination','Elko','17',
+    'Inspect the cars from left to right. A 1 marks an occupied car. At each loop header, i counts the cars already inspected and n counts the occupied ones among them. What changes when you pass the empty car?');
+  const cars = '101';
+  const steps = [
+    'The empty prefix contains no occupied cars. Both counters start at zero. The first car will advance both.',
+    'After the first car, both counters are one. The guard still holds. The empty car will advance only i.',
+    'After the empty car, the count is still one and only one car remains. The final car will advance both counters.',
+    'Exit. The guard fails. The prefix covers the entire train, so the invariant gives the final count of two.'
+  ];
+  figure(loop,'prefix',steps.map((_,i)=>[String(i),'i = '+i]),'Cars inspected','Rattle · loop body','Next step · train 101',value=>{
+    const i = Number(value), prefix = cars.slice(0,i);
+    const n = [...prefix].filter(bit=>bit==='1').length;
+    return {
+      lines:['let mut i = 0usize;','let mut n = 0usize;','while i < cars.len() {','    if cars[i] {','        n += 1;','    }','    i += 1;','}','n'],
+      active:i===cars.length ? [3,9] : [3,4,...(cars[i]==='1' ? [5] : []),7],
+      draw:(board,compact)=>inspection(board,compact,i,cars,n),
+      summary:[element('code','Prefix '+(prefix||'∅')),element('code','n = '+n),element('code','3 − '+i+' = '+(cars.length-i))],
+      reason:steps[i]
+    };
+  });
+  const proof = element('div',undefined,'core-proof');
+  proof.append(element('p','The invariant combines the bounds and the exact count. A separate measure proves progress.','core-proof-intro'));
+  for (const [label,formula,text] of [
+    ['Bounds','0 ≤ n ≤ i ≤ len(cars)','The prefix fits in the train. With the guard true, reading cars[i] is safe.'],
+    ['Exact count','n = occupied(cars[0..i])','Each step adds exactly the next car’s bit. At exit this is the count for the whole train.'],
+    ['Termination','len(cars) − i','Even an empty car reduces the remaining work. A #[total] function must terminate and avoid panics under Rattle’s assumptions.']
+  ]) {
+    const row = element('div');
+    row.append(element('strong',label),element('samp',formula),element('p',text));
+    proof.append(row);
+  }
+  loop.append(proof);
+}
+
+return {coreExamples};})();
+const {freightChallenge} = (()=>{
+
+
+// Preserve only this exercise's draft during guide navigation in the current tab.
+let draft = '';
+const samples = [[0,0],[250,1],[253,4],[253,5],[254,1],[190,255]];
+
+// Reserve the brake car, then count available crate spaces. This oracle
+// doesn't depend on how the player's expression rounds partial wagons.
+function fits(n, k) {
+  return k > 0 && k <= 4 * (254 - n);
+}
+
+// Count correct decisions across all byte pairs, or just the six samples.
+// first is null or {n,k,want,got} in test order. examples contains the six
+// Boolean responses in table order. Syntax, type and arithmetic errors throw.
+function checkFreight(source, submit = true) {
+  const predicate = compileExpression(source, {n:'nat', k:'nat'}, 'bool');
+  const result = {total:0, correct:0, first:null, examples:[]};
+  function check(n, k) {
+    let got;
+    try {
+      got = predicate({n,k});
+    } catch (error) {
+      throw Error('n = ' + n + ', k = ' + k + ' · ' + error.message);
+    }
+    const want = fits(n,k);
+    result.total++;
+    if (want === got) result.correct++;
+    else result.first ??= {n,k,want,got};
+    return got;
+  }
+  if (submit) {
+    for (let n = 0; n < 256; n++) {
+      for (let k = 0; k < 256; k++) check(n,k);
+    }
+    result.examples = samples.map(([n,k]) => predicate({n,k}));
+  } else {
+    result.examples = samples.map(([n,k]) => check(n,k));
+  }
+  return result;
+}
+
+function explain({n,k,want}) {
+  if (!k) return 'An empty shipment must be refused, even with space to spare.';
+  const wagons = Math.ceil(k / 4);
+  const total = n + wagons + 1;
+  return n + ' existing + ' + wagons + ' cargo + 1 brake = ' + total + ' cars. ' +
+    (want ? 'This shipment fits within the 255-car limit.' : 'This exceeds the 255-car limit.');
+}
+
+// The three positions after car 253 share a scale. The dotted line is the
+// physical limit, so the final brake car can move across it as the load changes.
+function freightHint(element, action) {
+  const tip = element('section');
+  tip.id = 'freight-tip';
+  const title = element('strong','253 cars · 2 slots left');
+  title.id = 'freight-capacity';
+  tip.setAttribute('aria-labelledby', title.id);
+  const controls = element('div',undefined,'guide-samples');
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Compare shipment sizes');
+  const head = element('div',undefined,'guide-stripe');
+  head.append(title,controls);
+
+  const scene = element('div',undefined,'freight-track');
+  const slots = element('div');
+  slots.append(element('span','Car 254'),element('span','Car 255'),element('span','Over limit'));
+  const labels = element('div');
+  const picture = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  picture.setAttribute('viewBox','0 0 300 64');
+  picture.setAttribute('role','img');
+  // Local, fixed SVG parts only. No expression text enters the drawing.
+  picture.innerHTML = `
+    <defs>
+      <pattern id="freight-ties" patternUnits="userSpaceOnUse" width="10" height="6">
+        <path fill="#627f9b" d="M0 0h6v3H0z"/>
+      </pattern>
+      <g id="freight-base">
+        <path fill="#758da1" d="M0 42h100v3H0z"/>
+        <path fill="currentColor" d="M6 34h88v9H6z"/>
+        <path fill="#0a1220" d="M6 40h88v3H6z" opacity=".48"/>
+        <path stroke="#192c43" stroke-width="5" d="M13 45h20m34 0h20"/>
+        ${[16,30,70,84].map(x=>`<circle cx="${x}" cy="48" r="5" stroke="#98b2c7" stroke-width="2" fill="#17253a"/>
+          <circle cx="${x}" cy="48" r="1.7" fill="#98b2c7"/>`).join('')}
+      </g>
+      <g id="freight-crate">
+        <path fill="#a86738" stroke="#ffd16b" stroke-width="1.5" d="M1 1h16v16H1z"/>
+        <path stroke="#ffdc8b" stroke-width="1.5" d="M2 2l14 14M2 16L16 2"/>
+      </g>
+      <g id="freight-brake">
+        <use href="#freight-base"/>
+        <path fill="currentColor" d="M16 13h68v21H16zM39 4h22v8H39z"/>
+        <path fill="#0e2032" d="M21 18h10v8H21zM36 18h10v8H36zM54 18h10v8H54zM69 18h10v8H69zM44 6h12v5H44z"/>
+        <path stroke="#d7e1e8" stroke-width="2" d="M13 13h74M36 3h28M9 34V23h7m75 11V23h-7"/>
+        <path stroke="#264053" stroke-width="2" d="M16 31h68"/>
+      </g>
+    </defs>
+    <path stroke="#91afc4" stroke-width="2" d="M0 55h200"/>
+    <path fill="url(#freight-ties)" d="M0 55h200v6H0z"/>
+    <path stroke="var(--bad)" stroke-dasharray="3 3" d="M200 0v64M200 55h100"/>
+    <use href="#freight-base"/>
+    <use href="#freight-crate" x="11" y="15"/>
+    <use href="#freight-crate" x="31" y="15"/>
+    <use href="#freight-crate" x="51" y="15"/>
+    <use href="#freight-crate" x="71" y="15"/>
+    <use class="four-crates" href="#freight-brake" x="100"/>
+    <g class="five-crates">
+      <use href="#freight-base" x="100"/>
+      <use href="#freight-crate" x="111" y="15"/>
+      <path fill="none" stroke="#809eb9" stroke-dasharray="3 2"
+        d="M132 16h16v16h-16zM152 16h16v16h-16zM172 16h16v16h-16z"/>
+      <use href="#freight-brake" x="200" color="var(--bad)"/>
+    </g>`;
+  scene.append(slots,picture,labels);
+  const decision = element('strong');
+  decision.id = 'freight-decision';
+  const reason = element('p');
+  const outcome = element('div',undefined,'freight-outcome');
+  outcome.setAttribute('role','status');
+  outcome.setAttribute('aria-atomic','true');
+  outcome.append(decision,reason);
+  const buttons = [4,5].map(k=>{
+    const button = action(k+' crates',()=>load(k));
+    button.dataset.crates = k;
+    controls.append(button);
+    return button;
+  });
+  function load(k) {
+    const full = k === 5;
+    tip.dataset.load = k;
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.crates)===k)));
+    labels.replaceChildren(element('span','4 of 4'),element('span',full?'1 of 4':'Brake car'),element('span',full?'Brake car':'—'));
+    picture.setAttribute('aria-label',full
+      ? 'Four crates on car 254 and one on car 255. The brake car would be car 256.'
+      : 'Four crates on car 254. The brake car fits in position 255.');
+    decision.textContent = full ? 'Refuse · 256 cars' : 'Accept · 255 cars';
+    reason.textContent = full
+      ? 'The fifth crate needs a second wagon. That leaves no slot for the brake car.'
+      : 'Four crates fill one wagon. The brake car takes the last slot.';
+  }
+  load(5);
+  tip.append(head,scene,outcome,element('p','In a contract, k + 3 uses natural numbers. In u8 code it overflows for k ≥ 253.','guide-detail'));
+  return tip;
+}
+
+function freightChallenge(panel, {element, action, heading, note}) {
+  const brief = element('p');
+  brief.append('A train has ', element('code','n'), ' cars. A shipment of ', element('code','k'),
+    ' crates needs one cargo wagon per four crates, rounded up, plus one brake car. Write a precondition that accepts every nonempty shipment that fits within 255 cars and refuses all others.');
+  panel.append(heading('Freight at the limit'), brief);
+
+  const layout = element('div', undefined, 'freight');
+  const table = element('table');
+  table.id = 'freight-examples';
+  table.append(element('caption','Examples','mini'));
+  const header = table.createTHead().insertRow();
+  for (const label of ['n','k','Expected','Yours']) {
+    const column = element('th',label);
+    column.scope = 'col';
+    header.append(column);
+  }
+  const body = table.createTBody();
+  const responses = samples.map(([n,k]) => {
+    const row = body.insertRow();
+    for (const value of [n,k,String(fits(n,k))]) row.insertCell().textContent = value;
+    return row.insertCell();
+  });
+
+  const editor = element('div',undefined,'freight-editor');
+  const label = element('label','Precondition · 0 ≤ n, k ≤ 255','mini');
+  const field = element('textarea');
+  field.rows = 2;
+  field.value = draft;
+  field.id = label.htmlFor = 'freight-answer';
+  field.placeholder = 'Boolean expression';
+  field.autocomplete = 'off';
+  field.autocapitalize = 'off';
+  field.spellcheck = false;
+  field.enterKeyHint = 'send';
+  field.setAttribute('aria-describedby','freight-syntax');
+  const code = element('div',undefined,'freight-code');
+  code.append(element('code','requires {','keyword'),field,element('code','}','keyword'));
+  const syntax = element('p','Use up to 256 characters. For natural numbers, / rounds down and subtraction stops at zero. Join conditions with && or ||. Shift + Enter starts a new line.','guide-detail');
+  syntax.id = 'freight-syntax';
+  const status = element('div');
+  status.id = 'freight-status';
+  status.setAttribute('role','status');
+  status.setAttribute('aria-atomic','true');
+
+  function report(state, title, detail) {
+    status.dataset.state = state;
+    status.replaceChildren(element('strong',title),element('p',detail));
+  }
+  function clear() {
+    field.removeAttribute('aria-invalid');
+    for (const cell of responses) {
+      cell.textContent = '—';
+      cell.className = '';
+    }
+    report('ready','Ready to test','Run the six examples or press Enter to submit all 65,536 pairs.');
+  }
+  function run(submit) {
+    clear();
+    let score;
+    try {
+      if (!field.value.trim()) throw Error('Enter a Boolean expression using n and k.');
+      score = checkFreight(field.value, submit);
+    } catch (error) {
+      field.setAttribute('aria-invalid','true');
+      report('error','Check your expression',error.message);
+      return;
+    }
+    score.examples.forEach((got,i) => {
+      responses[i].textContent = String(got);
+      responses[i].className = got === fits(...samples[i]) ? 'match' : 'mismatch';
+    });
+    const count = score.correct.toLocaleString('en-US') + ' / ' + score.total.toLocaleString('en-US');
+    if (score.first) {
+      const {n,k,want,got} = score.first;
+      report('fail',count + ' · First mismatch at n = ' + n + ', k = ' + k,
+        'Expected ' + want + ', got ' + got + '. ' + explain(score.first));
+    } else if (submit) {
+      report('pass',count + ' pairs passed','Every feasible shipment was accepted and every other shipment refused.');
+    } else {
+      report('pass',count + ' examples passed','Submit to check the remaining inputs.');
+    }
+  }
+
+  const tip = freightHint(element,action);
+  function showHint(open) {
+    tip.hidden = !open;
+    hint.setAttribute('aria-expanded',String(open));
+    hint.textContent = open ? 'Hide hint' : 'Hint';
+  }
+  const hint = action('Hint', () => showHint(tip.hidden), 'freight-hint');
+  hint.setAttribute('aria-controls',tip.id);
+  const controls = element('div',undefined,'freight-controls');
+  controls.append(action('Run examples', () => run(false), 'freight-run'),
+    action('Submit', () => run(true), 'freight-submit'), hint,
+    action('Reset', () => {
+      field.value = draft = '';
+      clear();
+      showHint(false);
+      field.focus();
+    }, 'freight-reset'));
+  field.oninput = () => { draft = field.value; if (status.dataset.state !== 'ready') clear(); };
+  field.onkeydown = event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      run(true);
+    }
+  };
+  showHint(false);
+  clear();
+  editor.append(label,code,syntax,controls,status);
+  layout.append(table,editor);
+  panel.append(layout,tip,note('Independent practice',
+    'The expression checker tests decisions on byte inputs. It does not compile Rattle or prove a contract. Station progress stays unchanged.'));
+}
+
+return {freightChallenge};})();
+const {stationFigure} = (()=>{
+// Each example is an authored trace. The figure illustrates the selected case
+// and never reads an exercise draft or affects progress.
+function stationDrawing(id,index,compact) {
+  const w = compact ? 310 : 740;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 '+w+' 218');
+  svg.setAttribute('class',compact ? 'station-narrow' : 'station-wide');
+  svg.setAttribute('role','img');
+  const palette = {
+    ink:'#f2f6fb',muted:'#b6c9de',blue:'#93caff',green:'#78e4c0',
+    red:'#ff947f',gold:'#ffd16b',edge:'#48627e',bg:'#132239'
+  };
+  function add(tag,attrs,value) {
+    const el = document.createElementNS(ns,tag);
+    for(const [key,val] of Object.entries(attrs)) el.setAttribute(key,val);
+    if (value !== undefined) el.textContent = value;
+    svg.append(el);
+    return el;
+  }
+  function text(x,y,value,color=palette.ink,anchor='middle',style='') {
+    return add('text',{x,y,fill:color,'text-anchor':anchor,class:style?'plot-'+style:''},value);
+  }
+  function rect(x,y,width,height,stroke=palette.edge,fill=palette.bg,r=4) {
+    return add('rect',{x,y,width,height,stroke,fill,rx:r,'stroke-width':1.5});
+  }
+  function line(d,stroke=palette.edge,dashed=false) {
+    return add('path',{d,stroke,'stroke-width':1.7,fill:'none','stroke-dasharray':dashed?'4 4':'none'});
+  }
+  function arrow(x1,y1,x2,y2,color=palette.green,dashed=false) {
+    const angle = Math.atan2(y2-y1,x2-x1);
+    const end = [x2-5*Math.cos(angle),y2-5*Math.sin(angle)];
+    line('M'+x1+' '+y1+'L'+end,color,dashed);
+    add('path',{d:'M-9 -4L0 0L-9 4L-7 0Z',fill:color,
+      transform:'translate('+x2+' '+y2+') rotate('+angle*180/Math.PI+')'});
+  }
+  function dot(cx,cy,r,fill) {
+    return add('circle',{cx,cy,r,fill});
+  }
+  const illustrate = id<='10' ? branchFigure : id<='16' ? stateFigure : loopFigure;
+  const description = illustrate(id,index,{compact,w,text,rect,line,arrow,dot,...palette});
+  svg.setAttribute('aria-label',description);
+  return svg;
+}
+
+function stationFigure(id,entry,element) {
+  const box = element('figure',undefined,'station-figure');
+  const top = element('div',undefined,'guide-stripe');
+  const position = element('span');
+  top.append(element('strong',entry.kind || 'Data flow'),position);
+  const art = element('div',undefined,'station-plot');
+  const caption = element('figcaption');
+  caption.id = 'guide-trace';
+  caption.setAttribute('aria-live','polite');
+  caption.setAttribute('aria-atomic','true');
+  const values = entry.labels.map(label=>{
+    const cell = element('div');
+    const code = element('code');
+    cell.append(element('span',label),code);
+    caption.append(cell);
+    return code;
+  });
+  box.append(top,art,caption);
+  return {box,show(index) {
+    position.textContent = 'Example '+(index+1)+' / '+entry.examples.length;
+    art.replaceChildren(stationDrawing(id,index,false),stationDrawing(id,index,true));
+    values.forEach((value,i)=>{ value.textContent = entry.examples[index][i+1]; });
+  }};
+}
+
+function branchFigure(id,index,draw) {
+  const {compact,w,text,rect,line,arrow,dot,ink,muted,blue,green,red,gold,edge,bg} = draw;
+  const mid = w/2;
+
+  // The diamond names the expression and substitutes the current arguments.
+  // On the unused arm leave guarded operations symbolic, especially at a bound.
+  function decision(test,values,taken,yes,no) {
+    const x = compact ? mid : 153;
+    const y = compact ? 48 : 109;
+    const dx = compact ? 149 : 141;
+    const dy = compact ? 44 : 88;
+    line(`M${x-dx} ${y} L${x} ${y-dy} L${x+dx} ${y} L${x} ${y+dy} Z`,blue);
+    text(x,y-2,test,ink,'middle','big');
+    text(x,y+18,values,blue,'middle','mono');
+    if (compact) line('M155 92 V101',blue);
+    else line('M294 109 H332',blue);
+
+    [yes,no].forEach(([action,value],i)=>{
+      const active = taken === (i === 0);
+      const color = active ? (i === 0 ? green : id === '01' ? red : gold) : muted;
+      const label = (i === 0 ? 'true' : 'false') + (active ? ' · selected' : '');
+      const cx = compact ? (i === 0 ? 79 : 231) : 601;
+      const top = compact ? 138 : (i === 0 ? 12 : 119);
+      const half = compact ? 72 : 126;
+      rect(cx-half,top,2*half,compact ? 73 : 87,active ? color : edge,bg,8);
+      if (compact) {
+        const stem = i === 0 ? 25 : 285;
+        line(`M155 101 H${stem}`,color,!active);
+        arrow(stem,101,stem,137,color,!active);
+        text(i === 0 ? 37 : 273,125,label,color,i === 0 ? 'start' : 'end','label');
+      } else {
+        const stem = top+44;
+        line(`M332 109 V${stem}`,color,!active);
+        arrow(332,stem,474,stem,color,!active);
+        text(403,stem-10,label,color,'middle','label');
+      }
+      const actionY = top+(compact ? 27 : 33);
+      if (id === '01') {
+        dot(cx-30,actionY-5,7,active ? color : edge);
+        if (!active) dot(cx-30,actionY-5,4,bg);
+      }
+      text(cx+(id === '01' ? 9 : 0),actionY,action,active ? ink : muted,'middle','mono');
+      text(cx,top+(compact ? 54 : 62),value,color,'middle',active ? 'big' : 'mono');
+    });
+    dot(compact ? 155 : 332,compact ? 101 : 109,4,blue);
+    const [action,value] = taken ? yes : no;
+    return `${test} evaluates to ${taken} for ${values}. ${action}, ${value}.`;
+  }
+
+  if (id === '01') {
+    const n = [0,1,255][index];
+    return decision('n == 0',`${n} == 0`,n === 0,['Green','Clear'],['Red','Hold']);
+  }
+  if (id === '02') {
+    const [a,b] = [[30,70],[70,30],[50,50]][index];
+    return decision('a > b',`${a} > ${b}`,a > b,['Take a',`${a} mph`],['Take b',`${b} mph`]);
+  }
+  if (id === '05') {
+    const t = [0,5,6][index];
+    return decision('ticket < 6',`${t} < 6`,t < 6,
+      t < 6 ? [`punch(${t})`,`Seat ${t+1}`] : ['punch(ticket)','Skipped'],
+      ['Desk','Return 0']);
+  }
+  if (id === '06') {
+    const n = [253,254,255][index];
+    return decision('n < 255',`${n} < 255`,n < 255,
+      n < 255 ? [`next(${n})`,`Print ${n+1}`] : ['next(n)','Skipped'],
+      ['Skip next','Print −1']);
+  }
+  if (id === '07') {
+    const n = index;
+    return decision('n > 0',`${n} > 0`,n > 0,
+      n > 0 ? [`${n} - 1`,`${n-1} left`] : ['n - 1','Skipped'],
+      ['Keep zero','0 left']);
+  }
+  if (id === '10') {
+    const n = [254,255,256][index];
+    return decision('n <= 255',`${n} <= 255`,n <= 255,
+      ['n as u8',n <= 255 ? `Some(${n})` : 'Skipped'],['Skip cast','None']);
+  }
+
+  if (id === '03') {
+    // All three obligations apply together, with no short-circuit path.
+    const r = [8,9,3][index];
+    const clauses = [[`3 ≤ ${r}`,3 <= r],[`8 ≤ ${r}`,8 <= r],[`${r} ≡ 3 or ${r} ≡ 8`,r === 3 || r === 8]];
+    const count = clauses.filter(([,met])=>met).length;
+    const result = count === 3 ? 'Accept' : 'Reject';
+    const color = count === 3 ? green : red;
+    const right = compact ? 273 : 455;
+    text((right+12)/2,24,`a = 3   b = 8   result = ${r}`,blue,'middle','mono');
+    clauses.forEach(([clause,met],i)=>{
+      const cy = compact ? 53+42*i : 64+54*i;
+      const tone = met ? green : red;
+      rect(12,cy-17,right-12,34);
+      text(25,cy+5,clause,ink,'start','mono');
+      line(`M${right-63} ${cy-16} v32`,edge);
+      text(right-32,cy+5,met ? 'Holds' : 'Fails',tone,'middle','label');
+      line(`M${right} ${cy} h${compact ? 20 : 32}`,blue);
+    });
+    if (compact) {
+      line('M293 53 V188 H267',blue);
+      rect(44,169,222,38,color);
+      text(155,194,`${count} / 3 · ${result}`,color,'middle','big');
+    } else {
+      line('M487 64 V172 M487 118 H523',blue);
+      rect(523,72,201,92,color);
+      text(624,109,`${count} / 3 clauses`,ink,'middle','mono');
+      text(624,140,result,color,'middle','big');
+    }
+    return `Proposed maximum ${r}. ${clauses.map(([test,met])=>test+(met ? ' holds' : ' fails')).join(', ')}. ${result}.`;
+  }
+
+  // A requires clause is evidence the caller owes, never a branch in the callee.
+  function requirement(rule,met) {
+    text(12,24,'Caller must show',blue,'start','label');
+    text(w-12,24,rule,ink,'end','mono');
+    line(`M12 37 H${w-12}`,edge);
+    line(`M12 169 H${w-12}`,edge);
+    return met ? green : red;
+  }
+
+  if (id === '04' || id === '09') {
+    const doors = id === '04';
+    const values = doors ? [1,2,3,4,5,6] : [8,5,3,1];
+    const name = doors ? 'door' : 'slot';
+    const output = doors ? 'Label' : 'Platform';
+    const size = values.length;
+    const key = [0,size-1,size][index];
+    const valid = key < size;
+    const color = requirement(`${name} < ${size}`,valid);
+    const left = compact ? 82 : 136;
+    const step = (w-left-6)/(size+1);
+    const boundary = left+step*size;
+    const cx = i=>left+step*(i+0.5);
+    text(left-8,82,doors ? 'Code' : 'Slot',muted,'end','label');
+    text(left-8,131,output,muted,'end','label');
+    line(`M${left} 61 V54 H${boundary} V61`,blue);
+    line(`M${boundary} 64 V158`,gold,true);
+    for (let i=0; i<=size; i++) {
+      const active = i === key;
+      const x = cx(i);
+      text(x,82,i,active ? color : muted,'middle','mono');
+      if (active) arrow(x,87,x,102,color);
+      if (i === size) {
+        text(x,131,'×',valid ? muted : red,'middle','big');
+      } else {
+        rect(x-step/2+2,104,step-4,42,active ? color : edge);
+        text(x,131,values[i],active ? color : ink,'middle','big');
+      }
+    }
+    const result = valid ? `${output} ${values[key]}` : 'No valid call';
+    text(mid,199,`${key} < ${size} · ${valid ? 'true' : 'false'} · ${result}`,color,'middle','mono');
+    return `Caller must show ${name} < ${size}. Valid positions are 0 through ${size-1}. ${name} = ${key}. ${result}.`;
+  }
+
+  if (id === '08') {
+    const [load,wagons] = [[14,4],[0,4],[9,0]][index];
+    const valid = wagons > 0;
+    const color = requirement('0 < wagons',valid);
+    const share = valid ? Math.floor(load/wagons) : null;
+    const depot = valid ? load%wagons : load;
+    const stop = compact ? 232 : 573;
+    const pitch = (stop-12)/4;
+    const store = (w+stop)/2;
+    text(stop/2,61,`${wagons} wagons`,valid ? blue : red,'middle','label');
+    text(store,61,'Depot',gold,'middle','label');
+    line(`M${stop} 47 V158`,edge,true);
+    line(`M8 143 H${stop-8}`,muted);
+    function crates(x,y,count) {
+      for (let i=0; i<count; i++) {
+        const row = Math.floor(i/3);
+        const span = Math.min(3,count-3*row);
+        const left = x+13*(i%3-span/2)+1;
+        rect(left,y-13*row,11,11,gold,bg,1);
+      }
+    }
+    for (let i=0; i<wagons; i++) {
+      const x = 6+pitch*(i+0.5);
+      crates(x,97,share);
+      line(`M${x-pitch/2+6} 91 V111 H${x+pitch/2-6} V91`,blue);
+      rect(x-pitch/2+2,111,pitch-4,22,blue);
+      text(x,127,share,ink,'middle','mono');
+      for (const side of [-1,1]) dot(x+side*pitch/4,138,5,muted);
+    }
+    if (!valid) text(stop/2,108,'No wagons to load',red,'middle','label');
+    crates(store,97,depot);
+    line(`M${stop+10} 111 H${w-10}`,gold);
+    text(store,133,`${depot} left`,gold,'middle','label');
+    const result = valid ? `${load} = ${wagons} × ${share} + ${depot}` : '0 < 0 is false · No valid call';
+    text(mid,199,result,color,'middle',valid ? 'big' : 'mono');
+    return `Caller must show 0 < wagons. ${load} crates, ${wagons} wagons. ${valid ? share+' per wagon' : 'No valid call'}. ${depot} left at the depot.`;
+  }
+}
+
+// Stations 11–16. Solid arrows carry values. Dashed links carry proof evidence.
+function stateFigure(id,index,draw) {
+  const {compact,w,text,rect,line,arrow,dot,ink,muted,blue,green,red,gold,edge,bg} = draw;
+  const mid = w/2;
+  if (id === '11') {
+    const refund = index === 1;
+    const ticket = compact ? 96 : 164, stub = ticket - (compact ? 22 : 34);
+    const split = compact ? 124 : 264, clerk = compact ? 146 : 338;
+    const desk = compact ? 96 : 154, receipt = compact ? 280 : 632;
+    // A perforated ticket leaves scan by exactly one of two routes.
+    text((ticket+10)/2,54,'scan',blue,'middle','mono');
+    line(`M14 68H${ticket}V96a8 8 0 0 0 0 16V140H14V112a8 8 0 0 0 0 -16Z`,gold);
+    line(`M${stub} 69V139`,gold,true);
+    text((stub+16)/2,96,'Ticket',ink,'middle','label');
+    text((stub+16)/2,121,'#8',gold,'middle','big');
+    arrow(ticket+1,104,split,104,blue);
+    text(10,178,'t moved',muted,'start','label');
+    for (const [cancel,y] of [[false,60],[true,148]]) {
+      const active = cancel === refund, color = active ? green : muted;
+      const stroke = active ? green : edge;
+      line(`M${split} 104V${y}`,stroke);
+      arrow(split,y,clerk-3,y,stroke);
+      rect(clerk,y-18,desk,36,stroke,bg);
+      text(clerk+desk/2,y-28,cancel?'Cancel':'Ride',color,'middle','label');
+      text(clerk+desk/2,y+5,cancel?'refund(t)':'spend(t)',color,'middle','mono');
+      if (active) {
+        arrow(clerk+desk+3,y,receipt-17,y,green);
+        dot(receipt,y,14,green);
+        text(receipt,y+6,cancel?'0':'8',bg,'middle','big');
+      }
+    }
+    dot(split,104,4,blue);
+    text(compact?mid:clerk+desk/2,205,'One owner. Only the receipt returns.',ink,'middle','label');
+    return `scan moves ticket 8 to ${refund?'refund':'spend'}, which consumes it and returns ${refund?0:8}. No ticket remains in scan.`;
+  }
+
+  if (id === '12') {
+    const n = index === 0 ? 9 : 0;
+    const start = compact ? 90 : 148, step = (w-start-(compact?32:74))/4;
+    const at = i => start+step*i;
+    text(12,23,'Order',muted,'start','label');
+    const ops = compact ? ['Bind a','Bind b','*a','*b','Reset'] : ['Bind a','Bind b','Read *a','Read *b','Reset n'];
+    ops.forEach((op,i)=>{
+      line(`M${at(i)} 35V154`,edge,true);
+      text(at(i),23,op,i===4?gold:blue,'middle','label');
+    });
+    // Both shared borrows can coexist until the last copied value is read.
+    for (const [i,y] of [[0,58],[1,96]]) {
+      const stop = at(i+2);
+      text(12,y+5,i?'b = &n':'a = &n',ink,'start','mono');
+      rect(at(i),y-11,2*step,22,blue,'#173550',3);
+      text(at(i+1),y+5,'shared',blue,'middle','label');
+      dot(stop,y,4,blue);
+      text(stop+11,y+5,'= '+n,ink,'start','mono');
+    }
+    const fence=at(3)+step/2;
+    line(`M${fence} 112V154`,muted,true);
+    text(12,139,'&mut n',gold,'start','mono');
+    rect(fence+5,122,w-fence-14,24,gold,'#3c3020',3);
+    text((w+fence-4)/2,139,'← 0',gold,'middle','mono');
+    arrow(start,161,w-12,161,muted);
+    text(12,194,'Return',muted,'start','label');
+    text(w-12,194,`(${n}, ${n}, 0)`,green,'end','big');
+    return `Both shared reads copy ${n}. After the last read, reset exclusively borrows n and writes 0. The tuple is (${n}, ${n}, 0).`;
+  }
+
+  if (id === '13') {
+    // Lanes share a value axis. A failed precondition has no post-state.
+    const before = [0,11,12][index], ok = before < 12;
+    const start = compact ? 76 : 140, step = (w-start-(compact?19:54))/12;
+    const at = i => start+i*step;
+    text(12,23,'requires',muted,'start','mono');
+    text(w-12,23,`${before} < 12 · ${ok}`,ok?green:red,'end','mono');
+    for (const tick of [0,3,6,9,12]) {
+      line(`M${at(tick)} 54V156`,edge,true);
+      text(at(tick),48,tick,muted,'middle','label');
+    }
+    for (const [y,state] of [[78,'n.old'],[136,'n.new']]) {
+      text(12,y+5,state,ink,'start','mono');
+      line(`M${start} ${y}H${at(12)}`,edge);
+      for (let i=0;i<=12;i++) dot(at(i),y,3,edge);
+    }
+    if (ok) {
+      arrow(at(before),91,at(before+1),121,green,true);
+      dot(at(before+1),136,12,green);
+      text(at(before+1),141,before+1,bg,'middle','mono');
+    } else {
+      line(`M${start-5} 105H${at(12)+6}`,red,true);
+      text((start+at(12))/2,127,'No valid call',red,'middle','label');
+    }
+    dot(at(before),78,12,ok?blue:red);
+    text(at(before),83,before,bg,'middle','mono');
+    text(mid,189,ok?`n.new ≡ ${before} + 1`:'No postcondition applies',ok?green:red,'middle','mono');
+    return ok ? `The caller satisfies ${before} < 12. The same counter must change from ${before} to ${before+1}.`
+      : 'Entry at 12 fails the precondition. There is no valid call or promised result.';
+  }
+
+  if (id === '14') {
+    const n = 10+index, full = n===12;
+    const start = compact ? 20 : 72, step = (w-2*start)/12;
+    const seat = i=>start+(i+.5)*step;
+    text(12,24,n+' aboard',ink,'start','mono');
+    text(w-12,24,full?'Guard · return None':'Guard · board one',full?red:green,'end','label');
+    // Show the physical seats, then the separate ghost capacity assertion.
+    line(`M${start-8} 114V71Q${start-8} 54 ${start+9} 54H${w-start-9}Q${w-start+8} 54 ${w-start+8} 71V114Z`,blue);
+    const width=Math.min(27,step-4);
+    for(let i=0;i<12;i++){
+      const x=seat(i), color=i<n?blue:i===n?green:muted;
+      rect(x-width/2,66,width,33,color,bg,3);
+      if(i<n){
+        dot(x,77,4,blue);
+        line(`M${x-5} 92v-4q5 -7 10 0v4`,blue);
+      }else if(i===n) {
+        line(`M${x} 76v14M${x-6} 83h12`,green);
+      }
+    }
+    if(!full) arrow(seat(n),36,seat(n),62,green);
+    for (const x of [start+step,w-start-step]) {
+      dot(x,122,8,blue);
+      dot(x,122,4,bg);
+    }
+    line(`M${start-10} 131H${w-start+10}`,muted);
+    text(mid,158,full?'12 of 12 · full':`${n+1} of 12 · seat ${n+1} taken`,full?red:green,'middle','mono');
+    line(`M${start} 169v8H${w-start}v-8`,blue,true);
+    text(mid,202,full?'No Car constructed':'Invariant · n ≤ 12',blue,'middle','mono');
+    return full?'All twelve seats are occupied. The guard returns None before constructing a new Car.'
+      : `Seat ${n+1} is taken. The new count ${n+1} still satisfies the capacity bound of 12.`;
+  }
+
+  if (id === '15') {
+    const [x,y]=[[3,7],[7,3],[5,5]][index];
+    const left = x<y;
+    text(mid,22,`x = ${x}    y = ${y}`,ink,'middle','mono');
+    text(mid,46,'elim known.if-x-y.branch',blue,'middle','mono');
+    const fork=compact?76:170;
+    for (const [isLeft,cx] of [[true,mid-fork],[false,mid+fork]]) {
+      const active=isLeft===left, color=active?green:muted;
+      line(`M${mid} 56H${cx}`,active?green:edge,true);
+      arrow(cx,56,cx,76,active?green:edge,true);
+      text(cx,95,isLeft?'inl · x < y':'inr · x ≥ y',color,'middle','mono');
+      text(cx,118,isLeft?'return y':'return x',ink,'middle','mono');
+      const span=compact?58:90;
+      line(`M${cx-span} 129H${cx+span}`,color);
+      text(cx,149,'grind_qf',color,'middle','mono');
+      if(active) {
+        arrow(cx,157,cx,178,green,true);
+        text(cx,202,'max = '+Math.max(x,y),green,'middle','big');
+      } else text(cx,200,'Other case',muted,'middle','label');
+    }
+    dot(mid,56,4,blue);
+    return `Both cases require a proof. For x = ${x} and y = ${y}, ${left?'inl gives x < y and selects y':'inr gives x ≥ y and selects x'}. The maximum is ${Math.max(x,y)}.`;
+  }
+
+  // 16 · The halves are concatenated on the byte scale, not on an axis
+  // rescaled to the sample. The bound remains 254 even for two zero halves.
+  const [a,b]=[[255,255],[9,7],[1,1]][index];
+  const x=Math.floor(a/2), y=Math.floor(b/2);
+  const start=compact?14:45, unit=(w-2*start)/255;
+  text(w*.25,24,'Wagon A',blue,'middle','label');
+  text(w*.75,24,'Wagon B',gold,'middle','label');
+  for (const [cx,input,half,color] of [[w*.25,a,x,blue],[w*.75,b,y,gold]]) {
+    text(cx,48,`${input} / 2 = ${half}`,color,'middle','mono');
+    line(`M${cx} 57V67H${mid}`,color);
+  }
+  dot(mid,67,4,green);
+  text(mid,94,`${x} + ${y} = ${x+y}`,green,'middle','big');
+  rect(start,106,255*unit,20,edge,bg,0);
+  if(x)rect(start,106,x*unit,20,blue,blue,0);
+  if(y)rect(start+x*unit,106,y*unit,20,gold,gold,0);
+  line(`M${start+(x+y)*unit} 101v30`,ink);
+  for (const value of [0,64,128,192,255]){
+    const px=start+value*unit;
+    line(`M${px} 130v5`,muted);
+    text(px,152,value,muted,value===255?'end':value===0?'start':'middle','label');
+  }
+  line(`M${start} 168H${start+254*unit}`,blue,true);
+  text(mid,196,'x + y ≤ 127 + 127 = 254',blue,'middle','mono');
+  return `Integer division gives ${a} / 2 = ${x} and ${b} / 2 = ${y}. The sum is ${x+y}. The largest possible sum is 254, which fits in a byte.`;
+}
+
+// Stations 17–20 visualize the indices, remaining work and resulting state.
+function loopFigure(id,index,draw) {
+  const {compact,w,text,rect,line,arrow,dot,ink,muted,blue,green,red,gold,edge,bg} = draw;
+  const mid = w/2;
+  const path = (x,y) => 'M'+x+' '+y;
+  const head = (label,value) => {
+    text(12,22,label,ink,'start','label');
+    text(w-12,22,value,gold,'end','mono');
+  };
+  function trainCar(x,y,width,bit,color) {
+    const half = width/2;
+    line(path(x-half-4,y+8)+'h5'+path(x+half-1,y+8)+'h5',color);
+    rect(x-half,y-17,width,34,color,bg,3);
+    line(path(x-half+4,y-12)+'h'+(width-8),color);
+    text(x,y+8,bit,color,'middle','big');
+    for (const sign of [-1,1]) {
+      dot(x+sign*width*.3,y+21,5,color);
+      dot(x+sign*width*.3,y+21,2,bg);
+    }
+  }
+
+  if (id==='17') {
+    const cars = '101', i = index, prefix = cars.slice(0,i);
+    const n = [...prefix].filter(bit=>bit==='1').length;
+    const dx = compact ? 82 : 166;
+    const left = mid - 1.5*dx, cursor = left + i*dx;
+    head('Inspected prefix','i = '+i+' / 3');
+    line(path(left-8,112)+'h'+(3*dx+16)+path(left-8,116)+'h'+(3*dx+16));
+    if (i) line(path(left+5,56)+'v-9H'+(cursor-5)+'v9',blue,true);
+    for (let j=0;j<cars.length;j++) {
+      const x = left + (j+.5)*dx;
+      const color = j<i ? green : j===i ? gold : muted;
+      trainCar(x,86,dx-18,cars[j],color);
+      text(x,140,j<i ? '+'+cars[j] : j===i ? 'Next' : 'Unread',color,'middle','label');
+    }
+    arrow(cursor,35,cursor,62,gold);
+    line(path(cursor,65)+'V144',gold,true);
+    text(mid,173,'occupied('+(i ? '['+[...prefix].join(', ')+']' : '[]')+') = '+n,blue,'middle','mono');
+    text(mid,201,i===3 ? 'Guard false · return 2' : (3-i)+' left · inspect car '+i+' next',ink,'middle','label');
+    return 'Train 101. Inspected '+i+' of 3 cars. The prefix is '+(prefix||'empty')+'. Occupied count '+n+'. '+
+      (i===3 ? 'The loop ends.' : 'Car at index '+i+' is next.');
+  }
+
+  if (id==='18') {
+    const cars = ['110','111',''][index];
+    const free = cars.indexOf('0'), stop = free<0 ? cars.length : free;
+    head('First vacancy','len = '+cars.length);
+    if (!cars.length) {
+      // An empty slice has a boundary but no cell to index.
+      text(mid,56,'i = 0',gold,'middle','mono');
+      line(path(22,94)+'H'+(w-22)+path(22,98)+'H'+(w-22));
+      line(path(mid,66)+'V120',gold);
+      line(path(mid-6,66)+'h12'+path(mid-6,120)+'h12',gold);
+      text(mid,149,'0 < 0 is false',blue,'middle','mono');
+      text(mid,180,'No read · return 0',green,'middle','big');
+      return 'The train is empty. The guard is false at index 0. Return 0 without reading a car.';
+    }
+    const dx = compact ? 74 : 174, x = j=>mid+(j-1.5)*dx;
+    line(path(12,106)+'H'+(w-12)+path(12,110)+'H'+(w-12));
+    for (let j=0;j<=cars.length;j++) {
+      const color = j===stop ? gold : j<stop ? green : muted;
+      text(x(j),49,'i = '+j,color,'middle','mono');
+      if (j<cars.length) trainCar(x(j),80,compact ? 46 : 102,cars[j],color);
+      else {
+        line(path(x(j),58)+'V67'+path(x(j),89)+'V114',color,true);
+        text(x(j),83,'End',color,'middle','label');
+      }
+      if (j>stop) continue;
+      dot(x(j),130,4,color);
+      if (j<stop) arrow(x(j)+6,130,x(j+1)-6,130,green);
+      text(x(j),155,(cars.length-j)+' left',color,'middle','label');
+    }
+    text(mid,191,free<0 ? 'i = len · return 3' : 'cars[2] = 0 · return 2',gold,'middle','mono');
+    return 'Train '+cars+'. Read indices 0, 1 and 2. '+(free<0
+      ? 'All are occupied. The guard fails at 3. Return 3 without reading beyond the train.'
+      : 'Return 2 immediately at the first vacancy, with one car left at the guard.');
+  }
+
+  if (id==='19') {
+    const t = [1,4,5][index], board = [8,5,3,1], valid = t>=1 && t<=4;
+    const slot = valid ? t-1 : null;
+    const yes = valid ? green : edge, no = valid ? edge : gold;
+    const dx = compact ? 66 : 134, x = j=>mid+(j-1.5)*dx;
+    const ticketX = compact ? 36 : 104, deskX = w-ticketX;
+    rect(ticketX-30,17,60,38,gold,bg,3);
+    text(ticketX,41,'t = '+t,gold,'middle','mono');
+    arrow(ticketX+30,36,mid-57,36,gold);
+    line(path(mid,7)+'l56 29-56 29-56-29Z',blue);
+    text(mid,41,'1 ≤ t ≤ 4',ink,'middle','mono');
+    arrow(mid+57,36,deskX-31,36,no);
+    text((mid+57+deskX-31)/2,27,'No',valid ? muted : gold,'middle','label');
+    text(deskX,41,'Desk',valid ? muted : gold,'middle','label');
+    arrow(mid,66,mid,84,yes);
+    text(mid+10,79,'Yes',valid ? green : muted,'start','label');
+    text(mid,101,valid ? 'slot('+t+') = '+t+' − 1 = '+slot : 'Skip both helpers',valid ? green : muted,'middle','mono');
+    if (valid) {
+      line(path(mid,107)+'v7H'+x(slot),green);
+      arrow(x(slot),114,x(slot),126,green);
+    }
+    for (let j=0;j<board.length;j++) {
+      const color = j===slot ? green : muted;
+      rect(x(j)-dx/2+1,129,dx-2,51,j===slot ? green : edge,bg,1);
+      text(x(j),146,'['+j+']',color,'middle','mono');
+      text(x(j),171,String(board[j]),color,'middle','big');
+    }
+    text(mid,205,valid ? 'read('+slot+') → Track '+board[slot] : 'None · ticket out of range',valid ? green : gold,'middle','mono');
+    return valid ? 'Ticket '+t+' selects index '+slot+' on board [8, 5, 3, 1]. Read track '+board[slot]+'.'
+      : 'Ticket '+t+' is outside 1 through 4. Send it to the desk without calling slot or reading the board.';
+  }
+
+  const tickets = [1,0,3,4,2,1], dx = compact ? 40 : 96;
+  const x = j=>mid+(compact ? 24 : 38)+(j-2.5)*dx;
+  const mark = compact ? 28 : 56;
+  let boarded = 0, log = '', reason = '';
+  for (let j=0;j<tickets.length;j++) {
+    const t = tickets[j], selected = j===index, seen = j<=index;
+    const valid = t>=1 && t<=4, board = valid && boarded<4;
+    if (seen) {
+      log += board ? 'B' : 'D';
+      reason = !valid ? 'Invalid ticket' : !board ? 'No seats left' : boarded===3 ? 'Board · last seat' : 'Board';
+      if (board) boarded++;
+    }
+    const color = selected ? gold : seen ? ink : muted;
+    if (selected) rect(x(j)-dx/2+2,33,dx-4,102,gold,bg,4);
+    rect(x(j)-mark/2,43,mark,27,seen ? color : edge,bg,2);
+    text(x(j),62,String(t),color,'middle','mono');
+    if (seen) arrow(x(j),74,x(j),97,board ? green : red);
+    text(x(j),121,seen ? log[j] : '·',seen ? (board ? green : red) : muted,'middle','big');
+  }
+  head(reason,'i = '+(index+1)+' / 6');
+  text(11,61,'Ticket',muted,'start','label');
+  text(11,120,'Log',muted,'start','label');
+  const diverted = index+1-boarded, seat = compact ? 37 : 60;
+  text(11,162,'Seats',muted,'start','label');
+  for (let j=0;j<4;j++) {
+    const filled = j<boarded;
+    rect(mid+(j-2)*seat+2,148,seat-4,14,filled ? green : edge,filled ? green : bg,2);
+  }
+  text(w-10,162,boarded+' / 4',green,'end','mono');
+  text(mid,198,boarded+' boarded · '+diverted+' diverted',ink,'middle','label');
+  return 'Request '+(index+1)+', ticket '+tickets[index]+'. '+reason+'. Log '+log+'. '+boarded+' boarded, '+diverted+' diverted, '+(4-boarded)+(boarded===3 ? ' seat left.' : ' seats left.');
+}
+
+return {stationFigure};})();
 const {renderGuide} = (()=>{
+
+
+
+
+
+
 // Worked traces explain the lesson. They never grade a submission or issue a
 // proof verdict. The two-digit keys also identify stations in the route map.
 const stations = {
@@ -3263,12 +5454,14 @@ const stations = {
 };
 
 const parts = [
+  ['#[total]','A stronger guarantee',
+    'A postcondition constrains a normal return. With #[total], the proof must also establish that next terminates and avoids panic for every allowed input under the execution model.'],
   ['pub fn next(n: u8) -> u8','The function signature',
     'pub makes next public. fn declares a function. Its input n is a u8, a whole number from 0 to 255. The arrow gives the type of the returned value.'],
   ['  requires { n < 255 }','The caller’s responsibility',
     'Before calling next, a verified caller must establish that n is below 255. This leaves room for one more car. The requires clause adds no runtime guard.'],
   ['  ensures { result ≡ n + 1 }','The function’s promise',
-    'For each allowed input, next must return exactly one more than it received. The symbol ≡ means equality in the contract. result stands for the returned value.'],
+    'On a normal return, result must equal the input plus one. The contract uses mathematical arithmetic. The executable byte addition needs a separate proof that the sum fits.'],
   ['{ n + 1 }','The executable body',
     'The last expression supplies the returned value. Rattle checks that the sum fits in a byte. The largest allowed input is 254, so the largest sum is 255.']
 ];
@@ -3303,33 +5496,127 @@ function note(label, description) {
   return box;
 }
 
-// A dashed path represents reasoning about code. A solid path follows actual
-// values through an example. Never turn a requires clause into a runtime test.
-function diagram(title, caption, labels, proof = false) {
-  const box = element('div', undefined, 'guide-diagram' + (proof ? ' reasoning' : ''));
-  const header = element('div', undefined, 'guide-stripe');
-  header.append(element('strong', title), element('span', caption));
-  const path = element('ol', undefined, 'guide-path');
-  const outputs = labels.map(label => {
-    const cell = element('li');
-    const value = element('code');
-    cell.append(element('span', label), value);
-    path.append(cell);
-    return value;
-  });
-  box.append(header, path);
-  return {
-    box, path,
-    show(values) {
-      outputs.forEach((el, i) => { el.textContent = values[i]; });
-      return box;
-    }
-  };
+function fundamentals(panel, page, navigate) {
+  const chapters = {'basics':'Build paths', 'basics/core':'Rattle core', 'basics/challenge':'Challenge'};
+  const menu = element('nav', undefined, 'guide-chapters');
+  menu.setAttribute('aria-label','Fundamentals chapters');
+  for (const [route, label] of Object.entries(chapters)) {
+    const button = action(label, () => navigate(route));
+    button.dataset.chapter = route;
+    if (route === page) button.setAttribute('aria-current','page');
+    menu.append(button);
+  }
+  panel.before(menu);
+  const helpers = {element, action, heading, note, navigate};
+  if (page === 'basics/core') rattleCore(panel, helpers);
+  else if (page === 'basics/challenge') freightChallenge(panel, helpers);
+  else buildPaths(panel, helpers);
 }
 
-function basics(panel, navigate) {
-  panel.append(heading('How a Rattle function works'),
-    element('p','A caller supplies a value. The function makes a promise about the result. Select a line of this Dallas example to see its role.'));
+function contractLab(panel, {navigate}) {
+  function section(title, station, id, text) {
+    const box = element('section',undefined,'core-example');
+    const head = element('div',undefined,'core-heading');
+    head.append(element('h3',title),action(station+' →',()=>navigate('station',id)));
+    box.append(head,element('p',text));
+    panel.append(box);
+    return box;
+  }
+  function matrix(label,headers) {
+    const table = element('table',undefined,'contract-matrix');
+    table.setAttribute('aria-label',label);
+    const header = table.createTHead().insertRow();
+    for (const title of headers) {
+      const th = element('th',title);
+      th.scope = 'col';
+      header.append(th);
+    }
+    const body = table.createTBody();
+    return {table,body,row(label) {
+      const row = body.insertRow();
+      const th = element('th',label);
+      th.scope = 'row';
+      row.append(th);
+      return row;
+    }};
+  }
+  const gate = section('A safe gate can still be wrong','Dallas','06',
+    'Dallas must admit every train that can take one more car. Change both the caller’s guard and the precondition below. Which limit proves safety and meets the schedule?');
+  const controls = element('div',undefined,'guide-samples');
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Upper bound in the guard and precondition');
+  const figure = element('figure',undefined,'contract-figure');
+  const boundary = matrix('Decisions for every byte input',['Input n','0–252','253','254','255']);
+  const report = element('figcaption');
+  report.id = 'byte-proof';
+  report.setAttribute('aria-live','polite');
+  report.setAttribute('aria-atomic','true');
+  const limits = [254,255,256];
+  const options = limits.map(limit=>{
+    const button = action('n < '+limit,()=>inspect(limit));
+    button.dataset.limit=limit;
+    button.setAttribute('aria-controls',report.id);
+    return button;
+  });
+  function inspect(limit) {
+    options.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.limit)===limit)));
+    boundary.body.replaceChildren();
+    const want = boundary.row('Mission');
+    const allow = boundary.row('Guard');
+    const sum = boundary.row('n + 1');
+    // All variants agree below 253. The final three bytes expose either failure.
+    for (const n of [252,253,254,255]) {
+      const safe = n<255, admit = n<limit;
+      want.insertCell().textContent = safe ? 'Send' : 'Hold';
+      const cell = allow.insertCell();
+      cell.textContent = admit ? 'Call' : 'Skip';
+      cell.className = safe===admit ? 'agrees' : 'mismatch';
+      const value = sum.insertCell();
+      value.textContent = !admit ? '—' : n===252 ? '1–253' : String(n+1);
+      if (admit && !safe) value.className='mismatch';
+    }
+    const bound = element('code','0 ≤ n < '+limit+'  ⇒  n + 1 ≤ '+limit);
+    const result = element('strong');
+    const why = element('p');
+    if (limit===256) {
+      result.textContent='Overflow at 255';
+      why.textContent='The caller widens n to u16 for the comparison. It would admit 255. The body still adds in u8, where 256 cannot fit. This counterexample blocks the proof, so there is no run to score.';
+    } else if (limit===254) {
+      result.textContent='Safe · 255 / 256 correct';
+      why.textContent='The addition fits for every admitted input. At 254 the guard skips the call, even though 254 + 1 fits. A proof about calls says nothing about a train the caller turned away.';
+    } else {
+      result.textContent='Safe · 256 / 256 correct';
+      why.textContent='The maximum allowed input is 254. Its successor is 255. Only 255 itself must wait. The bound proves safety and the guard covers every safe departure.';
+    }
+    report.replaceChildren(bound,result,why);
+  }
+  controls.append(...options);
+  figure.append(boundary.table,report);
+  gate.append(controls,figure,element('p','The table shows the reasoning for three reviewed variants. The Dallas lesson runs the verified builds.','guide-detail'));
+  inspect(254);
+
+  const spec = section('What does the promise rule out?','Alexandria','03',
+    'The faster train has speed 8 when the readings are 3 and 8. Try to satisfy the postcondition with a wrong result r. Each clause alone leaves a loophole.');
+  const formulas = element('div',undefined,'contract-formulas');
+  formulas.append(element('code','(3 ≤ r) × (8 ≤ r)'),element('code','(r ≡ 3) ⊎ (r ≡ 8)'));
+  const max = matrix('Possible results for faster(3, 8)',['Result r','At least both','One of them','Accept']);
+  max.table.id = 'maximum';
+  for (const r of [3,8,9]) {
+    const row = max.row(String(r));
+    const high = 3<=r && 8<=r, member = r===3 || r===8;
+    for (const pass of [high,member,high && member]) {
+      const cell = row.insertCell();
+      cell.textContent = pass ? 'Yes' : 'No';
+      cell.className = pass ? 'agrees' : 'mismatch';
+    }
+  }
+  spec.append(formulas,max.table,element('p','The lower bounds forbid 3. Membership forbids 9. Together they force the maximum for any pair, even when the readings tie. To check a specification, look for a wrong answer it would allow.','guide-detail'));
+}
+
+function rattleCore(panel, helpers) {
+  const {navigate} = helpers;
+  panel.append(heading('Reading a verified function'),
+    element('p','The Dallas function adds one car. Before reading the body, identify what its caller must prove and what it can rely on afterward. Select a line to inspect it.'));
 
   const anatomy = element('div', undefined, 'guide-anatomy');
   const source = element('div', undefined, 'guide-lines');
@@ -3341,8 +5628,8 @@ function basics(panel, navigate) {
   const buttons = parts.map(([line], index) => {
     const button = action('', () => showPart(index));
     button.dataset.part = index;
-    for (const word of line.split(/(pub fn|requires|ensures|u8|255|1)/)) {
-      if (/^(pub fn|requires|ensures)$/.test(word)) button.append(element('span', word, 'keyword'));
+    for (const word of line.split(/(#\[total\]|pub fn|requires|ensures|u8|255|1)/)) {
+      if (/^(#\[total\]|pub fn|requires|ensures)$/.test(word)) button.append(element('span', word, 'keyword'));
       else if (/^(u8|255|1)$/.test(word)) button.append(element('span', word, 'type'));
       else button.append(word);
     }
@@ -3353,14 +5640,12 @@ function basics(panel, navigate) {
     buttons.forEach((button, i) => button.setAttribute('aria-pressed',String(i === index)));
     meaning.replaceChildren(element('strong',title,'mini'),element('p',body));
   }
-  showPart(1);
+  showPart(2);
   source.append(...buttons);
   anatomy.append(source,meaning);
-  panel.append(anatomy,
-    diagram('At build time','What must be true?',['Assume on entry','Prove safety','Prove the result'],true)
-      .show(['n < 255','n + 1 ≤ 255','result ≡ n + 1']),
-    diagram('At run time','What happens to this input?',['Caller checks','Function adds','Caller receives'])
-      .show(['254 < 255','next(254)','255 cars']));
+  panel.append(anatomy);
+  contractLab(panel, helpers);
+  coreExamples(panel, helpers);
 
   const glossary = element('details');
   glossary.append(element('summary','Notation and proof terms'));
@@ -3373,14 +5658,14 @@ function basics(panel, navigate) {
     ['≡, ≤, ≥','State equality, an upper bound or a lower bound in a contract.'],
     ['×, ⊎','Join two claims in a contract. The first requires both, the second allows either.'],
     ['& and &mut','Borrow a value for shared reading or for exclusive access that allows writing.'],
-    ['#[total]','Require the function to terminate on every allowed input.'],
+    ['#[total]','Prove the function avoids panics and terminates on allowed inputs under the execution assumptions.'],
     ['AnTT','The proof language used to justify claims about Rattle programs.'],
     ['Invariant','A fact that stays true as the program changes state, such as at each visit to a loop header.']
   ]) terms.append(element('dt',token),element('dd',definition));
   glossary.append(terms);
   const bottom = element('div', undefined, 'guide-bottom');
-  bottom.append(element('span','Why does the caller need its own check?'),
-    action('Trace Dallas →', () => navigate('station','06'), 'guide-dallas'));
+  bottom.append(action('Trace Dallas →', () => navigate('station','06'), 'guide-dallas'),
+    action('Try the freight challenge →', () => navigate('basics/challenge')));
   panel.append(glossary,bottom);
 }
 
@@ -3413,18 +5698,16 @@ function stationPage(panel, id, navigate, play, mode) {
   const samples = element('div', undefined, 'guide-samples');
   samples.setAttribute('role','group');
   samples.setAttribute('aria-label','Worked examples');
-  const trace = diagram(entry.kind || 'Data flow','Worked example',entry.labels,!!entry.kind);
-  trace.path.id = 'guide-trace';
-  trace.path.setAttribute('aria-live','polite');
-  trace.path.setAttribute('aria-atomic','true');
+  const trace = stationFigure(id,entry,element);
   const buttons = entry.examples.map(([label],i) => {
     const button = action(label, () => choose(i));
     button.dataset.example = i;
+    button.setAttribute('aria-controls','guide-trace');
     return button;
   });
   function choose(index) {
     buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(index === i)));
-    trace.show(entry.examples[index].slice(1));
+    trace.show(index);
   }
   choose(entry.initial ?? 0);
   samples.append(...buttons);
@@ -3434,6 +5717,7 @@ function stationPage(panel, id, navigate, play, mode) {
   const types = {repair:'Guided repair',expression:'Expression practice',dallas:'Practice and reviewed builds'};
   bottom.append(element('span','Station ' + id + ' of 20 · ' + types[mode(id)]),
     action('Play this lesson →', () => play(id), 'guide-play'));
+  if (id === '06') bottom.append(action('Freight challenge →', () => navigate('basics/challenge')));
   panel.append(bottom);
 }
 
@@ -3443,12 +5727,10 @@ function inside(panel, mode) {
   panel.append(heading('What checks your answer?'),
     element('p','Your edits stay in the browser. A practice star records a completed exercise. A Rattle proof belongs to a particular version of the source.'));
 
-  panel.append(
+  panel.append(pipeline('Game',{element,action}),
     note('What does a clue mean?', 'You can try a scene by hand or jump straight to the code. Either route can file a clue. Earn a practice star by solving the code exercise and its follow-up question. Open Casebook to pin a theory or switch to the nine-stop express.'),
     note('What does the music check?', 'At San Francisco, Play my rule turns six decisions into notes and rests. Another queue can expose a mistake even if these six sound right. Use Check expression to try the wider set of inputs.'),
-    diagram('Expression practice','In your browser',['Your expression','Parse and type-check','Compare with the rule'])
-      .show(['n < 200','Boolean guard','Find a mismatch']),
-    element('p','Write your own expression using the names in the lesson. Practice checks it on the stated inputs. A passing score applies only to those inputs.','guide-detail'));
+    note('Which stations use guided repairs?', 'Stations ' + repairs.join(', ') + ' use listed repairs. The other exercises accept expressions within the supported syntax. In Dallas you can also select a reviewed build.'));
   const syntax = element('details');
   syntax.append(element('summary','Supported expression syntax'));
   const list = element('dl');
@@ -3464,10 +5746,6 @@ function inside(panel, mode) {
   panel.append(syntax);
 
   panel.append(
-    diagram('Guided repairs','Stations ' + repairs.join(', '),
-      ['Your repair','Choice lookup','Feedback']).show(['Selected or typed','Match known text','Authored cases']),
-    diagram('Run Rattle','06 · Dallas',['Accepted build','Browser worker','Grader'])
-      .show(['Linux executable','Emulated x86-64','256 decisions']),
     note('Where is the compiler?', 'Rattle checks the source before publication. Only a reviewed version with an accepted build can run. The browser cannot compile an edited function or prove a new contract.'),
     element('p','The Python and TypeScript panels are read-only examples. Run Rust uses WebAssembly compiled from a fixed reference for the selected case. Changing your repair leaves these examples unchanged.','guide-detail'));
 }
@@ -3483,190 +5761,18 @@ function renderGuide(root, {page, station, home, navigate, play, mode}) {
   for (const [key,text] of Object.entries(pages)) {
     const button = action(text, () => navigate(key,station));
     button.dataset.guidePage = key;
-    if (page === key) button.setAttribute('aria-current','page');
+    if (page.split('/')[0] === key) button.setAttribute('aria-current','page');
     tabs.append(button);
   }
   const content = element('div', undefined, 'guide-content');
+  root.replaceChildren(head,tabs,content);
   if (page === 'station') stationPage(content,station,navigate,play,mode);
   else if (page === 'game') inside(content,mode);
-  else basics(content,navigate);
-  root.replaceChildren(head,tabs,content);
+  else fundamentals(content,page,navigate);
   root.querySelector('#guide-heading').focus({preventScroll:true});
 }
 
 return {renderGuide};})();
-const {compileExpression} = (()=>{
-// Bounded practice language. Only the station supplies names and their types.
-// No calls, assignment, property traversal, loops or dynamic JavaScript.
-const limits={u8:255,u16:65535,u32:4294967295,usize:Number.MAX_SAFE_INTEGER,nat:Number.MAX_SAFE_INTEGER};
-const aliases=new Map([['≤','<='],['≥','>='],['≡','=='],['≠','!='],['×','&&'],['⊎','||']]);
-const levels=new Map([
-  ['||',1],['&&',2],
-  ['==',3],['!=',3],['<',3],['>',3],['<=',3],['>=',3],
-  ['+',4],['-',4],['*',5],['/',5],['%',5]
-]);
-
-function tokenize(source){
-  if(typeof source!=='string'||source.length>256)throw Error('Use up to 256 characters.');
-  const tokens=[];
-  const re=/\s+|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|\d+|==|!=|<=|>=|&&|\|\||./gu;
-  for(const [word] of source.matchAll(re)){
-    if(!word.trim())continue;
-    if(tokens.length===128)throw Error('Use up to 128 tokens.');
-    tokens.push(aliases.get(word)??word);
-  }
-  return tokens;
-}
-
-// 'integer' is a decimal literal or a purely literal computation awaiting
-// context. For example, the 1 in n + (1 + 2) inherits n's type.
-function merge(a,b){
-  if(a===b)return a;
-  if(a==='integer'&&b!=='bool')return b;
-  if(b==='integer'&&a!=='bool')return a;
-  throw Error('These types must agree. Found '+a+' and '+b+'.');
-}
-
-function binary(op,left,right){
-  const level=levels.get(op);
-  const operand=merge(left.type,right.type);
-  if(level<3&&operand!=='bool')throw Error(op+' needs two Boolean expressions.');
-  if(level>=3&&operand==='bool'&&op!=='=='&&op!=='!=')throw Error(op+' needs two numbers.');
-  return {op,left,right,operand,type:level<=3?'bool':operand};
-}
-
-function parse(tokens,types){
-  let pos=0;
-  function need(word){
-    if(tokens[pos++]!==word)throw Error('Expected '+word+' here.');
-  }
-  function block(depth){
-    need('{');
-    const value=expression(1,depth+1);
-    need('}');
-    return value;
-  }
-  function head(depth){
-    const word=tokens[pos++];
-    if(word===undefined)throw Error('An expression is missing.');
-    if(word==='('){
-      const value=expression(1,depth+1);
-      need(')');
-      return value;
-    }
-    if(word==='!'){
-      const arg=expression(6,depth+1);
-      if(arg.type!=='bool')throw Error('! needs a Boolean expression.');
-      return {op:'!',type:'bool',arg};
-    }
-    if(word==='if'){
-      const test=expression(1,depth+1);
-      if(test.type!=='bool')throw Error('An if condition must be Boolean.');
-      const yes=block(depth);
-      need('else');
-      const no=tokens[pos]==='if'?expression(6,depth+1):block(depth);
-      return {op:'if',type:merge(yes.type,no.type),test,yes,no};
-    }
-    if(word==='true'||word==='false')return {op:'literal',type:'bool',value:word==='true'};
-    if(/^\d/.test(word)){
-      if(word.length>1&&word[0]==='0')throw Error('Remove the leading zero.');
-      return {op:'literal',type:'integer',value:Number(word)};
-    }
-    if(/^[A-Za-z_]/.test(word)){
-      if(!types.has(word))throw Error('Unknown name '+word+'.');
-      return {op:'name',type:types.get(word),name:word};
-    }
-    throw Error('Unexpected '+word+' in this expression.');
-  }
-  function expression(minimum,depth){
-    if(depth>32)throw Error('Nest at most 32 levels.');
-    let left=head(depth),compared=false;
-    while(levels.get(tokens[pos])>=minimum){
-      const op=tokens[pos++],level=levels.get(op);
-      if(level===3){
-        if(compared)throw Error('Join separate comparisons with && or ||.');
-        compared=true;
-      }
-      left=binary(op,left,expression(level+1,depth+1));
-    }
-    return left;
-  }
-  const tree=expression(1,0);
-  if(pos!==tokens.length)throw Error('Unexpected '+tokens[pos]+' after the expression.');
-  return tree;
-}
-
-function checked(value,type){
-  if(type==='bool'){
-    if(typeof value!=='boolean')throw Error('Expected true or false.');
-  }else if(!Number.isSafeInteger(value)||value<0||value>limits[type]){
-    throw Error('Value outside the '+type+' range (0 to '+limits[type]+').');
-  }
-  return value;
-}
-
-// Each node produces one closure. Both sides are type checked, but an
-// untaken branch never reads its variables or performs its arithmetic.
-function lower(node,type,fallback){
-  const {op}=node;
-  if(op==='literal'){
-    const value=checked(node.value,type);
-    return ()=>value;
-  }
-  if(op==='name'){
-    return env=>{
-      if(!env||!Object.hasOwn(env,node.name))throw Error('Missing value for '+node.name+'.');
-      return checked(env[node.name],type);
-    };
-  }
-  if(op==='!'){
-    const arg=lower(node.arg,'bool',fallback);
-    return env=>!arg(env);
-  }
-  if(op==='if'){
-    const test=lower(node.test,'bool',fallback);
-    const yes=lower(node.yes,type,fallback),no=lower(node.no,type,fallback);
-    return env=>test(env)?yes(env):no(env);
-  }
-  const operand=node.operand==='integer'?(type==='bool'?fallback:type):node.operand;
-  const a=lower(node.left,operand,fallback),b=lower(node.right,operand,fallback);
-  switch(op){
-    case '&&':return env=>a(env)&&b(env);
-    case '||':return env=>a(env)||b(env);
-    case '==':return env=>a(env)===b(env);
-    case '!=':return env=>a(env)!==b(env);
-    case '<':return env=>a(env)<b(env);
-    case '>':return env=>a(env)>b(env);
-    case '<=':return env=>a(env)<=b(env);
-    case '>=':return env=>a(env)>=b(env);
-    case '+':return env=>checked(a(env)+b(env),type);
-    case '*':return env=>checked(a(env)*b(env),type);
-    // Mathematical natural subtraction in AnTT stops at zero. Machine
-    // unsigned subtraction instead needs a guard against underflow.
-    case '-':return type==='nat'?env=>Math.max(0,a(env)-b(env)):env=>checked(a(env)-b(env),type);
-    case '/':case '%':return env=>{
-      const x=a(env),y=b(env);
-      if(y===0)throw Error('The divisor cannot be zero.');
-      return op==='/'?Math.floor(x/y):x%y;
-    };
-    default:throw Error('Unsupported operator.');
-  }
-}
-
-function compileExpression(source,types,expected,options={}){
-  const names=new Map(Object.entries(types));
-  for(const type of [expected,...names.values()]){
-    if(type!=='bool'&&!Object.hasOwn(limits,type))throw Error('Unknown exercise type.');
-  }
-  // A comparison of two constants has no typed operand to infer from.
-  const fallback=options.literalType??(expected==='bool'?'nat':expected);
-  if(!Object.hasOwn(limits,fallback))throw Error('Unknown integer type.');
-  const tree=parse(tokenize(source),names);
-  merge(expected,tree.type);
-  return lower(tree,expected,fallback);
-}
-
-return {compileExpression};})();
 const {createPuzzles} = (()=>{
 
 
@@ -5363,13 +7469,13 @@ function enter(stop,stops){
 // The guide has its own URL while the live desk stays mounted. Reading
 // another chapter must not change the active draft, input or earned credit.
 const guide=$('#travel-guide');
-const guideRoute=/^#\/guide\/(basics|game|0[1-9]|1[0-9]|20)$/;
+const guideRoute=/^#\/guide\/(basics(?:\/(?:core|challenge))?|game|0[1-9]|1[0-9]|20)$/;
 let chapter,guideHome,returnTo;
 function restoredId(name){
   const id=history.state?.[name];
   return typeof id==='string'&&/^(0[1-9]|1[0-9]|20)$/.test(id)?id:null;
 }
-function openGuide(page,id){
+function openGuide(page,id=chapter){
   chapter=id;
   location.hash='#/guide/'+(page==='station'?id:page);
 }

@@ -6,6 +6,14 @@ A railway puzzle game for programmers learning [Rattle](https://github.com/anthr
 
 **Already comfortable with code?** Try [Alexandria](https://vzhenylenko.github.io/play-frontier-train/#/signal/03). The implementation of `max` is correct, but its contract accepts 9 as the maximum of 3 and 8. Choose **Solve in Rattle** and write a Boolean expression that rules out every inflated result. The practice checker tests a sample of claims and shows a counterexample when it finds one.
 
+## Travel Guide
+
+- [Build paths](https://vzhenylenko.github.io/play-frontier-train/#/guide/basics) lets you inspect how Rattle, Rust, Python and TypeScript reach execution. Select a stage, then use the arrow keys to follow the next step.
+- [Rattle core](https://vzhenylenko.github.io/play-frontier-train/#/guide/basics/core) shows how a safe guard can turn away a train, when a borrow conflicts with a write and how a loop handles an empty car.
+- [Freight challenge](https://vzhenylenko.github.io/play-frontier-train/#/guide/basics/challenge) asks you to write a loading rule. Try six examples, then test all 65,536 combinations of train length and cargo.
+
+The 20 station guides include 62 worked examples. Change the input to see the diagram and the resulting values update together.
+
 ## First in Line
 
 Nell was first in line. Her cornet made the Night Express. She didn’t. Find out what happened before the band plays again in San Francisco.
@@ -32,4 +40,8 @@ The browser runs those prebuilt programs and cannot compile arbitrary Rattle cod
 
 The compiler ran under QEMU. To compare each accepted program with the recorded output and the expected result for every byte, run `python3 -I checks/dallas.py` on native x86-64 Linux. The check only runs the three reviewed binaries with pinned SHA-256 hashes.
 
-To play offline, download [the standalone game](docs/index.html) and open it in Chrome. [Third-party notices](docs/notices.txt)
+To play offline, download [the standalone game](docs/index.html) and open it in Chrome.
+
+## License
+
+The [MIT License](docs/Frontier-Express-LICENSE.txt) covers only original Frontier Express program code. Artwork, music, branding, narrative, lesson text and documentation are excluded. [Third-party materials](docs/notices.txt) retain their own terms.
