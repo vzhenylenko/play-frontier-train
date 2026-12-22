@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="lesson-sha256" content="549bfac23a060c66d65ee3643443c5730cd441225c11bc11bf15a25604a8f132">
   <meta name="route-sha256" content="8f2dd10d0ac470ed73d47dd9bb923cf87aeadee54c8c04d173d8962c21ba92c0">
-  <title>The Frontier Train</title>
+  <title>Frontier Express</title>
   <link rel="icon" href="data:,">
   <style>.yard {
  --bg:#101928;--well:#101a29;--panel:#1c2b40;--raised:#293b52;--edge:#3b5169;--line:#35485f;--text:#f6f4de;--dim:#afc2d7;--ink:#0a1220;--accent:#ffd16b;--good:#80e3b6;--bad:#ff967e;--edit:#443827;
@@ -969,7 +969,7 @@ html:has(#atlas[open]){overflow:hidden}
     <svg viewBox="0 0 40 24" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges">
      <path d="M2 4h12v3H2zM5 10h7v3H5zM1 16h12v3H1zM17 1h13v2h3v2h2v14H15V5h2zM13 21h24v2H13z"/>
      <path d="M18 6h6v6h-6zM26 6h6v6h-6zM18 15h3v2h-3zM29 15h3v2h-3z" fill="var(--bg)"/>
-    </svg> The Frontier Train
+    </svg> Frontier Express
    </div>
    <div class="tracker"><span id="lamps" class="meter" aria-hidden="true"></span><span id="progress">20 stations</span></div>
    <button id="map-open" aria-haspopup="dialog" aria-controls="atlas" disabled>
@@ -982,7 +982,7 @@ html:has(#atlas[open]){overflow:hidden}
   <div class="scene">
     <canvas width="600" height="88" role="img"></canvas>
     <div class="sign">
-     <div class="eyebrow">The Frontier Train</div>
+     <div class="eyebrow">Frontier Express</div>
      <h1 tabindex="-1"></h1>
     </div>
   </div>
@@ -1067,7 +1067,7 @@ html:has(#atlas[open]){overflow:hidden}
  <dialog id="casebook" aria-labelledby="book-title"></dialog>
  <dialog id="atlas" aria-labelledby="atlas-heading">
    <div class="atlas-heading">
-    <h2 id="atlas-heading">The Frontier Train</h2>
+    <h2 id="atlas-heading">Frontier Express</h2>
     <nav class="map-regions" aria-label="Westbound stops from New Orleans via Denver to San Francisco">
      <button data-jump="20">
       <svg viewBox="0 0 32 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 15h5V2h4v5h2v2h8V7h2V2h4v13h5v3h-5v4h-4v-4H10v4H6v-4H1ZM10 10v5h3v-3h-1v-2Zm5 2v3h2v-3Zm4 0v3h3v-5h-2v2Z"/></svg>
@@ -1996,7 +1996,7 @@ function landscape(canvas,cleared,stop=1) {
   // the pines and smoke identical on a return trip to the same station.
   const [region,paint,description]=sceneForStop();
   canvas.dataset.region=region;
-  canvas.setAttribute('aria-label','The Frontier Train. '+description);
+  canvas.setAttribute('aria-label','Frontier Express. '+description);
   const foreground=paint();
   drawTrain();
   foreground?.();
@@ -4177,7 +4177,7 @@ function createStory({$,node,stationId,starred}){
     const {title,who,quote,task}=scene;
     const root=$('#story');
     root.hidden=false;
-    document.title=title+' · '+stop.city+' · The Frontier Train';
+    document.title=title+' · '+stop.city+' · Frontier Express';
     $('.sign h1').textContent=title;
     $('.eyebrow').textContent='Stop '+stop.id+' · '+stop.city+', '+stop.state;
     const header=el('div','case-strip');
@@ -5402,7 +5402,7 @@ function routeGuide(hash){
   try{history.replaceState({guideHome,chapter},'');}catch{}
   renderGuide(guide,{page,station:chapter,home:guideHome,mode:lessonMode,
     navigate:openGuide,play:id=>{location.hash='#/signal/'+id;}});
-  document.title=$('#guide-heading').textContent+' · Travel guide · The Frontier Train';
+  document.title=$('#guide-heading').textContent+' · Travel guide · Frontier Express';
   window.scrollTo(0,0);
   return true;
 }

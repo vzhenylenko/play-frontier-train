@@ -1,8 +1,10 @@
-# The Frontier Train
+# Frontier Express
 
 [Play from New Orleans](https://vzhenylenko.github.io/play-frontier-train/) · [Read the Travel Guide](https://vzhenylenko.github.io/play-frontier-train/#/guide/basics) · [Choose a station](https://vzhenylenko.github.io/play-frontier-train/#/map/01)
 
-Ride west from New Orleans through Denver to San Francisco. Each of the 20 stations teaches one idea from Rattle, from testing a signal to explaining why a loop finishes.
+A railway puzzle game for programmers learning [Rattle](https://github.com/anthropics/rattle). Ride from New Orleans through Denver to San Francisco, repairing contracts, tracking ownership and finding counterexamples along the way.
+
+**Already comfortable with code?** Try [Alexandria](https://vzhenylenko.github.io/play-frontier-train/#/signal/03). The implementation of `max` is correct, but its contract accepts 9 as the maximum of 3 and 8. Choose **Solve in Rattle** and write a Boolean expression that rules out every inflated result. The practice checker tests a sample of claims and shows a counterexample when it finds one.
 
 ## First in Line
 
