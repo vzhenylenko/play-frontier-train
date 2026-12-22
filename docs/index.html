@@ -115,7 +115,7 @@
 .yard .log strong{display:flex;align-items:center;gap:7px;font:600 16px/1.4 var(--mono)}
 .yard .log[data-state=bad] strong{color:var(--bad)}
 .yard .log[data-state=ok] strong{color:var(--good)}
-.yard .log p,.yard .hint{margin-top:5px;font-size:15px}
+.yard .log p,.yard .hint{margin-top:5px;font-size:15px;overflow-wrap:anywhere}
 .yard .hint{padding:10px 0;border-top:1px solid var(--line);margin-top:12px;color:var(--accent)}
 .yard footer{padding:14px 0;flex-wrap:wrap}
 .yard footer .about{font:13px var(--mono)}
@@ -1308,7 +1308,6 @@ html:has(#atlas[open]){overflow:hidden}
 }
 @container (max-width:540px){
  .yard #story{margin-top:15px}
- .yard #story .mode{display:none}
  .yard .case-name{font-size:28px}
  .yard .act-label{font-size:10px}
  .yard .case-strip{gap:5px}
@@ -1334,7 +1333,7 @@ html:has(#atlas[open]){overflow:hidden}
 .yard .rehearse-title{display:flex;align-items:center;justify-content:space-between;color:var(--accent);gap:8px;flex-wrap:wrap;font-size:14px}
 .yard .rehearsal .strips:not(:empty){margin:10px 0}
 .yard .rehearsal .strips{container-type:inline-size}
-.yard .rehearsal .caption{margin-top:7px}
+.yard .rehearsal .caption{margin-top:7px;overflow-wrap:anywhere}
 .yard .punch-cell small{font-size:12px}
 .yard .punch-cell .request-num{color:var(--dim);font-size:11px;margin-top:2px;margin-bottom:2px}
 .yard .beat-now .request-num{color:var(--ink)}
@@ -1359,6 +1358,53 @@ html:has(#atlas[open]){overflow:hidden}
  .yard .scene{height:clamp(171px,calc(126px + 12cqw),182px)}
  .yard .scene:after{background:linear-gradient(180deg,#232e49 calc(100% - 109px),transparent calc(100% - 96px))}
  .yard .scene canvas{right:-29px}
+}
+
+/* Illustrated correspondence, set on the same stock as the station telegram. */
+.yard .spread{scroll-margin-top:12px}
+.yard .telegram.illustrated{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;row-gap:14px}
+.yard .vignette{grid-column:1/-1;width:100%;border:2px solid #533039;box-shadow:0 2px #d09a59;background:#111c31}
+.yard .vignette svg{display:block}
+.yard .paper-heading{font:400 clamp(29px,2.6cqw,38px)/.98 var(--face);color:var(--accent);overflow-wrap:anywhere}
+.yard .paper-note{font-size:clamp(16px,1.28cqw,18px);line-height:1.4}
+.yard .paper-pair{display:flex;flex-wrap:wrap;gap:9px;margin-block:3px}
+.yard .paper-slip{flex:1 1 180px;min-width:0;padding:11px 14px;color:#221f31;background:#f9e6b8;box-shadow:inset 4px 0 #cc914a,0 2px 0 #070e18;font:700 14px/1.38 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+.yard .paper-slip small{display:block;font:700 12px/1.35 var(--body);letter-spacing:.04em;text-transform:uppercase;color:#7d3c2b;margin-bottom:5px}
+.yard .byline{font:italic 19px/1.3 Georgia,serif;color:var(--green)}
+.yard .scene-choices button:first-child,.yard .open-scene{border-color:#af8454;color:var(--accent);background:#362f31}
+.yard .open-scene{align-self:start}
+.yard .arrival-log{color:var(--dim);font-size:14px}
+.yard .arrival-log summary{font-weight:700;color:var(--accent);padding:7px 0}
+.yard .arrival-log b{display:block;color:var(--text);margin-top:7px}
+.yard .arrival-log p{font-size:15px}
+.yard .knock-row,.yard .counterexamples{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--dim)}
+.yard .knock-row button,.yard .counterexamples button{font-size:13px;padding:6px 9px}
+.yard .knock-marks{display:flex;align-items:center;color:var(--accent);font:24px/1 var(--mono)}
+.yard .knock-marks i{font-style:normal;text-align:center;width:13px}
+.yard .knock-marks i:nth-child(3),.yard .knock-marks i:nth-child(5){margin-left:12px}
+.yard .knock-marks i:nth-child(4){border-left:1px solid var(--edge);margin-left:10px;padding-left:10px;width:24px}
+.yard .knock-marks i.beat-now{color:var(--ink);background:var(--accent)}
+.yard .counterexamples{margin-top:10px}
+.yard .queue-trace{font:14px/1.5 var(--mono);color:var(--accent);margin-top:6px;overflow-wrap:anywhere}
+.yard .queue-trace:empty{display:none}
+.yard .case-name,.yard .case-tools{min-width:0}
+.yard .case-tools{flex:none}
+@container (max-width:780px){
+ .yard .telegram.illustrated{grid-template-columns:minmax(0,1fr);gap:8px}
+ .yard .illustrated .portrait{top:17px;transform:none}
+ .yard .illustrated .wire-copy{min-height:78px;display:flex;flex-direction:column;justify-content:center}
+ .yard .vignette{max-width:465px;justify-self:center}
+ .yard .paper-slip{padding:8px 12px;font-size:13px}
+}
+@container (max-width:555px){
+ .yard .case-strip{flex-wrap:wrap;gap:6px}
+ .yard .case-tools{width:100%;justify-content:space-between}
+ .yard .case-name{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 10px}
+ .yard .case-name .act-label{max-width:100%}
+ .yard #story .file-tag{font-size:11px;letter-spacing:.04em}
+ .yard .file-tag .replay{flex-shrink:0}
+ .yard .counterexamples{gap:5px}
+ .yard .counterexamples span{width:100%}
 }
 </style>
 </head>
@@ -1388,7 +1434,7 @@ html:has(#atlas[open]){overflow:hidden}
      <h1 tabindex="-1"></h1>
     </div>
   </div>
-  <section id="story" aria-label="First in Line" hidden></section>
+  <section id="story" aria-label="The Midnight Limited" hidden></section>
   <p id="loading" role="status">Checking lesson files…</p>
   <div class="desk" hidden>
     <section class="brief">
@@ -1918,166 +1964,167 @@ async function readEmbedded(input) {
 const workerURL=URL.createObjectURL(new Blob(['const embedded = ',JSON.stringify(embedded),';',"'use strict';\n\nasync function readEmbedded(input) {\n  const url = new URL(input);\n  const prefix = 'https://offline.invalid/rail/';\n  const name = url.href.slice(prefix.length);\n  if (!url.href.startsWith(prefix) || !Object.hasOwn(embedded,name))\n    return new Response(null,{status:404});\n  const bytes = Uint8Array.from(atob(embedded[name]), c => c.charCodeAt(0));\n  return new Response(bytes,{headers:{'Content-Length':String(bytes.length)}});\n}\n// A trusted batch is the unit of execution. This worker does not accept editor\n// text, object URLs, learner uploads, or a remote compilation endpoint.\nconst {executeELF,executeRust} = (()=>{\n// The only guest protocol supported here is the exhaustive byte driver of\n// lesson 06. No imports are supplied to the Rust reference. See vendor/NOTICE.\nconst MiB = 1024 ** 2;\nconst guestMiB = 384;\nconst instructionLimit = 50_000_000;\n\nfunction executeRust(bytes) {\n  const module = new WebAssembly.Module(bytes);\n  if (WebAssembly.Module.imports(module).length) throw Error('Rust reference must be self-contained.');\n  const {memory, run_next} = new WebAssembly.Instance(module).exports;\n  if (typeof run_next !== 'function') throw Error('Missing run_next adapter.');\n  const values = [];\n  for (let n = 0; n < 256; n++) {\n    const v = run_next(n);\n    if (memory && memory.buffer.byteLength > 16 * MiB) throw Error('Rust memory limit exceeded.');\n    if (!Number.isInteger(v) || v < -1 || v > 255) throw Error('Invalid Rust result.');\n    values.push(v);\n  }\n  return values;\n}\n\nfunction parseBatch(stdout) {\n  // Require the trailing newline, 256 canonical integers and no extra text.\n  const rows = stdout.split('\\n');\n  if (rows.pop() !== '' || rows.length !== 256) throw Error('Expected 256 terminated rows.');\n  return rows.map((line, n) => {\n    if (!/^(?:-1|0|[1-9][0-9]{0,2})$/.test(line) || +line > 255) {\n      throw Error('Bad driver result for input ' + n + '.');\n    }\n    return +line;\n  });\n}\n\nfunction executeELF(elf, emulator) {\n  // This is a static x86-64 guest. The user's program bytes are never translated\n  // into JavaScript. All host interactions are confined to these five imports.\n  if (elf.length < 64 || ![127,69,76,70,2,1].every((b,i) => elf[i] === b) ||\n      elf[18] !== 62 || elf[19] !== 0) throw Error('Expected a Linux x86-64 ELF executable.');\n  let stdout = '', stderr = '', totalBytes = 0;\n  const decoder = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});\n  const {exports:vm} = new WebAssembly.Instance(new WebAssembly.Module(emulator), {\n    env: {\n      js_write(fd, ptr, length) {\n        if (length < 0 || (totalBytes += length) > 4096) throw Error('Driver output limit exceeded.');\n        const text = decoder.decode(new Uint8Array(vm.memory.buffer, ptr, length));\n        if (fd === 1) stdout += text;\n        else if (fd === 2) stderr += text;\n        else throw Error('Unexpected file descriptor.');\n      },\n      js_now: () => performance.now(),\n      js_wall: () => Date.now(),\n      js_random(ptr, length) {\n        crypto.getRandomValues(new Uint8Array(vm.memory.buffer, ptr, length));\n      },\n      js_jit() { throw Error('Guest JIT disabled.'); }\n    }\n  });\n  const put = bytes => {\n    const ptr = vm.eib_alloc(bytes.length);\n    new Uint8Array(vm.memory.buffer, ptr, bytes.length).set(bytes);\n    return ptr;\n  };\n  const message = () => decoder.decode(new Uint8Array(vm.memory.buffer, vm.eib_msg_ptr(),\n                                                         Math.min(280, vm.eib_msg_len())));\n  const argv = new TextEncoder().encode('lesson\\0\\0\\0');\n  // Flags 2 and 4 forward stdout and stderr. Flag 8 turns off dynamic JIT.\n  if (vm.eib_boot(put(elf), elf.length, put(argv), argv.length, guestMiB, 80, 24, 2|4|8)) {\n    throw Error('ELF boot failed. ' + message());\n  }\n  vm.eib_eof();\n  const slice = 250_000;\n  for (let remaining = instructionLimit; remaining > 0; remaining -= slice) {\n    const state = vm.eib_run(slice);\n    if (vm.memory.buffer.byteLength > 512 * MiB) throw Error('Emulator memory limit exceeded.');\n    if (state === 0) continue;\n    if (state === 1) throw Error('A batch driver cannot wait for input.');\n    if (state !== 2) throw Error('Guest failed. ' + message());\n    if (vm.eib_exit_code() !== 0 || stderr) {\n      throw Error('Driver exit ' + vm.eib_exit_code() + '. ' + stderr.slice(0, 240));\n    }\n    if (vm.eib_ignored_len()) throw Error('Unsupported guest operation.');\n    return parseBatch(stdout);\n  }\n  throw new DOMException('Driver instruction budget exhausted.', 'TimeoutError');\n}\n\nreturn {executeELF,executeRust};})();\n\n\nconst emulatorUrl = new URL('./vendor/emu.wasm', \"https://offline.invalid/rail/runtime/worker.mjs\");\nconst emulatorHash = 'cc52c9ccbfdf47b8c335e43b8dbbb06b95923fdb5e10a946fd161285e2c44785';\nconst root = new URL('../', \"https://offline.invalid/rail/runtime/worker.mjs\");\nconst MiB = 1024 ** 2;\n\nasync function load(url, expected, max) {\n  if (!['http:', 'https:'].includes(url.protocol) || url.origin !== root.origin ||\n      !url.pathname.startsWith(root.pathname) || url.username || url.password ||\n      url.search || url.hash || /%2e|%2f|%5c/i.test(url.pathname)) {\n    throw Error('Only packaged assets in the current project may run.');\n  }\n  if (!crypto.subtle) throw Error('Asset checks require HTTPS or localhost.');\n  const response = await readEmbedded(url, {cache:'no-store', credentials:'omit', redirect:'error', mode:'same-origin'});\n  if (!response.ok || !response.body) throw Error('Executable asset unavailable.');\n  if (Number(response.headers.get('content-length')) > max) throw Error('Oversized asset.');\n  const reader = response.body.getReader();\n  const chunks = [];\n  let size = 0;\n  for (;;) {\n    const {done, value} = await reader.read();\n    if (done) break;\n    size += value.byteLength;\n    if (size > max) {\n      await reader.cancel();\n      throw Error('Oversized asset.');\n    }\n    chunks.push(value);\n  }\n  const bytes = new Uint8Array(await new Blob(chunks).arrayBuffer());\n  const hash = await crypto.subtle.digest('SHA-256', bytes);\n  const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');\n  if (hex !== expected) throw Error('Artifact identity mismatch. Reload the approved build.');\n  return bytes;\n}\n\nself.onmessage = async ({data:id}) => {\n  self.onmessage = null;\n  let status = 'unavailable';\n  try {\n    const rust = id.language === 'rust';\n    const bytes = await load(new URL(id.artifactUrl), id.artifactSha256, rust ? MiB : 8 * MiB);\n    const emu = rust ? null : await load(emulatorUrl, emulatorHash, MiB);\n    status = 'trap';\n    const values = rust ? executeRust(bytes) : executeELF(bytes, emu);\n    self.postMessage({...id, status:'ok', values});\n  } catch (error) {\n    self.postMessage({...id, status:error.name === 'TimeoutError' ? 'timeout' : status,\n                      message:String(error.message || error).slice(0, 300)});\n  }\n};\n"],{type:'text/javascript'}));
 const {episode} = (()=>{
 // Keys are the permanent station IDs, independent of lesson version hashes.
+// The Express skips eleven stops. Each clue also serves as a code-first receipt.
 const stories={
   "01": {
-    "title": "The telegram",
-    "who": "nell",
-    "quote": "“Last Saturday I was first in line. My cornet made the Night Express. I didn’t.”",
-    "prompt": "Nell wired from San Francisco. You’re the inspector on the next train west. Set the signal for a track with one mail car still on it.",
-    "clue": "Ada wires back from the ticket office. “Four boarded. Two diverted. Every seat accounted for.” You have until Saturday’s show to find out where Nell’s place went.",
-    "task": "Set a signal that works for every possible car count."
+    "title": "The green book",
+    "who": "ada",
+    "quote": "“Mind the coffee, Inspector. This desk and I have an understanding.”",
+    "prompt": "You’re the signal inspector on the train west. Set the lamp with a mail car on the track, then set it again when the crew moves the car.",
+    "clue": "The signed register lists a mail car. In the green book propping up Ada’s desk, “☾ 11:59 · Midnight Limited · Departed” sits above an order in two hands for two slices of peach pie and one fork.",
+    "task": "Give the green light exactly when the track is empty."
   },
   "02": {
-    "title": "The dead heat",
-    "who": "bo",
-    "quote": "“Photo finish by the river. Fifty apiece. The speed board says we’re both parked.”",
-    "prompt": "The two engines tied. Send the higher speed to the announcer, even if it’s a draw.",
-    "clue": "The announcer names both engines. A shared reading can belong to two trains. Keep that in mind when you see two stubs with the same number.",
-    "task": "Fix the branch for both orders and a tie."
+    "title": "A dead heat",
+    "who": "albert",
+    "quote": "“From here the other driver seems to be standing still. He’s been level with my elbow for half a mile.”",
+    "prompt": "The announcer needs the highest speed in the race. Report a single reading even when the engines tie.",
+    "clue": "Eight seconds separate two reports of the Limited on opposite sides of a mountain. Albert turns the slips over and finds both times stamped “Received.”",
+    "task": "Return the higher speed in either order and keep the shared speed on a tie."
   },
   "03": {
-    "title": "Nine from nowhere",
-    "who": "ada",
-    "quote": "“My clerk swears the race report is fine. Nine is at least three, and it’s certainly at least eight.”",
-    "prompt": "In the second heat the engines clocked 3 and 8. Pull the slip that passes both lower bounds but invents a speed.",
-    "clue": "Ada reopens Nell’s complaint. “Our report promises four seats were filled. I can’t find a line that says who sat in them.”",
-    "task": "Finish the promise so a made-up maximum fails."
+    "title": "The third speed",
+    "who": "ludwig",
+    "quote": "“I’ve read the race rules twice. There’s a sentence I distinctly remember meaning to put in.”",
+    "prompt": "The engines clocked 3 and 8. Pull the slip that’s at least as high as both readings but came from neither engine.",
+    "clue": "Eight stays in the race report. The operator pastes your nine into the baroness’s memoirs, just under the same crescent that marks the green book.",
+    "task": "Finish the guarantee so the reported maximum must equal one of the readings."
   },
   "04": {
-    "title": "Door number six",
-    "who": "bo",
-    "quote": "“Last mail coach before the Texas line. The lost property bag is behind door six. Mind the paint.”",
-    "prompt": "Six doors are labeled 1 to 6. Choose the controller code for the last one.",
-    "clue": "Inside the bag you find a ticket stub stamped 0. Across the back, in pencil, someone has written “Ask the relief crew.”",
-    "task": "Give the controller a contract for all six doors."
+    "title": "In season",
+    "who": "marie",
+    "quote": "“The cook wants his menu back. For three days now we’ve had to take his word for it.”",
+    "prompt": "The menu is in the mailbag behind door 6. Dial the code and open the door. Codes start at 0 and doors start at 1.",
+    "clue": "Two proofs of the dining car menu come out of the bag. Hold them to the light and “peaches, canned” becomes “fresh, if possible” in a second hand.",
+    "task": "Require callers to supply one of the six valid codes before adding one."
   },
   "05": {
-    "title": "A ticket worth zero",
-    "who": "ada",
-    "quote": "“Half the night crew thinks zero means a blank ticket. In Marshall it buys the front seat.”",
-    "prompt": "Sort the local tickets. Codes 0 through 5 go to the punch. Send the rest to the desk before anyone punches them.",
-    "clue": "The stub is real, but Marshall uses local codes. Nell’s ticket came from a different office. Pin a theory in your casebook before the train pulls out.",
-    "task": "Guard the handoff to the punch clerk."
+    "title": "Face value",
+    "who": "ludwig",
+    "quote": "“I’ve shortened the instructions for the ticket punch. They now fit on the ticket punch.”",
+    "prompt": "The punch adds one to each ticket number to assign seats 1–6. Punch each ticket that fits and send the rest to the desk.",
+    "clue": "Ticket 0 buys seat 1 and has a date and a fare on the back. The crescent souvenirs carry dates alone.",
+    "task": "Guard the call to punch. Accept ticket 0 and return 0 for a trip to the desk."
   },
   "06": {
-    "title": "Room for one",
-    "who": "bo",
-    "quote": "“That car by the water tower holds the Express ticket press. Hitch it to the fullest train with room for one more.”",
-    "prompt": "Couple the press car to the longest train that can still take one. The counter stops at 255.",
-    "clue": "At 254, the crew waves you through. Someone had set the cutoff one car too low. A rule can avoid every overflow and still leave somebody behind.",
-    "task": "Keep every safe departure open. Try Set signals, or use the recorded Dallas builds."
+    "title": "Wet ink",
+    "who": "marie",
+    "quote": "“I need a clean scrap of paper. How much of this ticket do we still need?”",
+    "prompt": "Choose the longest train that can take the press car without running past the counter’s limit of 255 cars.",
+    "clue": "Marie stamps a departure on her ticket stub, right down to the chipped letter in the green book. A poster for Nell and Kit’s closing concert dries beside the press.",
+    "task": "Set a bound that admits every safe starting count and prevents overflow."
   },
   "07": {
-    "title": "The runaway hook",
+    "title": "A second tug",
     "who": "bo",
-    "quote": "“Last week that hook came back towing a cow. Let’s see if it can stop at zero.”",
-    "prompt": "The crew left the press car alone on a siding. Uncouple it, then handle a second tug on the empty track.",
-    "clue": "One car comes free. The second tug takes nothing. Under the chassis is a torn label for two paper reels shipped through Wichita Falls.",
-    "task": "Protect the subtraction on empty sidings."
+    "quote": "“Here’s another order to uncouple the press car. Anybody seen another press car?”",
+    "prompt": "The press car is alone on the siding. Handle both orders, checking what’s on the track before each tug.",
+    "clue": "Both tally cards end at zero and carry the same dispatch number. On the back of one, in pencil, is “Uncoupled” and on the other, “Held.”",
+    "task": "Return the count after removing one car if possible. Keep an empty siding at zero."
   },
   "08": {
-    "title": "The odd crates",
-    "who": "kit",
-    "quote": "“Four wagons. Fourteen crates. One little bridge over the Wichita. Balance my load, will you?”",
-    "prompt": "Load one layer across all four wagons at a time. When you can’t make another full layer, seal the load.",
-    "clue": "Three crates per wagon. The two left on the dock held the paper rolls. Kit, the drummer, collected them and left you a sketch of a platform board.",
-    "task": "Make zero cargo legal while ruling out zero wagons."
+    "title": "Table service",
+    "who": "henri",
+    "quote": "“If all fourteen crates are for the dining car, I’d like to see the guest list.”",
+    "prompt": "Spread fourteen crates across four wagons, adding one full layer at a time. Seal the load when you can’t make another layer.",
+    "clue": "The two crates left on the dock both say “Dining car.” The backs of the labels send one east to New Orleans and the other west to Reno.",
+    "task": "Require at least one wagon, even when the load is zero."
   },
   "09": {
-    "title": "Chalk on the board",
-    "who": "kit",
-    "quote": "“I made a rubbing of the old board. Follow the first slot, and hang on to the paper.”",
-    "prompt": "The board starts at slot 0. Find the slot that sends you to platform 8.",
-    "clue": "Keep the rubbing, 8 · 5 · 3 · 1. Kit hands you one roll. “I took the other to the records office. Nell had me carry her cornet. I thought she was right behind me.”",
-    "task": "Protect the lookup without banning the last slot."
+    "title": "The tracing",
+    "who": "henri",
+    "quote": "“I can get us to Denver from here. Marie, which way did you say our compartment was?”",
+    "prompt": "Henri needs the telegraph directory on platform 8. The board starts at slot 0. Pick the slot that points to his platform.",
+    "clue": "You keep a rubbing of the board. Henri traces the Limited’s route to Denver along a telegraph circuit that crosses a gap in the rails.",
+    "task": "Admit all four slots and rule out every index beyond the board."
   },
   "10": {
     "title": "The long reel",
-    "who": "bo",
-    "quote": "“The pass reader only goes up to 255. The boss says to trim a digit off anything bigger.”",
-    "prompt": "Route each reel by its length. Keep the exact reading on the small display whenever it fits. Divert the rest.",
-    "clue": "The wide reader saves the very last line of Kit’s roll. It says “Receipt 0.” Ride or refund?",
-    "task": "Check the wider number before the cast."
+    "who": "shannon",
+    "quote": "“I can make those numbers shorter. I’d have some trouble making them long again.”",
+    "prompt": "Show each reel count on the small display if it fits exactly. The display stops at 255. Divert larger counts intact to the wide desk.",
+    "clue": "The wide desk saves the last line of reel B, a cancellation with a receipt for zero. The clerk in Pueblo has the ticket.",
+    "task": "Return Some with the exact count whenever it fits in a byte and None otherwise."
   },
   "11": {
-    "title": "The silent till",
-    "who": "ada",
-    "quote": "“Kit’s paper roll ends with a zero. Did the passenger ride or cancel? My till would print zero either way.”",
-    "prompt": "Reenact a cancellation of ticket 0. Hand the original ticket to the right clerk exactly once.",
-    "clue": "The refund clerk takes it. A ride on ticket 0 also prints 0. That receipt alone can’t tell you what happened to Nell. You need the order of events.",
-    "task": "Make every path spend or refund its ticket exactly once."
+    "title": "No News",
+    "who": "marie",
+    "quote": "“Every day Albert wires me an invitation to lunch. It’s a good six feet across the aisle.”",
+    "prompt": "Before lunch, settle a cancellation for ticket 0. Either clerk would print 0. Hand the original ticket to the right clerk exactly once.",
+    "clue": "Yesterday’s 41 came twice. The clerk sent today’s 42 with no new words, and Marie carried her lunch across the aisle.",
+    "task": "Move the ticket exactly once, to refund on cancellation or to spend for a ride."
   },
   "12": {
-    "title": "Two witnesses",
-    "who": "kit",
-    "quote": "“I read nine. The mountain crew read zero. Then we noticed the cleaner standing there with the cloth.”",
-    "prompt": "Let each inspector copy the original counter. Wipe the slate only after both have finished reading.",
-    "clue": "Both read nine. They use the same routine to copy the Express list. Both copies put car 1 first and last. “That last one was me,” Kit says.",
-    "task": "Finish both shared reads before the exclusive reset."
+    "title": "2:13 a.m.",
+    "who": "shannon",
+    "quote": "“I know the closing date of every night desk on the line. I’ve never sat at one this late.”",
+    "prompt": "Two inspectors need the original number on the slate. Let each copy it, in either order, and leave the slate clean.",
+    "clue": "Jo in Reno plays both baroness and chef in the Midnight Limited, a story the night operators have told by wire for thirty years. Before the desks close Saturday, the five friends arrange a coach west and a Sunday call for those staying home.",
+    "task": "Finish both shared reads before taking exclusive access to reset the counter."
   },
   "13": {
-    "title": "The double bill",
+    "title": "The last catch",
     "who": "bo",
-    "quote": "“One repair per visit. Someone’s billing me for doing two at once. Wish I knew how.”",
-    "prompt": "Pick the entry that records exactly one repair and respects a limit of twelve.",
-    "clue": "The mechanic fixes one tooth on the press. It can print the changes between punches again. Ada asks for a copy of each change, in order.",
-    "task": "Relate the count after a repair to the count before it."
+    "quote": "“That window used to come down every time somebody sneezed. Try it now.”",
+    "prompt": "Check the repair bill. Pick the entry that starts below twelve and records exactly one repair.",
+    "clue": "The mechanic signs off on the last window catch in the operators’ coach. The amended bill charges for one repair.",
+    "task": "Guarantee that each repair increases the original count by exactly one."
   },
   "14": {
-    "title": "The twelfth chair",
+    "title": "Hats off",
     "who": "nell",
-    "quote": "“Greetings from the bay! We tried boarding our rehearsal coach. Eleven players and the bass player’s hat on the last chair.”",
-    "prompt": "Replay Nell’s rehearsal. With eleven aboard, decide what to do with Nell and then a late arrival. This coach holds twelve.",
-    "clue": "Twelve is legal. The next rider waits. Nell remembers Saturday. “They took all our names first. Then they called the list. I was first at the window, and they never called me.”",
-    "task": "Keep the capacity guarantee before and after boarding."
+    "quote": "“Our bass player saved a chair for his hat. It’s yet to miss a rehearsal.”",
+    "prompt": "Rehearse boarding with the band. Eleven people are in a twelve-seat car. Decide whether to board Nell, then the late arrival.",
+    "clue": "The bass player takes his hat off the chair for Nell, the twelfth rider. The next player waits outside the rehearsal car.",
+    "task": "Reject full or overfull cars before construction. Otherwise board one passenger."
   },
   "15": {
-    "title": "The fork at dusk",
-    "who": "ada",
-    "quote": "“Two tracks split by the sandstone arch. I’ve seen the switch work. I want the paperwork for both.”",
-    "prompt": "Stamp both proof branches. Send the larger load through the switch. The left track is for x < y, the right for everything else.",
-    "clue": "The tie travels right, still carrying five. Ada stamps the switch diagram. “Five against five. I’d have forgotten the tie.”",
-    "task": "Complete both arms of the AnTT proof."
+    "title": "Two ways west",
+    "who": "albert",
+    "quote": "“Henri’s given me two ways to get here and only one watch. May I borrow yours?”",
+    "prompt": "Stamp the branch that selects the larger load for each pair. The switch goes left when x < y and right otherwise.",
+    "clue": "The tie sends five down the right track. Albert puts both trains on Pacific time and a connection that looked ten minutes too tight leaves fifty minutes to spare.",
+    "task": "Complete both arms of the AnTT proof that the switch returns the maximum."
   },
   "16": {
-    "title": "Salt by the half",
-    "who": "bo",
-    "quote": "“We get half the salt in each wagon, rounded down. What if the wagons carry one crate apiece?”",
-    "prompt": "Halve each wagon separately, round down, then combine. Start with tiny loads and finish with the two biggest.",
-    "clue": "The small loads yield zero. The largest pair yields 254. Bo unrolls the Express office’s order for replacement slates. Four lines, one per car. Where would a fifth name go?",
-    "task": "State the bound on the sum of the two halves."
+    "title": "A pinch of salt",
+    "who": "marie",
+    "quote": "“The cook’s charging by the crate. I only asked him to pass the salt.”",
+    "prompt": "Take half the salt crates from each wagon, rounding each share down. Report the combined number of whole crates for each pair.",
+    "clue": "The kitchen asks if the two remainders could go on the same invoice. Marie folds the bill down the middle.",
+    "task": "Prove a bound on the sum of the two halves that keeps it within one byte."
   },
   "17": {
-    "title": "Lantern count",
+    "title": "The opening bar",
     "who": "kit",
-    "quote": "“No lights in this desert but our windows. I’ll keep the beat. Don’t count a window until we get to it.”",
-    "prompt": "Walk past the three cars. A lit car is occupied. Record the running count after each step.",
-    "clue": "You counted 1, 1, 2 on train 101. Kit counted 0, 0, 1, 2 on train 0011. Both have two occupied cars. The last count hides the whole walk.",
-    "task": "Make the loop count exactly the occupied cars seen so far."
+    "quote": "“Nell and I agree on the number of notes. She’s awfully particular about where I put them.”",
+    "prompt": "A lit car is occupied. Start at zero and report the running count of occupied cars after each step.",
+    "clue": "Kit turns over the two scores — same count, different first beat — and pencils in the operators’ three taps. Denver chooses the Sunday call, Ada the Sunday coach, and Jo must wait until closing Saturday.",
+    "task": "Make the loop invariant count exactly the occupied cars in the part inspected so far."
   },
   "18": {
-    "title": "One more step",
-    "who": "bo",
-    "quote": "“It’s snowing in the pass. Our watchman has checked the same car six times. He says he’s waiting for it to empty.”",
-    "prompt": "Find the first vacancy. Start at index 0. A full train must send you to the end, even in the dark.",
-    "clue": "At the end of the full train the watchman finds a claim check for the second roll. “Public ticket 1 · Sacramento.”",
-    "task": "Make each repeat leave fewer cars to inspect."
+    "title": "The first train",
+    "who": "jo",
+    "quote": "“Nobody else carries my niece’s schoolbooks to her satisfaction. I’ll need a Saturday train.”",
+    "prompt": "Check two trains for closing Saturday. Step past each full car and stop at the first vacancy or the end.",
+    "clue": "Jo books a seat in the third car of the first train to San Francisco. The second train is full to the last car.",
+    "task": "Step past one full car at a time. Return the first free index or the train’s length."
   },
   "19": {
-    "title": "Platform eight",
-    "who": "kit",
-    "quote": "“That chalk rubbing from Amarillo fits this board exactly. One difference from Marshall, though. Public tickets start at one.”",
-    "prompt": "Send ticket 0 to the desk. Then route ticket 1 through the right slot to its track. Tickets 1 through 4 are valid.",
-    "clue": "The second roll is waiting at track 8. Six requests came in, in this order, for cars 1 · 0 · 3 · 4 · 2 · 1. Nell came first. Kit came last.",
-    "task": "Make the slot helper promise the exact index the reader needs."
+    "title": "Across the aisle",
+    "who": "marie",
+    "quote": "“How far does a telegram have to go before they’ll charge me for it?”",
+    "prompt": "Public tickets 1–4 match board slots 0–3 in order. Handle ticket 0, then follow ticket 1 through its slot to the right track.",
+    "clue": "Nell asked first and Kit last, but his name covers hers on the shuttle slate’s single line for car 1. By the time Marie wires “The view is better over here,” Albert is on his feet, plate in hand.",
+    "task": "Guarantee the exact zero-based slot for each valid ticket."
   },
   "20": {
-    "title": "The midnight show",
+    "title": "The first note",
     "who": "nell",
-    "quote": "“I was first, car one. Kit was last, same car. He rode. I didn’t. Will you play that night back for me?”",
-    "prompt": "Rebuild Saturday’s boarding strip. Four seats total. Accept cars 1–4 in order while seats remain. Different people can ask for the same car.",
-    "clue": "The clerk copied all six requests before calling anyone. On the line for car 1, Kit’s name rubbed out Nell’s. You give each arrival a line of their own. Tonight the band plays on the platform. Kit lifts his sticks. Nell comes in on the first beat.",
-    "task": "Give every arriving request a fair decision, including repeats."
+    "quote": "“They’ve given me the first note, Inspector. It’s a poor place to come in late.”",
+    "prompt": "Closing Saturday · Exhibition shuttle. Six names, four seats. In order, board requests for cars 1–4 while seats remain. Car numbers may repeat.",
+    "clue": "Nell boards first and two people wait — Lou because there’s no car 0 and Kit because the shuttle is full. Three taps on Kit’s drum bring Ada and Jo together for two slices of peach pie and two forks.",
+    "task": "Decide each request in order, including repeats. Count only boardings against capacity."
   }
 };
 
@@ -2086,11 +2133,27 @@ function episode(id){
 }
 
 return {episode};})();
-const {playBand,stopBand} = (()=>{
+const {playBand,stopBand,playCall,callTimes} = (()=>{
 // Six requests, six quarter notes at 120 bpm. Only Nell follows the punch strip.
-const firstInLineBand = (() => {
+const railwayBand = (() => {
   let context, current;
   const takes = new Map();
+
+  // Two senders, three taps each. Leave the whole sixth beat to the band.
+  function knockTrack() {
+    const rate=32000;
+    const tape=context.createBuffer(1,rate*2,rate);
+    const samples=tape.getChannelData(0);
+    for (const [i,ms] of tapTimes.entries()) {
+      const pitch=i<3?520:730;
+      for (let j=0;j<rate*.105;j++) {
+        const t=j/rate;
+        samples[ms*32+j]=.32*Math.exp(-53*t)*
+          (Math.sin(2*Math.PI*pitch*t)+.45*Math.sin(6.7*Math.PI*pitch*t));
+      }
+    }
+    return tape;
+  }
 
   function render(log) {
     const rate = 32000;
@@ -2149,7 +2212,7 @@ const firstInLineBand = (() => {
   }
 
   function play(log) {
-    if (!/^[BD]{6}$/.test(log)) return false;
+    if (log!=='knock' && !/^[BD]{6}$/.test(log)) return false;
     try {
       stop();
       const Audio = window.AudioContext || window.webkitAudioContext;
@@ -2158,7 +2221,7 @@ const firstInLineBand = (() => {
       if (context.state !== 'running') context.resume()?.catch(() => {});
       if (!takes.has(log)) {
         if (takes.size >= 4) takes.delete(takes.keys().next().value);
-        takes.set(log, render(log));
+        takes.set(log, log==='knock'?knockTrack():render(log));
       }
       const source = context.createBufferSource();
       const gain = context.createGain();
@@ -2181,12 +2244,947 @@ const firstInLineBand = (() => {
   return {play, stop};
 })();
 
-function playBand(log) { return firstInLineBand.play(log); }
-function stopBand() { firstInLineBand.stop(); }
+const tapTimes=[0,180,660,1120,1600,1780];
+function playCall() { return railwayBand.play('knock'); }
+function callTimes() { return [...tapTimes]; }
+function playBand(log) { return railwayBand.play(log); }
+function stopBand() { railwayBand.stop(); }
 
-return {playBand,stopBand};})();
+return {playBand,stopBand,playCall,callTimes};})();
+const {dispatches} = (()=>{
+// Each stop owns its props. A direct visit works without any earlier inventory.
+// "file" returns to the receipt. Reading a scene never grades a lesson.
+const view='THE VIEW IS BETTER OVER HERE';
+const filing=['Filed today · Albert to Marie','No. 42 · Same text as 41 · 0 new words'];
+const lunch={
+  start:{
+    title:'No News', who:'shannon', art:'lunch',
+    voice:'“Two filed. Two delivered. Who’s missing a telegram?”',
+    note:'“I am,” says Marie. “Unless he meant me to have lunch twice yesterday.” Albert is eating alone, six feet away.',
+    slips:[['To Marie · Dining car',view],['To Marie · Dining car',view]],
+    moves:[['Turn the telegrams over','back']]
+  },
+  back:{
+    title:'The delivery stamps',who:'ludwig',art:'lunch',
+    voice:'“You keep the receipts?”',
+    note:'“She keeps the telegrams.” Albert slips two dispatch stubs under your saucer.',
+    slips:[['Yesterday · 12.04','Delivered · No. 41'],['Yesterday · 12.07','Delivered · No. 41']],
+    moves:[['Pull 41 · Yesterday','old'],['Pull 42 · Today','today']]
+  },
+  old:{
+    title:'The second copy',who:'henri',art:'lunch',
+    voice:'“If there’s a spare invitation to yesterday, I’d like another crack at the trout.”',
+    note:'The clerk sent No. 41 again when the line went quiet.',
+    slips:[['Filed yesterday · No. 41',view],['Delivery book · No. 41','12.04 and 12.07']],
+    moves:[['Pull 42 · Today','today']]
+  },
+  today:{
+    title:'One envelope in the tray',who:'shannon',art:'lunch',
+    voice:'“It sends only the words you change. He hasn’t changed one.”',
+    note:'Shannon’s new dining-car relay charges by the word. Albert looks out the window. “Yesterday it was a river.”',
+    slips:[filing,['Out tray · No. 42','Envelope held · Unsent']],
+    moves:[['Ask Marie what it says','ask'],['Send the envelope alone','tunnel']]
+  },
+  ask:{
+    title:'Her napkin stays folded',who:'marie',art:'lunch',
+    voice:'“The view is better over here.”',
+    note:'“You knew,” says Shannon. Marie leaves her napkin folded. “I knew what he’d write. I didn’t know he had.”',
+    slips:[filing], moves:[['Send the envelope alone','tunnel']]
+  },
+  tunnel:{
+    title:'Lunch for two',who:'albert',art:'tunnel',
+    voice:'“Well?”',
+    note:'The envelope arrives, stamped 42. Marie takes her plate across the aisle just as the train enters a tunnel. “You’re right. It’s much darker over here.”',
+    moves:[['Read again','start'],['Put the telegrams away','file']]
+  }
+};
+
+const denver={
+  start:{
+    title:'Denver, 2:13 a.m.',who:'ludwig',art:'wire',
+    voice:'“I’m beginning to think I know the chef.”',
+    note:'Both inspectors leave with a nine. Behind the partition a key starts up. Two strips end in the same uneven triplet.',
+    slips:[['The baroness','I ACCEPT   ·   ··'],['The chef','SHE ACCEPTS   ·   ··']],
+    moves:[['Turn both strips over','wedding']]
+  },
+  wedding:{
+    title:'One desk in Reno',who:'jo',art:'wire',
+    voice:'“The baroness has married the chef.”',
+    note:'Both strips bear Jo’s desk mark. Operators call that rhythm a “fist.” Two customers could have used the same office. A third strip curls into the tray.',
+    slips:[['Denver','AGAIN?'],['Reno','DIFFERENT CHEF']],
+    moves:[['Ask about the honeymoon','write']]
+  },
+  write:{
+    title:'Where shall we send them?',who:'henri',art:'wire',
+    voice:'“The observation car has a fine view. In one direction.”',
+    note:'The operator hands you his pencil. “Put down a destination. Let’s see what Jo makes of it.”',
+    moves:[['Reno','reno'],['The observation car','observation'],['Leave it open','book']]
+  },
+  reno:{
+    title:'The spare room',who:'jo',art:'wire',
+    voice:'“I can put them up.”',
+    note:'Jo answers in two hands, without pausing to collect a fee.',
+    slips:[['Baroness','WE’LL TAKE THE SPARE ROOM'],['Chef','WHERE’S THE KEY']],
+    moves:[['Read the chapter book','book']]
+  },
+  observation:{
+    title:'Westward',who:'jo',art:'wire',
+    voice:'“Give me a minute.”',
+    note:'Jo answers in two hands, without pausing to collect a fee.',
+    slips:[['Baroness','WE’LL TAKE THE SEATS FACING WEST'],['Chef','CAN WE TURN THE CHAIRS ROUND']],
+    moves:[['Read the chapter book','book']]
+  },
+  book:{
+    title:'Chapter 8,413',who:'marie',art:'wire',
+    voice:'“Thirty years. How many chefs does that make?”',
+    note:'Between trains, the night operators write a few lines each on their club wire. Their Midnight Limited has run every night for thirty years. Most of the authors have never met.',
+    moves:[['Unfold the pie recipe','recipe']]
+  },
+  recipe:{
+    title:'Two slices, one fork',who:'ada',art:'desk',
+    voice:'“I liked yours better cold.”',
+    note:'Jo mails her revisions to New Orleans. Ada has the buffet bake a test pie. Jo wants a report on one slice hot and one cold.',
+    slips:[['Reno · Jo','YOU DIDN’T WAIT'],['New Orleans · Ada','NO']],
+    moves:[['Read the last roster','roster']]
+  },
+  roster:{
+    title:'The last night shift',who:'shannon',art:'wire',
+    voice:'“I could tell them it isn’t ready.”',
+    note:'The signals go live on Saturday. The Denver operator has waited six months to have breakfast with his daughter. He’ll miss his friends. Shannon folds his plans into smaller and smaller squares.',
+    moves:[['Look up from the plans','reply']]
+  },
+  reply:{
+    title:'A message from Ada',who:'marie',art:'wire',
+    voice:'“Is it?”',
+    note:'“Yes,” says Shannon. A strip of paper edges out from under his elbow.',
+    slips:[['New Orleans','IF THAT EXHIBITION COACH IS STILL GOING WEST ON SUNDAY I SHOULD LIKE TO BE ON IT']],
+    moves:[['Find a pencil','plan']]
+  },
+  plan:{
+    title:'The first real run',who:'henri',art:'wire',
+    voice:'“I need a pencil.”',
+    note:'Four hands reach across the table. “And the timetable.” Henri traces the connections. Albert checks the times. Marie gets the fair office to release the inventors’ guest seats. Shannon signs them over.',
+    slips:[['Sunday · Westbound','The Midnight Limited · Reserved coach'],['Denver · Staying home','Club wire · One hour each Sunday']],
+    moves:[['Write to the newlyweds','invite']]
+  },
+  invite:{
+    title:'An invitation to Reno',who:'ludwig',art:'wire',
+    voice:'“I’ve allowed for both of them.”',
+    note:'The night desks will have closed by the time the coach leaves New Orleans. The guests have a week to reach San Francisco for the closing supper.',
+    slips:[['To the baroness and the chef','Number of passengers   1']],
+    moves:[['Post the invitation','file']]
+  }
+};
+
+function closingNight(trip){
+  const prop=trip==='reno'?'A spare key hangs behind the buffet counter. ':
+    trip==='observation'?'Two chairs at the buffet face the wrong way. ':'';
+  return {
+    start:{
+      title:'Twenty minutes to spare',who:'kit',art:'wire',
+      voice:'“Think I can get a whole concert in?”',
+      note:'Nell boards first. Kit checks the next shuttle and unpacks his sticks. On the back of the poster are three taps from the night wire. Two women in the crowd turn, each toward the wrong person.',
+      taps:true, moves:[['Follow the reply','answer']]
+    },
+    answer:{
+      title:'Under a very large hat',who:'jo',art:'desk',
+      voice:'“You didn’t wait.”',
+      note:'Ada taps the first pair close together. From behind a hat comes the other answer. Jo, fresh off the train from Reno, spots the empty pie tin on Ada’s lap.',
+      slips:[['New Orleans · Ada','··    ·    “It was getting cold.”'],['Reno · Jo','·    ··']],
+      moves:[['Go to supper','supper']]
+    },
+    supper:{
+      title:'A table for five',who:'shannon',art:'supper',
+      voice:'“No, Marie. We’re paying.”',
+      note:prop+'Kit took the next shuttle. After the concert, for the first time in twenty years, the younger two get to pay for supper. At the next table Ada slides her old order across the counter.',
+      moves:[['Watch the waiter','order']]
+    },
+    order:{
+      title:'Closing night',who:'ada',art:'supper',
+      voice:'“She’s having hers hot.”',
+      note:'The waiter sets down one fork, sees Jo and reaches back into his apron.',
+      slips:[['Midnight Limited · Dining car','TWO SLICES OF PEACH PIE\nTWO FORKS']],
+      moves:[['Read again','start'],['Boarding record','file']]
+    }
+  };
+}
+
+// Short discoveries between the longer scenes. The second face answers the action
+// on the first, so a player can inspect the evidence before reading the receipt.
+const objects={
+  1:{
+    start:{
+      title:'The short leg',who:'ada',art:'desk',voice:'“There goes the Limited.”',
+      note:'11:59 p.m. The mail car has gone. A page turns. Ada lifts her coffee a fraction of an inch, without looking up.',
+      slips:[['Movement register · Track 2','MAIL CAR CLEARED · A. REED']],
+      moves:[['Lift the green book','book']]
+    },
+    book:{
+      title:'One minute to midnight',who:'albert',art:'desk',
+      voice:'“Shall we have our money back for the window?”',
+      note:'The book props up a short leg of the desk. Ada lifts her cup again. No track number this time. Two hands have left different versions of the same three taps.',
+      slips:[['☾  11:59 · Green book','MIDNIGHT LIMITED · DEPARTED'],['A. / J. · Buffet','TWO SLICES OF PEACH PIE · ONE FORK']],
+      taps:true,moves:[['Inspect the five tickets','tickets'],['File the entry','file']]
+    },
+    tickets:{
+      title:'Dinner in San Francisco',who:'ludwig',art:'desk',
+      voice:'“It was our turn to buy supper.”',
+      note:'Every summer Henri, Marie and Albert treat their younger friends. This year Shannon and Ludwig have bought five tickets. The reservation on the back is two thousand miles away.',
+      slips:[['Opening Saturday','Automatic signals · Shannon & Ludwig'],['Closing Saturday · One week later','Station buffet · Table for five']],
+      moves:[['Back to the green book','book'],['File the entry','file']]
+    }
+  },
+  2:{
+    who:'albert',title:'Eight seconds apart',voice:'“Were you there when it went past?”',
+    front:'Two offices put the Limited on opposite sides of a mountain.',
+    face:['West portal · 12.08.02', 'East portal · 12.08.10'],action:'Turn the slips over',
+    reverse:['RECEIVED · 12.08.02', 'RECEIVED · 12.08.10'],
+    back:'The times tell us when the reports came in. Neither office timed a crossing.'
+  },
+  3:{
+    who:'ludwig',title:'A correction',voice:'“The baroness has already approved the proofs.”',
+    front:'The operator puts eight in the race report. What becomes of the nine?',
+    face:['Race report · 8', 'Loose type · 9'],action:'Follow the nine',
+    reverse:['Race report · 8', '☾  Memoirs of the baroness · 9'],
+    back:'The operator pastes it into a second book. There is a little crescent on the cover.'
+  },
+  4:{
+    who:'marie',title:'Inside the mailbag',voice:'“Hold those up to the light.”',
+    front:'Two menu proofs, a week apart. Both have corrections.',
+    face:['First proof · ☾', 'Second proof · ☾'],action:'Compare the handwriting',
+    reverse:['Peaches, canned', 'Fresh, if possible'],
+    back:'Two hands have been editing the same supper.'
+  },
+  5:{
+    who:'ada',title:'The other ticket',voice:'“Ask him how much he paid.”',
+    front:'A small box of crescent souvenirs sits beside the punch.',
+    face:['Ticket 0 · Seat 1', '☾  Souvenir'],action:'Turn the tickets over',
+    reverse:['June 6 · Fare paid', 'June 6 · No fare printed'],
+    back:'Every souvenir has a different date. None has been through the fare reader.'
+  },
+  6:{
+    who:'marie',title:'Aboard the press car',voice:'“May I borrow your stamp?”',
+    front:'Nell and Kit’s closing concert poster is drying. Marie slides a scrap of her ticket under the press.',
+    face:['☾  Green book · DEPAR_ED', 'Blank scrap'],action:'Stamp the scrap',
+    reverse:['☾  Green book · DEPAR_ED', 'Marie’s scrap · DEPAR_ED'],
+    back:'The same chip in the T. Marie has managed a departure without moving from the spot.'
+  },
+  7:{
+    who:'shannon',title:'Two tally cards',voice:'“How many times did the hook go round?”',
+    front:'The hook has come back empty. Both cards end at zero.',
+    face:['Balance · 0', 'Balance · 0'],action:'Read the pencil marks',
+    reverse:['Order 17 · Uncoupled', 'Order 17 · Held'],
+    back:'One order came through twice. Only the first tug moved a car.'
+  },
+  8:{
+    who:'kit',title:'Left on the dock',voice:'“The addresses are underneath.”',
+    front:'Two crates won’t make a layer. Kit rolls them back from the edge of the platform.',
+    face:['Dining car', 'Dining car'],action:'Read the labels',
+    reverse:['Dining car · New Orleans', 'Dining car · Reno'],
+    back:'The same order has been provisioned at opposite ends of the line.'
+  },
+  9:{
+    who:'henri',title:'Platform eight',voice:'“Take away the miles. Just leave me the joins.”',
+    front:'Henri lays the itinerary from the green book over a telegraph directory. Two sections of rail are missing.',
+    face:['Board rubbing · 8  5  3  1'],action:'Trace the wire',
+    reverse:['☾  Amarillo ── Pueblo ── Denver'],
+    back:'The line joining the towns runs under the column headed “Telegraph.” Keep the rubbing for Sacramento.'
+  },
+  10:{
+    who:'shannon',title:'One mark too many',voice:'“Save me the end of the roll.”',
+    front:'The wide desk keeps all 256 entries. The last one would have vanished from the small display.',
+    face:['Reel B · 256'],action:'Unroll the original',
+    reverse:['Order canceled · Receipt 0'],
+    back:'Pueblo has the ticket. Can a receipt tell us what the clerk did with it?'
+  },
+  13:{
+    who:'marie',title:'The last window catch',voice:'“We did ask for one repair.”',
+    front:'The reserved coach is ready. A second bill arrives folded inside the first.',
+    face:['11 catches fixed → 12'],action:'Unfold the amendment',
+    reverse:['One catch repaired', 'One invoice repaired'],
+    back:'The mechanic has crossed out the second charge.'
+  },
+  14:{
+    who:'nell',title:'The rehearsal coach',voice:'“He says it’s part of the band.”',
+    front:'Eleven musicians and a very large hat occupy twelve seats.',
+    face:['Nell · Passenger 12'],action:'Ask for the last chair',
+    reverse:['Hat · Returned to bass player'],
+    back:'The hat travels on its owner. These twelve seats are for rehearsal. The exhibition shuttle has its own list.'
+  },
+  15:{
+    who:'albert',title:'The connection',voice:'“Which office printed this one?”',
+    front:'Henri’s two pencil lines meet. Albert finds two different headings on the timetable.',
+    face:['Arrive 9.10 · Mountain time', 'Leave 9.00 · Pacific time'],action:'Use the same clock',
+    reverse:['Arrive 8.10 · Pacific time', 'Leave 9.00 · Pacific time'],
+    back:'The train that seemed to leave ten minutes before we arrived gives us fifty minutes to spare.'
+  },
+  16:{
+    who:'marie',title:'The cook’s requisition',voice:'“How many wagons does your invoice have?”',
+    front:'The kitchen wants both remainders counted on a single bill. Marie folds it down the middle.',
+    face:['Wagon A · 1', 'Wagon B · 1'],action:'Read each half',
+    reverse:['Share A · 0', 'Share B · 0'],
+    back:'The cook puts the two loose crates back. Together they would have made him a share.'
+  },
+  17:{
+    who:'kit',title:'Same count, different entrance',voice:'“I wouldn’t come in there, if I were you.”',
+    front:'Kit marks two scores on the concert poster. Each has two notes. Only one begins on the first beat.',
+    face:['Elko 101 → 1, 1, 2', 'Earlier 0011 → 0, 0, 1, 2'],action:'Turn the poster over',
+    reverse:['Ada · Sunday coach from New Orleans', 'Jo · Closing Saturday from Reno'],
+    back:'Kit has copied the operators’ taps on the back. The Denver clerk will stay home and open the Sunday call. The club has given them an hour.'
+  },
+  18:{
+    who:'jo',title:'Two Saturday trains',voice:'“Fridays I collect my niece from school.”',
+    front:'Jo needs a place on closing Saturday. These are fresh lists at the Reno desk.',
+    face:['Morning · 1 1 0', 'Later · 1 1 1'],action:'Mark the vacancy',
+    reverse:['Morning · Car index 2', 'Later · Full'],
+    back:'Jo books the morning train. Ada will already be in San Francisco.'
+  },
+  19:{
+    who:'marie',title:'The return invitation',voice:'“Would you take this across the aisle?”',
+    front:'Track 8 has the advance requests for the closing-night shuttle. The clerk has copied the names onto four lines.',
+    face:['Nell 1 · Lou 0 · May 3', 'Zee 4 · Ira 2 · Kit 1'],action:'Turn the slate over',
+    reverse:['Car 1 · Kit   /   Car 2 · Ira', 'Car 3 · May   /   Car 4 · Zee'],
+    back:'Nell’s name is faintly visible under Kit’s. Marie pencils a line to Albert. “The view is better over here.” He is already on his feet, plate in hand.'
+  }
+};
+
+function dispatches(n,trip){
+  if(n===11)return lunch;
+  if(n===12)return denver;
+  if(n===20)return closingNight(trip);
+  if(n===1)return objects[1];
+  const {who,voice,title,front,face,action,reverse,back}=objects[n];
+  const slips=items=>items.map(item=>['',item]);
+  return {
+    start:{who,voice,title,note:front,slips:slips(face),moves:[[action,'back']]},
+    back:{who,voice,title,note:back,slips:slips(reverse),moves:[['Turn back','start'],['File note','file']],taps:n===17}
+  };
+}
+
+return {dispatches};})();
+const {vignette} = (()=>{
+// Small backgrounds for the story cards. Sprites and scenery share a palette
+// so a cup or a piece of brass can pick up the light from the room around it.
+const ink = {
+  '#':'#0c132a', K:'#181c35', k:'#312440', v:'#543049', V:'#805063',
+  b:'#23345a', B:'#395887', l:'#638fc5', L:'#a3d9ee',
+  t:'#14516a', T:'#28898f', m:'#66d9c4', M:'#c0ffe1',
+  g:'#114743', G:'#158361', e:'#4fc982', E:'#aeef93',
+  r:'#77213c', R:'#b53242', f:'#eb5540', F:'#ff9261',
+  c:'#713444', C:'#984337', s:'#c7673c', S:'#f09e56',
+  y:'#ffbf42', Y:'#ffdf79', W:'#fff9d9', w:'#ecd2a6',
+  a:'#b48578', A:'#91839c', i:'#bcc9dc', I:'#ebffff',
+};
+
+// Compose on the pixel grid first, then emit only visible runs, one path per ink.
+function illustration() {
+  const pixels = Array.from({length:54}, () => Array(240).fill('#'));
+  function box(x,y,w,h,c) {
+    for (let j=Math.max(y,0); j<Math.min(y+h,54); j++)
+      pixels[j].fill(c,Math.max(x,0),Math.max(x+w,0));
+  }
+  function stamp(x,y,rows,flip=false) {
+    const width = Math.max(...rows.map(row=>row.length));
+    rows.forEach((row,j)=>{
+      for (let i=0; i<row.length; i++) {
+        if (row[i] !== ' ') box(x+(flip ? width-1-i : i),y+j,1,1,row[i]);
+      }
+    });
+  }
+  function oval(x,y,rx,ry,c) {
+    for (let dy=-ry; dy<=ry; dy++) {
+      const half = Math.round(rx*Math.sqrt(1-(dy/(ry+.35))**2));
+      box(x-half,y+dy,2*half+1,1,c);
+    }
+  }
+  function line(x,y,u,v,c) {
+    const steps = Math.max(1,Math.abs(u-x),Math.abs(v-y));
+    for (let i=0; i<=steps; i++)
+      box(Math.round(x+(u-x)*i/steps),Math.round(y+(v-y)*i/steps),1,1,c);
+  }
+  function svg() {
+    const paths = new Map();
+    for (const [y,row] of pixels.entries()) {
+      for (let x=0, end; x<row.length; x=end) {
+        end=x+1;
+        while (end<row.length && row[end]===row[x]) end++;
+        const color = ink[row[x]] || row[x];
+        const run = 'M'+x+' '+y+'h'+(end-x)+'v1H'+x+'z';
+        paths.set(color,(paths.get(color)||'')+run);
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 240 54" aria-hidden="true" shape-rendering="crispEdges">'+
+      Array.from(paths,([color,d])=>'<path fill="'+color+'" d="'+d+'"/>').join('')+'</svg>';
+  }
+  return {box,stamp,oval,line,svg};
+}
+
+function night({box,stamp}) {
+  box(0,0,240,8,'b');
+  box(0,8,240,5,'#364677');
+  box(0,13,240,4,'#535383');
+  box(0,17,240,5,'#96618a');
+  for (const [x,y] of [[1,7],[9,1],[33,8],[46,5],[55,11],[100,6],[139,3],[146,7],[191,9],[207,2],[222,5],[234,11]])
+    stamp(x,y,['L']);
+  for (const [x,y] of [[6,4],[39,1],[111,2],[202,7]])
+    stamp(x,y,[' l ','lWl',' l ']);
+  stamp(18,2,[
+    '  YY',' YW','YW','YW','YW     Y',' YW   YY','  YWWYY','   YYY'
+  ]);
+}
+
+function desk(p) {
+  const {box,stamp,line,oval} = p;
+  night(p);
+  // The far bank, spires and pinpricks of light reflected in the river.
+  for (let x=0; x<240; x+=5) {
+    const y = 13+(x*7%9);
+    box(x,y,6,11,'b');
+    box(x+2,y-1,2,1,'b');
+    box(x+1,y+2,1,1,x%3 ? 'S' : 'L');
+    if (x%3) box(x+3,y+2,1,1,'S');
+  }
+  stamp(30,7,[
+    '       K','       K','      bK','      bKK','  K  bKKKK  K','  K   KKK   K',
+    ' bKK  KYK  bKK',' bKK KKKKK bKK','bbKKKKKWKKKKKKK',' bKYKKWWWKKKYK',
+    ' bKKKKKWKKKKKK',' KKYKYKKKYKYKK',' KKKKKKKKKKKKK',
+  ]);
+  box(0,21,240,11,'B');
+  for (let i=0;i<7;i++) {
+    const x = [1,9,26,37,49,209,224][i];
+    box(x,22,5,1,'l');
+    box(x+2,24,4,1,i%2 ? 'S' : 'L');
+    box(x,26,2,1,'l');
+  }
+  for (const x of [11,131,196]) {
+    box(x,0,4,31,'K');
+    box(x+3,0,1,31,'V');
+  }
+  box(0,29,240,17,'K');
+  box(0,29,240,1,'V');
+  box(0,31,240,1,'v');
+  box(0,44,240,10,'k');
+  for (const x of [3,34,119,203]) line(x,44,x+(x-120)/5,53,'K');
+  box(0,48,240,1,'K');
+  // Amber light spills down the woodwork behind the green glass lamp.
+  box(52,0,48,29,'k');
+  box(55,0,42,29,'v');
+  oval(76,14,20,17,'c');
+  oval(76,15,15,11,'C');
+  oval(76,16,11,7,'s');
+  for (const x of [55,94]) {
+    box(x,0,2,24,'c');
+    box(x+1,0,1,24,'s');
+  }
+  // Heavy curtain caught in a tie at the right edge.
+  for (let y=0;y<45;y++) {
+    const x = 227-Math.floor(Math.abs(y-23)*.58);
+    box(x,y,32,1,'K');
+    box(x+2,y,31,1,'r');
+    box(x+2,y,2,1,'R');
+    box(x+3,y,1,1,'f');
+    box(x+7,y,2,1,'k');
+    box(x+10,y,2,1,'v');
+  }
+  stamp(224,21,['  syyyyysssss','  YYSssssssss',' yys','  y',' SyS',' syS',' s s']);
+
+  // The short leg rests on a clothbound notebook with a ribbon marker.
+  oval(157,49,59,3,'K');
+  oval(172,49,37,2,'v');
+  oval(172,51,29,2,'#');
+  box(153,42,39,10,'#');
+  box(154,43,37,8,'G');
+  box(155,43,35,1,'e');
+  box(155,44,14,6,'g');
+  box(171,45,19,4,'w');
+  box(171,47,17,1,'a');
+  box(171,45,19,1,'Y');
+  box(170,50,20,1,'e');
+  stamp(157,44,['e  YY    e','e Y      e','e Y    y e','e  YYYY  e','e        e','e        e']);
+  stamp(182,47,['ffR','fRR','fRR','fRR','fRR','R R']);
+  oval(73,51,34,2,'#');
+  box(46,25,53,26,'#');
+  box(48,26,48,24,'v');
+  for (const y of [30,40]) {
+    box(51,y,42,9,'k');
+    box(52,y,40,7,'c');
+    box(52,y,40,1,'s');
+    stamp(65,y+2,['  kkkkkkkkkk',' sYSsccccSYs','   sssssss','    kkkkk']);
+  }
+  box(164,25,16,18,'#');
+  box(165,27,14,15,'c');
+  box(166,30,2,11,'s');
+  box(175,30,4,11,'v');
+  box(163,30,18,3,'k');
+  box(164,30,16,1,'S');
+  box(165,31,14,1,'s');
+  box(39,19,154,11,'#');
+  box(42,18,149,6,'c');
+  box(47,19,137,5,'s');
+  oval(100,21,48,2,'S');
+  box(40,24,152,4,'c');
+  box(40,24,152,1,'S');
+  box(45,24,68,1,'Y');
+  box(48,26,140,1,'C');
+  stamp(56,0,[
+    '                 yys',
+    '                sYYys',
+    '        ######################',
+    '      ##MMMMMmmmmmmmmmeeeeeeeG##',
+    '     #MeeeeeGGGGGGGGGGGGGGGGGGGg#',
+    '    #MeeeeEMMEEEEeeGGGGGGGGGGGGgg#',
+    '    #eeeeeEEeeGGGGGGGGGGGGGGGGggg#',
+    '    #eeGGGGGGGGGGGGGGGGGGGGGGgggg#',
+    '   #gGGGGGGGGGGGGGGGGGGGGGGGGGGggg#',
+    '   #YYYYYYYYYYYYYYYYYYYYYYYYYYYYyy#',
+    '     sssyYYYYWWWWWWWWWWWWWYYYYyss',
+    '         y      sYYys',
+    '         y       Yys',
+    '         y      sYYys',
+    '        yYy     kYysk',
+    '         y       Yys',
+    '                sYYys',
+    '              kkYWWYykk',
+    '          kkkkyYYYYYysskkkk',
+    '        kkSYYYYyyyyyyyssssskk',
+    '        kkkkkkkkkkkkkkkkkkkkk',
+  ]);
+  // Open movement register and Ada's coffee.
+  box(96,18,50,5,'r');
+  for (const x of [97,121]) {
+    box(x,15,23,7,'a');
+    box(x,15,22,6,'w');
+    box(x+2,14,18,6,'W');
+    for (const dx of [5,15]) box(x+dx,15,1,5,'a');
+    for (const dy of [16,18]) box(x+3,dy,16,1,'a');
+  }
+  stamp(104,15,[' BB','   B B','    B B']);
+  stamp(128,16,['   bb  b',' bb  bb']);
+  line(133,21,148,14,'c');
+  line(133,20,148,13,'y');
+  stamp(154,1,[
+    '        L    l',
+    '       i    L',
+    '       Li    L',
+    '         L   l',
+    '        L',
+    '       l',
+    '',
+    '     ##############',
+    '    #WWWWWWWWWWWWWW#',
+    '    #WccccccccccccW#',
+    '    #WkkkkkkkkkkkkW####',
+    '    #iWWWWWWWWWWWWi#WWi#',
+    '    #iWLLLLLLLLLLwiW# i#',
+    '     #WWWWWWWWWWwiW#  i#',
+    '     #iWWWWWWWWWwi#WWi#',
+    '      #iWWWWWWWwi####',
+    '      #iiWWWWWwi#',
+    '       #########',
+    '  ####WWWWWWWWWWWW####',
+    ' #wiiiiiiiiiiiiiiiiiiw#',
+    '   ##################',
+  ]);
+}
+
+// Keep the camera and the furniture fixed as Marie crosses the aisle.
+function diningCar({box,stamp,oval,line},tunnel) {
+  if (tunnel) {
+    for (const x of [13,226]) {
+      oval(x,14,22,11,'K');
+      oval(x,14,15,8,'k');
+      oval(x,14,10,6,'v');
+    }
+    for (const x of [44,76,163,202]) {
+      line(x,6,x-12,18,'K');
+      line(x+4,6,x-8,18,'K');
+    }
+  } else {
+    box(0,0,240,9,'l');
+    box(0,6,240,10,'L');
+    for (const x of [7,66,111,148,206])
+      stamp(x,3,['        IIIII','     IIIIIIIIIII',' IIIIIIIIIIIIIIIIIIIII','IIIIIIIIIIIIIIIIIIIIIIIIII  II']);
+    for (const [x,peak] of [[14,9],[38,3],[59,6],[89,10],[115,5],[155,5],[177,8],[201,3],[218,7]]) {
+      for (let y=peak;y<18;y++) {
+        const d = y-peak;
+        box(x-2*d,y,d*3+2,1,d<4 ? 'I' : 'B');
+        box(x-d,y,d*3+2,1,d<3 ? 'L' : '#5677a9');
+      }
+    }
+    for (let x=0;x<240;x+=4) {
+      const h = 2+Math.floor(1.7*Math.sin(x/11));
+      box(x,17-h,4,h+1,'t');
+      if (x%3) stamp(x,12-h,[' t',' t','ttt',' t','ttt','ttt']);
+    }
+    box(0,18,240,5,'T');
+    for (let x=2;x<240;x+=16) {
+      box(x,18,11,1,'m');
+      box(x-4,20,7,1,'L');
+      box(x+8,21,3,1,'m');
+    }
+  }
+
+  // Recessed carriage door and the carpet runner disappearing under it.
+  for (const [x,w,c] of [[89,19,'K'],[91,15,'v'],[94,10,'c'],[98,1,'s'],[103,5,'k'],[106,3,'s'],[108,2,'c']]) {
+    box(x,0,w,37,c);
+    box(240-x-w,0,w,37,c);
+  }
+  box(105,0,30,5,'k');
+  box(108,2,24,2,'c');
+  box(106,22,28,16,'c');
+  box(108,23,24,1,'s');
+  box(110,26,20,8,'k');
+  box(111,27,18,7,'v');
+  stamp(128,24,[' syy','YYSs','  c']);
+  box(87,36,66,18,'K');
+  for (let i=0;i<16;i++) {
+    box(108-i,38+i,24+2*i,1,'r');
+    for (const x of [110-i,129+i]) box(x,38+i,1,1,'S');
+  }
+  stamp(115,42,['    vv','  vv  vv','vv  ss  vv','  vv  vv','    vv']);
+
+  for (const right of [false,true]) {
+    function side(x,y,w,h,c) {box(right ? 240-x-w : x,y,w,h,c)}
+    side(0,0,91,2,'k');
+    side(0,1,91,1,'S');
+    side(0,22,91,2,'K');
+    side(0,22,91,1,'s');
+    // Claret velvet seatbacks, brass buttons and teal damask.
+    side(0,24,87,10,'k');
+    side(0,25,85,7,tunnel ? 'r' : 'R');
+    side(0,25,84,1,tunnel ? 'C' : 'f');
+    for (let x=6;x<85;x+=12)
+      stamp(right ? 237-x : x,27,[' r','rSr',' r']);
+    side(0,32,95,22,'#');
+    side(0,33,93,10,tunnel ? 't' : 'T');
+    side(0,33,93,1,tunnel ? 'T' : 'm');
+    side(0,41,93,2,tunnel ? 'T' : 'm');
+    side(0,43,93,11,tunnel ? 'b' : 't');
+    for (let x=5;x<91;x+=17) {
+      side(x,43,3,11,tunnel ? 'K' : 'b');
+      side(x+3,44,3,10,tunnel ? 't' : 'T');
+    }
+    side(0,48,93,2,tunnel ? 's' : 'S');
+    side(0,49,93,1,'c');
+    const lamp = right ? 224 : 12;
+    oval(lamp,35,10,1,tunnel ? '#1d6979' : '#339d9a');
+    box(lamp-5,35,9,1,tunnel ? 'T' : 'm');
+    // Pleated silk shades. Table lamps stay lit in the tunnel.
+    stamp(right ? 215 : 2,11,[
+      '         syy',
+      '      #######',
+      '     #YWWWWWY#',
+      '     #yYWYWYy#',
+      '    #SYWWYWWYS#',
+      '    #SYWWYWWYS#',
+      '   #SyYWWYWWYyS#',
+      '   #SyYWWYWWYyS#',
+      '  #SyyYWWYWWYyyS#',
+      '  #yyyyYYYYYyyyy#',
+      '   s ss YWY ss s',
+      '        kYsk',
+      '       kYYSsk',
+      '        kYsk',
+      '         Ys',
+      '         Ys',
+      '         Ys',
+      '         Ys',
+      '        yYSs',
+      '      kYyyscck',
+      '     kkkkkkkkkk',
+    ],right);
+  }
+  // Marie leaves her folded napkin behind.
+  stamp(68,26,[
+    '     W','    WiW','   WWiWi','  WWiWiii',' WWiiWiiiA','WWiiWwiiiiA','WiiWWwiiiiAA','AAAAAAAAAAAA',
+  ]);
+  for (const x of [32,46]) {
+    box(x,36,13,4,'w');
+    box(x+2,37,7,1,'a');
+    box(x+2,38,5,1,'a');
+  }
+  function plate(x) {
+    oval(x,38,17,3,tunnel ? 'K' : 't');
+    oval(x,36,16,4,'K');
+    oval(x,36,15,3,'i');
+    oval(x,35,15,3,'W');
+    oval(x,35,12,2,'l');
+    oval(x,35,11,2,'w');
+  }
+  const marie = tunnel ? 164 : 41;
+  plate(marie);
+  stamp(marie-10,29,[
+    '      cccccccc','    cSYYYYYYYSc','   cSYWWWYYYSsc    G',
+    '   cSSSSSSSSssc   GeG','  GeeeeEEEEeeeGG GeefG','  RfRRRffRRRffR  GffRG',
+    '   sSSSSSSSSSs    GrG','    CCCCCCCCC',
+  ]);
+  plate(200);
+  stamp(189,30,[
+    '      GGeeG   YYY','     GEeEGG  YWYYY  c','    GeeGeg    YYy  ss',
+    '  ccccccCCCCCCcc cscc',' cSWWYYYYYYYYSSScsc',' csSssSsssSssssc  cs',
+    '  CCCCCCCCCCCCC    c',
+  ]);
+}
+
+function wire(p) {
+  const {box,oval,line,stamp} = p;
+  night(p);
+  // Snow over Denver and a pair of telegraph wires.
+  for (const x of [122,156,176,217,239]) {
+    for (let d=0;d<20;d++) {
+      box(x-d*2,6+d,d*4+1,1,d<4 ? 'l' : 'b');
+      box(x-d,6+d,d*3+1,1,d<3 ? 'L' : 'B');
+    }
+  }
+  for (const x of [118,157,189,240]) oval(x,24,29,9,'K');
+  box(209,2,3,24,'#');
+  for (const h of [4,8]) {
+    box(201,h,19,2,'#');
+    for (const x of [203,216]) box(x,h-2,2,3,'#');
+    line(148,h+5,204,h-1,'K');
+    line(216,h-1,240,h+2,'K');
+  }
+  box(0,0,111,24,'k');
+  box(38,0,69,24,'v');
+  oval(61,11,34,25,'c');
+  oval(61,12,27,18,'C');
+  oval(61,13,22,14,'s');
+  for (const y of [1,12]) {
+    box(0,y,33,9,'K');
+    for (const x of [1,18]) {
+      box(x,y+5,13,4,'a');
+      box(x+2,y+4,12,2,'w');
+      line(x+2,y+7,x+12,y+7,'v');
+    }
+    box(0,y+9,34,1,'C');
+  }
+  box(0,22,240,32,'v');
+  box(0,23,240,1,'c');
+  oval(91,33,115,19,'c');
+  oval(85,29,87,15,'C');
+  oval(69,29,46,10,'s');
+  oval(62,29,27,6,'S');
+  for (const y of [31,41,51]) {
+    box(0,y,240,1,'c');
+    for (const x of [2,21,52,143,201]) box(x+y%8,y+2,13,1,'C');
+  }
+  // Brass lamp with a pull chain and a heavy stepped foot.
+  oval(58,30,25,3,'c');
+  oval(58,29,18,3,'K');
+  oval(58,28,16,2,'s');
+  oval(58,27,11,2,'y');
+  box(55,7,6,20,'C');
+  box(56,7,2,20,'Y');
+  box(58,8,1,19,'y');
+  for (const y of [12,23,26]) {
+    oval(58,y,5,1,'s');
+    box(55,y-1,4,1,'W');
+  }
+  line(76,7,76,17,'C');
+  stamp(75,16,['SYs','sYc',' c']);
+  for (let i=0;i<9;i++) {
+    box(42-i,i,33+i*2,1,'c');
+    box(43-i,i,31+i*2,1,i===8 ? 'S' : 'y');
+    box(50-i,i,6,1,'Y');
+  }
+  oval(58,8,21,2,'Y');
+  oval(58,8,16,1,'W');
+  // Two lengths of tape, each ending with a close pair of marks.
+  for (const [x,y] of [[165,27],[171,38]]) {
+    for (let i=0; i<58; i++) {
+      const top = y+Math.floor(i/12);
+      box(x+i,top,1,10,'k');
+      box(x+i,top,1,8,'w');
+      box(x+i,top,1,1,'W');
+      if (i%3===1) box(x+i,top+6,1,1,'a');
+      if ([6,17,21,34,46,50].includes(i)) box(x+i,top+2,2,2,'k');
+    }
+  }
+  // Wire leads enter at the left. The lever pivots above the lacquered base.
+  for (const [x,y,u,v] of [[0,48,37,40],[37,40,48,44],[48,44,80,35]]) {
+    line(x,y,u,v,'#');
+    line(x,y+1,u,v+1,'f');
+    line(x,y+2,u,v+2,'r');
+    line(x,y+5,u,v+5,'K');
+  }
+  oval(118,44,47,4,'k');
+  box(73,31,86,12,'#');
+  box(75,29,82,12,'K');
+  box(75,39,82,2,'s');
+  box(76,30,80,6,'V');
+  box(77,30,78,5,'v');
+  box(76,36,80,1,'Y');
+  for (const x of [81,92,102,116,139]) {
+    oval(x,32,5,1,'k');
+    box(x-3,25,6,7,'C');
+    box(x-2,25,2,7,'y');
+    box(x-3,25,6,1,'W');
+    if (x<100) {
+      box(x-2,15,4,13,'s');
+      box(x-1,15,1,12,'Y');
+      box(x-4,14,8,3,'y');
+      box(x-3,14,6,1,'W');
+    }
+  }
+  for (const y of [22,25,28]) box(99,y,7,2,'K');
+  box(87,18,60,6,'#');
+  box(88,19,58,4,'s');
+  box(88,19,58,2,'y');
+  box(88,19,45,1,'W');
+  box(110,20,12,13,'c');
+  box(111,20,8,12,'y');
+  box(112,23,2,9,'Y');
+  oval(116,21,7,6,'K');
+  oval(116,21,6,5,'s');
+  oval(115,20,5,4,'Y');
+  oval(116,21,4,3,'c');
+  line(114,22,118,20,'y');
+  stamp(132,10,[
+    '    lllllllllllllll',
+    '  lLLLLLllllbbbbbbbbbB',
+    ' lBIIIIbbbbbKKKKKKKKKbB',
+    ' YbKKKKKKKKKKKKKKKKKK#',
+    ' yKKKKKKKKKKKKKKKKKKK#',
+    '  ###################',
+    '       #bbbbKKK#',
+    '       #KKKKKKK#',
+    '      #YYYYyysss#',
+    '      ###########',
+  ]);
+}
+
+function supper({box,oval,stamp,line}) {
+  // Last light across the bay.
+  box(0,0,240,4,'#b86381');
+  box(0,4,240,5,'#f58171');
+  box(0,9,240,9,'#ffac6a');
+  box(0,13,240,5,'Y');
+  oval(175,13,15,11,'#ffbc63');
+  oval(175,13,11,10,'Y');
+  oval(175,13,9,9,'W');
+  for (const x of [4,77,141,191])
+    stamp(x,3,['     FFFFFFF',' FFSSSSSSSSSSSSSS','YYYYYYYYYYY   YY']);
+  stamp(39,4,['K     K       k   k',' KK KK         k k','   K            k']);
+  for (const x of [15,46,94,129,228]) oval(x,20,32,7+x%5,'#74507b');
+  for (const x of [8,104,127,231]) oval(x,19,29,5,'b');
+  box(0,18,240,7,'#86618b');
+  for (let i=0;i<14;i++) {
+    box(16*i,18,13,1,'F');
+    box(16*i+7,20,8,1,'V');
+    box(16*i+2,22,6,1,'a');
+  }
+  for (const [dx,y,w] of [[-11,18,23],[-6,19,17],[-11,20,17],[-3,22,13]])
+    box(175+dx,y,w,1,'Y');
+  stamp(38,11,['     K','    WK','   WWK','  WWWKw','  WWWKww',' WWWWKwww','WWWWWKwww','    KK','KKKKKKKKKKK',' KKKKKKKKK']);
+  for (const x of [18,96,139,217]) {
+    box(x,0,5,25,'K');
+    box(x,0,1,25,'c');
+    box(x+4,0,1,25,'s');
+  }
+  for (let y=0;y<25;y++) {
+    for (const x of [0,218+Math.floor(y/2)]) {
+      const w = 22-Math.floor(y/2);
+      box(x,y,w,1,'r');
+      box(x+2,y,w-5,1,'R');
+      box(x+3,y,1,1,'f');
+      box(x+w-2,y,2,1,'k');
+    }
+  }
+  box(0,24,240,5,'k');
+  box(0,24,240,1,'S');
+  box(0,26,240,2,'c');
+  // Gingham, two teal napkins and a little vase of poppies.
+  for (let i=0;i<5;i++) {
+    for (let j=0;j<24;j++)
+      box(j*10,29+i*5,10,5,['r','c','C'][j%2+i%2]);
+  }
+  oval(120,37,13,2,'r');
+  stamp(104,10,[
+    '                  RRf',
+    '            Rf   fFffR',
+    '           fFfR  fYRfr',
+    '    fff    ffrR   rrg     Rf',
+    '   fFffR    rg     g     fFfR',
+    '   fYRRr     g    g     RYfRr',
+    '    rrg     Eg    g      grr',
+    '       g     Gg  g      g',
+    '        g   GGg  g  eeeg',
+    '         g    g  g Gggg',
+    '          g   g g  g',
+    '           g  gg  g',
+    '         #mMMMMMMMmmT#',
+    '          #MmTTTTmTt#',
+    '           #MmTTTt#',
+    '           #MmTTTt#',
+    '          #MmTTTTTt#',
+    '         #MmTTTTTTtt#',
+    '        #MmTTTTTTTttt#',
+    '        #MmmmmmmmmTTt#',
+    '        #MmTTTTTTTTtt#',
+    '        #MmTTTTTTTttt#',
+    '        #mTTTTTTTtttt#',
+    '         #TTTTTttttt#',
+    '          #tttttttt#',
+    '          #mmTTTTtt#',
+    '           ########',
+  ]);
+  const pie = [
+    '    ccc',
+    '  cSYYYsccccc',
+    ' cSYWWYyssYSYssccc',
+    'cSYWWYyySSYYyssYyYSsccc',
+    'cYWWYysCCyYysCCyYyssYyYssccc',
+    'cSYysSYyYYysSYyYysSYyYysSYyYsccc',
+    ' CyyssYYysssyYYysssYYysssyYYysssyysssscc',
+    ' CyYyyysYYyYYysYYyYYysYYyYYysYYyYYysYYyyysc',
+    ' CsYYYYYYyyyyYYYYYYYYyyyYYYYYYYyyyyYYYYYYysc',
+    '  CssSsssssssssssssssssssssssssssssssssssscc',
+    '  CsyyfCCCCCCfRRCCCCCCCCfRRRCCCCCCCCfRRRRCc',
+    '  CsyyfFYYYFffcFSSSFfcfFYYYFfcFSSSSFfcfFFCc',
+    '  CsyyffFYYYYFFFSSSFFfFFYYYYFFFSSSYFFfFFFCc',
+    '  CsyyRfFFSSSSFFfFFfffFFFSSSSFffFFfffFFffCc',
+    '  CsyyccfFFfffcCffCCCCcfFFfffcCffCCCCffCsc',
+    '  CsyyyyyYYYYYyyyyyyyyyyyyyyyyyyyyyyyyyysc',
+    '  CcssSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSsc',
+    '   ccccccccccccccccccccccccccccccccccccc',
+  ];
+  for (const right of [false,true]) {
+    const x = right ? 170 : 69;
+    oval(x,43,35,7,'r');
+    oval(x,40,34,8,'K');
+    oval(x,40,33,7,'i');
+    oval(x,39,33,7,'W');
+    oval(x,39,29,5,'l');
+    oval(x,39,27,5,'W');
+    oval(x,41,23,2,'a');
+    stamp(x-22,24,pie,right);
+    const fork = right ? 218 : 21;
+    box(fork-8,31,17,21,'t');
+    box(fork-8,31,15,19,'T');
+    box(fork-7,31,2,19,'m');
+    for (const dx of [-3,-1,1,3]) box(fork+dx,30,1,6,'I');
+    stamp(fork-3,36,[
+      'IiiIiii',' IIiii','  IiA','  IiA','  IiA','  IiA','  IiA','  IiA',
+      '  IiA',' IiIiA',' IIiiA',' IIiiA','  iiA',
+    ]);
+  }
+  // One hot, one cold.
+  stamp(62,13,['  W      w',' W        W',' W        W','  W      w','   W    W','   W    W','  w      w',' w        w']);
+}
+
+function vignette(kind) {
+  const p = illustration();
+  if (kind==='desk') desk(p);
+  else if (kind==='lunch'||kind==='tunnel') diningCar(p,kind==='tunnel');
+  else if (kind==='wire') wire(p);
+  else if (kind==='supper') supper(p);
+  else return '';
+  return p.svg();
+}
+
+return {vignette};})();
 const {portrait} = (()=>{
-// Four original 40-pixel stamps. Runs of ink share one SVG path per colour.
+// Original 40-pixel stamps. Runs of ink share one SVG path per colour.
 function portrait(who) {
   const ink = {
     '#':'#141e34', X:'#31334e', x:'#584560', W:'#fff8d9', w:'#dfd7be',
@@ -2370,6 +3368,270 @@ function portrait(who) {
       '#llld#YY#ddddddddddddd#YY#dll#',
       '#lldd####ddddddddddddd####ddl#',
       '#llddDDDDddlllllllllddDDDDddd#',
+      '##############################',
+    ]],
+    henri: [{
+      H:'#493548', h:'#825657', c:'#cb9980', S:'#ffd79d', s:'#e69d6f', a:'#b9604a', A:'#8b3940',
+    }, [
+      '',
+      '              ########',
+      '           ###cchhccch##',
+      '         ##cchhHHHhhhhhh##',
+      '        #chhHHH#aaaaaa#Hhh#',
+      '       #hhHHH##asssssss#aH#',
+      '      #chhhH#assssSSSSss###',
+      '     #chhHH#aassSSSSSSSss#',
+      '     #hHHH#assaaaaaaaaasss#',
+      '    #hhHHH#assssSSSSSSSSss#',
+      '    #hcchH#assHHHHsssSSsHHH#',
+      '    #hcchH#asHhhhhHssSsshhh#',
+      '     #hhHH#asssssssssSSssss#',
+      '     #hHHH####YYYY##sss#YYY##',
+      '      #asa#yy#WWWWY#sss#WWWY#',
+      '      #aAa#H#WWW##WY###WW##WY#',
+      '      #ssHhH#BWW##W#sS#BW##WB#',
+      '      #aaHcH#lBBBBd#sS#lBBBBd#',
+      '       #HhcHh#dBBd#ssSS#dBBd#',
+      '       #HhhHhha##aasSSssa##a#',
+      '       #HhhHhhhhHhhaaaahhhHh#',
+      '      #hHhHhccchhhhhHhhhhcchh#',
+      '      #HHhHHhhhhHHHhaHhhhHHhh#',
+      '       #HhHhHHHas#WWWWW#HHHH#',
+      '       #HhHhhHhhaaaaaaahhhH#',
+      '       ##HhHhhhHHHhhhhhhHHh#',
+      '      #DD#HHhHHhhccchhhHHH#',
+      '     #dlD#WHHHHhhhhhhhhH##',
+      '     #dlld#WHHhHHhhhhHHH#',
+      '   ##llddd#WW##HHHHHH##W##',
+      '  #BlddDDdd#Wrrb####rr#WdD##',
+      ' #Blddd#DDD#Rrrr#rr#Rrr#ddld#',
+      '#lddd#dd#dd#rrrb#br#rrb#dddld#',
+      '#dddD#dd#ldd#bb#W##W#b#ddddDd#',
+      '#dddD#ddd#ldd##WwWWwW##ddd#Dd#',
+      '#ddDD#dddd#ldd#WwWWwW#dd#d#DD#',
+      '#ddDD#DDddd#ddd#W##W#dd#dd#DD#',
+      '#dDDD#DDDDdd#dd#WwwW#d#dDD#DD#',
+      '#DDDD#DDDDDDD#dd#WW#d#DDDD#DD#',
+      '##############################',
+    ]],
+    marie: [{
+      H:'#452541', h:'#763843', c:'#b9624b', S:'#ffe1ac', s:'#f6b17c', a:'#d67456', A:'#994042',
+    }, [
+      '        #####',
+      '      ##cchhh###   ####',
+      '     #cchhhhhHh####ccch###',
+      '    #chhhHHhH#hcchhhhhhHhh#',
+      '    #hhhHHH##ccchhhhHHHhhch#',
+      '    #hHHH##cchhhhHHH#Hhhhchh#',
+      '     #HH#cchhhhHHH##s#Hhhhch#',
+      '      #Y#hhhhHHHh#asss#Hhhhhh#',
+      '     #YY#hhHHHhh#asSSss#HhhhH#',
+      '     #y#HhHHhhH#assSSSSs#HhHH#',
+      '      ##HHhhHH#assSSSSSSs#HH#',
+      '      #HhhHHH#aasssSSSSSss#H#',
+      '     #hHHHHH#asssssssssssss##',
+      '     #HHHhhH#assHHHHssssHHH#',
+      '     #HHhhhH#asHaaaassSSsaa#',
+      '     #H#asaH#assssssssSSsss#',
+      '      ##sAaH#as#####ssS####s#',
+      '       #sas#asassW##ssSsW##s#',
+      '        #aa#aassss##ssSss##s#',
+      '        #Y#aaassssssasSSssss#',
+      '       #WW#aaaaassssaSSSsass#',
+      '       #Ww#aassssssssaaasss#',
+      '        ##Aaasssssssssssas#',
+      '        #aAaasssaAaaaAAbs#',
+      '        #aaAaassssrrrasss#',
+      '       ##saaaAaassssssss#',
+      '      #Ww#ssaaaAAaasss##',
+      '      #WWw##saaaaA####      ####',
+      '     #g#WWWW#####wWW#   ####WWw#',
+      '   ##ttg#WWWWWWWWWW#####WWWwwwW#',
+      '  #TTtttg##WWWWWW##w#WWwwWWWWWW#',
+      ' #Tttttttgg##YYY#tt#WWWWWWWxxWW#',
+      ' #tttggtgtt#YWyyY#t#WWWWxxxWWWW#',
+      '#Tttttg#ggt#YyryY#t#WWxxWWWWwwW#',
+      '#ttttgg#tggg#yyy#tg#WWWWwwWsssW#',
+      '#tttggg#tttg#WW#ttg#WWwwWW#sSSa#',
+      '#ttgggg#tttg#WW#tgg#WWWWwww#aass#',
+      '#tggggg#tggg#WW#ggg#WWwwWW#asssa#',
+      '#gggggg#gggg#ww#ggg#WW####W#aaa#',
+      '###############################',
+    ]],
+    albert: [{
+      H:'#736d80', h:'#bab9b9', c:'#fff2d3', S:'#ffe2ac', s:'#f7ad6e', a:'#d47552', A:'#94463f', i:'#bb632e', I:'#7c4130',
+    }, [
+      '             ####     ####',
+      '       #### #hccc#####chh#  ##',
+      '       #cch#hhcccchhhccch###h#',
+      '        #hccchhhhhhhHhhhhhhch#',
+      '     ###chhhhhHHhhhHhhhHhhhhh#',
+      '    #cchhhhhHHhhhhHHHHhhhHHHh##',
+      '   #hhhHHhhhHhhh##aaaa##HHhhhch#',
+      '    #HhhhhhhhH##asssssssa#HhhH##',
+      '    #hhhhHhHH#aassSSSSSSss#Hh#',
+      '  ##hchhhHHH#asssssssssssss#h##',
+      ' #cchhhHHHH#aassaaaassssaaa#Hhh#',
+      '  #hhHHHhhH#asssssssSSSssss#HH#',
+      '   #hhhhchH#aaHHHHHssSSsHHHHh#',
+      '  #hhHhhchH#sHhccchHsSssHcchH#',
+      '  ###chhHhH#assaaasssSSssaaa#',
+      '   #chHHHhH#assssssssSSsssss#',
+      '  #hhHHasaH#asWW##ssSSssW##s#',
+      '  ##HhHaAsH#assa##ssaSSss##a#',
+      '   #chHassH#aaaaassaSSSSssss#',
+      '    #hHHaH#aasaasssaSSSSssaa#',
+      '     ##HHH#aasshHHHaaaaHHHsa#',
+      '       ##aaaashhccchhhhcchhhs#',
+      '        #aasshhchhhHHHhhhHhch#',
+      '        #aassHHH#WWWWWWWW#HH#',
+      '        #aAaasssaAAbbbrAass#',
+      '        #aaAaaasssaaaaasss#',
+      '       #iaaaAaaasssSSSSss#',
+      '       #yyiaaAAaaassssss#',
+      '      #yYYyi#aaaaAA#####',
+      '    ##Yyyyiy#llllddlld##',
+      '  ##YYyyyii#WwBBllllld#i###',
+      ' #YyyyyiIii#WW#dddddBBl#iyi##',
+      '#YyyyyyiiIi#WW#lllBBll#W#yyyy#',
+      '#yyyyiiyyiIi#W#dlldll#WW#iyyyi#',
+      '#yyyi#iyyyyii#W#ddlll#W#iIiyyii#',
+      '#yyii#iIIiyyii#W#ddll##iIiyyi#i#',
+      '#yyii#iyiIiyyii##dddll#Iiyyii#i#',
+      '#yiii#yyyyIIiyyii#ldd#Iiyyyii#i#',
+      '#iiii#iiiiiiIIiyy#ddl#iiiiiii#i#',
+      '################################',
+    ]],
+    shannon: [{
+      H:'#412641', h:'#804034', c:'#cd6436', S:'#ffe6af', s:'#ffbf84', a:'#dd7950', A:'#a03f37',
+    }, [
+      '                  ###',
+      '              ####hh# ###',
+      '         #####hcchch##hh#',
+      '       ##hhHhhccccchhhch##',
+      '      #hcch#hccchhhhhhhcch#',
+      '     #hchHH#hhhhhHHHhhhhhHh#',
+      '    #hhhHHH#HhhhH#HhhhhhhHH#',
+      '    #hhHHH###HHHH#hHhHHHHH#',
+      '    #hHhhhH#a####a#HhhH###',
+      '   #Hhhcch#asssssas#Hhh#s#',
+      '   #HhhhHH#asssSSsss#Hh#ss#',
+      '   #HHHHH#asssSSSSsss##sss#',
+      ' ###hhHhH#asssssssssssSSss#',
+      ' #R#hHhhH#asssHHHHssSSHHHs#',
+      ' #ry#HhhHH#asHaaaasssSSsaa#',
+      '  #Yy#HHHH#assassssssSSsss#',
+      '   #Yy#asa#assW##sssSsW##s#',
+      '    #YyaAa#asss##sssaSs##s#',
+      '     #Yass#asss##sssaSs##s#',
+      '     #yaa#asssssssssSSSsss#',
+      '     #HHH#aassasassaSSSsas#',
+      '     #HH#aaaaasassssaaass#',
+      '      ###aaasssssssssssss#',
+      '        #aAaassssHHHHHss#',
+      '        #aaAaassssaaasss#',
+      '        #saaAaassssssss#',
+      '       ##ssaaaAAasssss#',
+      '      #WW#sssssaaA####',
+      '      #WWw#sssss#ww#',
+      '     #d#WWw#sss#WWB##',
+      '   ##ld#WWWw#s#WW#dl##',
+      '  #W#ld#WWWW#r#WW#ld#W##',
+      ' #WW#ld#WW#rRrr#W#ld#WWW#',
+      '#WWw#ld##WW#rr#W##ld#WWWw#',
+      '#WBw#dd#WW#Rrrb#W#dd#WBww#',
+      '#WBw#yy#WW#Rrrb#W#yy#WBwB#',
+      '#Bww#YY#WW#rrrb#W#YY#BwwB#',
+      '#Bww#dd#Ww#rrrb#W#dd#Bwwl#',
+      '#Bwl#dd#ww#rrbb#w#dd#Blll#',
+      '##########################',
+    ]],
+    ludwig: [{
+      H:'#251f39', h:'#4a3957', c:'#735575', S:'#ffc885', s:'#eb925d', a:'#bc5e47', A:'#8b343e', i:'#218770', I:'#14555a',
+    }, [
+      '',
+      '           #####    ####',
+      '       ####chhhH####cchh##',
+      '      #hcccchhhhHHcchhhHhh#',
+      '     #hchhhHHHhhHhhHHHhhHh#',
+      '     #hhhHHHhhHhhhHHhhhhhHH#',
+      '      #HhhHhcchHHHhhHHHhHH#',
+      '    ##hhHhhhhhHHHhhHaa#HHH#',
+      '   #hchHhhHHHH#ss##asss##H#',
+      '   #hhhHHHHH##assssssssss##',
+      '    #HHhcHH#aasssSSSSSSss#',
+      '   #hhHhhH#aasssSSSSSSSSs#',
+      '   #hhHHHH#asssssssssHHHs#',
+      '    #HhhhH#asHHHHsssHaaaH#',
+      '    #HHhhH#assssaHsssSSss#',
+      '    #HasaH#aassssssssSsss#',
+      '    #HsAaH#asW##ssssSW##s#',
+      '     #assH#ass##sssSSs##s#',
+      '      #as#aasssssssasssss#',
+      '      #aH#aassssssaSSssas#',
+      '      #HH#aaaaasssaSSSsss#',
+      '       ##aaassssssaaassss#',
+      '        #aAassssssssssss#',
+      '        #aaAasssaHHHHHs#',
+      '        #aaaAasssssaass#',
+      '        #saaaAassssssss#',
+      '       ##saaaAaassssss#',
+      '      #ww#ssaaaAAA####',
+      '      #BWW##ssssa##',
+      '     #i#BWWW##ss#wW#      ####',
+      '   ##ti#WBBWWW##WWW#  ####WWw#',
+      '  #Ttii#WWWW##ii#WW###Www###b#',
+      ' #TtiiIi#WW#w#gg#W#ww####rrrb#',
+      ' #tiiIIii#Ww#tgI####rrrYYYYrb#',
+      '#ttii#iIii##tgI#r#b#rYYrrrrrb#',
+      '#tiiI#iiIii#tgI#r#b#rrrrYYaaa#',
+      '#iiII#iiiIi#tgI#y#b#rrYYasSSsa#',
+      '#iiII#iiiIIi#gI#r#b#rrrrraasss#',
+      '#iIII#iiIIIi#gI#r#b#rrrraassa#',
+      '#############################',
+    ]],
+    jo: [{
+      H:'#3c2a44', h:'#64516a', c:'#bd9aa1', S:'#ffb771', s:'#d6724c', a:'#9c4139', A:'#702839',
+    }, [
+      '                 ########',
+      '              ###WYYYYYyy##',
+      '            ##WWYYYYYYYYyyy#',
+      '           #WWYYYYYYYYYyYyyy#',
+      '          #WYYYYYYYYYyYyyyyy#',
+      '        ###YYYYYYYYyYyyyyyoo#',
+      '       #PRR#YYYYYyyyyyooooVVV#   ##',
+      '     ##RrrrR#ooooooVVVVppPppp####Yy#',
+      '    #RRr#Y#rR#VVVpppPPppp####YYWYYy#',
+      '    #Rr#YWY#rb#ppppp#####YYYYYYyyy##',
+      '     #bR#Y#Rrb######YYYYYYYyyyyy##',
+      '     #y#rrb##YYYYYYYYYyyyyyyoo##',
+      '   ##YWY###YYYYYYyyyyyooo#####',
+      ' ##YYYWWYYYYyyyyyoo####Hhcch#',
+      '#YYYYYyyyyyoooo####aaaas#Hchh#',
+      '#yyoooo####hhHH#aaaasssas#HhH#',
+      ' ######hhHchH##asHHHHsssss##H#',
+      '     #chHHHhH#asHaaassSsHHHH#',
+      '     #hhHasaH#asssssssSSsssa#',
+      '      #HhsAsH#asW##sssSsW##ss#',
+      '     #chHaaa#aass##ssaSss##as#',
+      '     #hhH#Y#aaaasssssaSSSsas#',
+      '      #H#YWY#aaaassaassaaass#',
+      '       ##YYy#aasaAssssssssas#',
+      '        ####Aaas#WWWWWWW#ss#',
+      '          #aaAaaaArrrrAaas#',
+      '          #saaAaaasssssss#',
+      '         ##ssaaaAaaasss##',
+      '        #bb#sssaAAa####',
+      '      ##rRrb#ssssss#rb#',
+      '    ##PrRrrb#ssss#rRrr###',
+      '   #PPp#rrRrrb#ss#rRrrb#P##',
+      '  #PPpp#brRrrrb##rRrrrb#ppP#',
+      ' #PPppp#bbbr#YWWY#rrrbb#pppp#',
+      ' #PpppV#bbr#YTTTtY#rbbb#pVpp#',
+      '#Pppp#pp#br#YtttgY#rbb#pV#ppp#',
+      '#pppp#ppV#bb#yyyy#bbb#ppp#ppp#',
+      '#pppV#pppV#bb#WW#bbb#pppV#pVV#',
+      '#ppVV#VVVVVV##WW###VVVVVV#VVV#',
       '##############################',
     ]],
   };
@@ -5803,6 +7065,29 @@ function createPuzzles({$,el,btn}){
     });
     return row;
   }
+  function addCall(stage){
+    const row=el('div','knock-row');
+    const marks=el('span','knock-marks');
+    marks.setAttribute('aria-hidden','true');
+    for(let i=0;i<6;i++)marks.append(el('i','','•'));
+    const label=el('span','knock-label','First pair close · Last pair close');
+    const button=btn('Hear the call',play);
+    row.append(marks,label,button);
+    stage.append(row);
+    function play(){
+      hush();
+      const audible=playCall();
+      button.textContent=audible?'Replay call':'Silent replay';
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        callTimes().forEach((t,i)=>{
+          const pip=marks.children[i];
+          audioTimers.push(setTimeout(()=>pip.classList.add('beat-now'),t+35),
+            setTimeout(()=>pip.classList.remove('beat-now'),t+185));
+        });
+      }
+    }
+    return play;
+  }
   function finale(stage,updateTheory){
     const v=el('p','verdict-theory');stage.append(v);updateTheory();
     const rep=el('div','strips');
@@ -5812,11 +7097,15 @@ function createPuzzles({$,el,btn}){
     for(const [label,log] of [['Old slate',oldLog],['In order',target]]){
       const row=strip(label,log,-1,log===target?oldLog:target);
       rep.append(row);
-      const hear=btn('♫ '+label,()=>perform(log,row,capt));
+      const hear=btn('♫ '+label,()=>{
+        perform(log,row,capt);
+        if(log===target)audioTimers.push(setTimeout(playReply,3250));
+      });
       playbar.append(hear);
     }
     playbar.append(btn('Stop',hush));
     stage.append(rep,capt,playbar);
+    const playReply=addCall(stage);
   }
 
   // Sonify the actual draft on the six riders. This rehearsal is a sample,
@@ -5827,6 +7116,7 @@ function createPuzzles({$,el,btn}){
     if(!playBand(log)){
       caption.append(el('span','sound-status',' Sound unavailable. B marks a note, D marks a rest.'));
     }
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     [...row.querySelectorAll('.punch-cell')].forEach((c,i)=>{
       audioTimers.push(setTimeout(()=>c.classList.add('beat-now'),35+i*500),setTimeout(()=>c.classList.remove('beat-now'),525+i*500));
     });
@@ -5839,10 +7129,32 @@ function createPuzzles({$,el,btn}){
     const score=el('div','strips');
     const notes=el('p','caption','Try your edit on Nell’s queue. Each board plays a note. Each diversion leaves a rest.');
     notes.setAttribute('role','status');
-    area.append(heading,score,notes);
+    const trials=el('div','counterexamples');
+    const trace=el('p','queue-trace');trace.setAttribute('role','status');
+    const cases=[['Five for car 1',[1,1,1,1,1]],['Five invalid first',[0,0,0,0,0,1]]];
+    function tryQueue(q){
+      hush();
+      let b=0,log='',expected='',seated=0;
+      try{
+        const rule=compileExpression($('#condition').value,{t:'u8',valid:'bool',b:'u32',i:'usize'},'bool');
+        for(const [i,t] of q.entries()){
+          const valid=validCar(t);
+          const board=rule({t,valid,b,i});
+          const wanted=valid&&seated<4;
+          log+=board?'B':'D';expected+=wanted?'B':'D';
+          if(board)b++;
+          if(wanted)seated++;
+        }
+        const miss=[...log].findIndex((mark,i)=>mark!==expected[i]);
+        trace.textContent=q.join(' · ')+'   /   You '+log+'   /   Expected '+expected+
+          (miss<0?' · Match':' · Check request '+(miss+1));
+      }catch(error){trace.textContent=error.message;}
+    }
+    trials.append(el('span','','Other queues'),...cases.map(([label,q])=>btn(label,()=>tryQueue(q))));
+    area.append(heading,score,notes,trials,trace);
     $('.repairs').after(area);
     function rehearse(){
-      hush();score.replaceChildren();
+      hush();score.replaceChildren();trace.textContent='';
       let b=0,log='',at=0;
       try{
         const fn=compileExpression($('#condition').value,{t:'u8',valid:'bool',b:'u32',i:'usize'},'bool');
@@ -5872,6 +7184,7 @@ function createPuzzles({$,el,btn}){
     if(!area)return;
     hush();
     area.querySelector('.strips').replaceChildren();
+    area.querySelector('.queue-trace').textContent='';
     area.querySelector('p').textContent='Play the new draft on the six requests. This sample awards no stars.';
   }
 
@@ -6099,7 +7412,7 @@ function createPuzzles({$,el,btn}){
       puzzle.replaceChildren(display);
       function draw(){
         const i=log.length,t=requests[i],left=4-boarded;
-        display.replaceChildren(strip('Your turn',log,i));
+        display.replaceChildren(strip('Old slate',oldLog),strip('Your turn',log,i));
         const now=el('div','now',riders[i]+'  ·  Car '+t+'  ·  '+left+(left===1?' seat':' seats')+' left');
         display.append(now);
         buttons(['Board','Divert'],j=>{
@@ -6116,7 +7429,7 @@ function createPuzzles({$,el,btn}){
       draw();
     }
   }
-  return {begin,finale,mountRehearsal,invalidate,hush};
+  return {begin,finale,mountRehearsal,invalidate,hush,addCall};
 }
 
 return {createPuzzles};})();
@@ -6125,18 +7438,25 @@ const {createStory} = (()=>{
 
 
 
+
+
 // No story interaction can write to lesson drafts, stars or clearance.
 function createStory({$,node,stationId,starred}){
   let scene,stage,routeStops;
-  const storyKey='first-in-line:1:'+location.pathname;
+  const storyKey='midnight-limited:1:'+location.pathname;
   const express=[1,3,6,9,11,12,17,19,20];
-  const chapters=['The missing solo','Cargo for the coast','The paper trail','Six beats to midnight'];
-  const speakers={nell:'Nell · Cornet',kit:'Kit · Drums',ada:'Ada · Chief clerk',bo:'Bo · Engineer'};
-  const theories=['Bad ticket','No seats left','Skipped in line'];
+  const titleOfStory='The Midnight Limited';
+  const chapters=['The short leg','An invitation to yesterday','Denver, 2:13 a.m.','A table for five'];
+  const speakers={
+    nell:'Nell · Cornet',kit:'Kit · Drums',ada:'Ada · New Orleans',bo:'Bo · Engineer',
+    henri:'Henri',marie:'Marie',albert:'Albert',shannon:'Shannon · Signals',
+    ludwig:'Ludwig · Operating rules',jo:'Jo · Reno'
+  };
+  const theories=['Unlisted special','A rehearsal','A story on the wire'];
   const conclusions=[
-    'The 0 belonged to the second person. Nell asked for car 1.',
-    'There were four empty seats when Nell came up. Kit was the one who arrived too late.',
-    'You called it. The first person lost her place when the last one asked for the same car.'
+    'The operators gave their imaginary train a real coach for its first run.',
+    'The operators have been writing a chapter every night for thirty years.',
+    'Exactly. Each night the next desk would pick up the story.'
   ];
   const byStop=n=>routeStops[n-1];
   const actIndex=n=>n<=5?0:n<=10?1:n<=15?2:3;
@@ -6153,7 +7473,7 @@ function createStory({$,node,stationId,starred}){
     location.hash='#/signal/'+stationId(n);
   }
   const puzzles=createPuzzles({$,el,btn});
-  const book={found:[],express:false,theory:null};
+  const book={found:[],opened:[],express:false,theory:null,trip:null};
   const pending={};
   function close(){
     puzzles.hush();
@@ -6166,17 +7486,22 @@ function createStory({$,node,stationId,starred}){
     let saved;
     try{saved=JSON.parse(localStorage.getItem(storyKey));}catch{}
     const prior=Array.isArray(saved?.found)?saved.found.filter(n=>Number.isInteger(n)&&n>=1&&n<=20):[];
+    const openedBefore=Array.isArray(saved?.opened)?prior.filter(n=>saved.opened.includes(n)):[];
     const practiced=routeStops.filter(s=>starred(s.id)).map(s=>Number(s.id));
     const found=[...new Set([...prior,...book.found,...practiced])];
+    // Solving files the lead immediately. Keep the summary sealed until the
+    // player has read the evidence, skipped it, or chosen the code-first path.
+    const opened=[...new Set([...openedBefore,...book.opened,...practiced])];
     if(saved&&typeof saved==='object'){
       book.express=saved.express===true;
       book.theory=theories.includes(saved.theory)?saved.theory:null;
+      book.trip=['reno','observation'].includes(saved.trip)?saved.trip:null;
     }
     // A full store can still return an old route or theory. Keep the
     // player's newer choices until a write has actually succeeded.
     Object.assign(pending,changes);
-    Object.assign(book,{found},pending);
-    if(Object.keys(pending).length||found.some(n=>!prior.includes(n))){
+    Object.assign(book,{found,opened},pending);
+    if(Object.keys(pending).length||found.some(n=>!prior.includes(n))||opened.some(n=>!openedBefore.includes(n))){
       try{
         localStorage.setItem(storyKey,JSON.stringify(book));
         for(const key of Object.keys(pending))delete pending[key];
@@ -6190,6 +7515,12 @@ function createStory({$,node,stationId,starred}){
     }
     $('.note-open').textContent='Casebook · '+book.found.length+'/20';
   }
+  function openClue(n){
+    if(!book.opened.includes(n)){
+      book.opened.push(n);
+      syncBook();
+    }
+  }
   function setNext(button){
     const following=nextTown(scene.n);
     button.textContent=following?'On to '+byStop(following).city+' →':'Open casebook';
@@ -6199,7 +7530,10 @@ function createStory({$,node,stationId,starred}){
     finishScene(false);
     const line=el('div','story-receipt');
     line.append(el('b','',byStop(scene.n).city+' · '+scene.title),el('p','',scene.clue));
-    if(scene.n===20)line.append(btn('Hear the two strips ↑',()=>$('#story').scrollIntoView({block:'start'})));
+    line.append(btn(scene.n===20?'See the boarding record ↑':'Read the scene ↑',()=>{
+      if(scene.n===20)showReceipt(true);
+      else read('start');
+    }));
     const next=el('button','story-next');
     setNext(next);
     $('#result').append(line,next);
@@ -6210,11 +7544,11 @@ function createStory({$,node,stationId,starred}){
     puzzles.hush();
     const d=$('#casebook');
     const head=el('div','dialogHead');
-    const h=el('h2','','First in Line');h.id='book-title';
+    const h=el('h2','',titleOfStory);h.id='book-title';
     const close=btn('✕',()=>d.close());close.setAttribute('aria-label','Close casebook');
     head.append(h,close);
     const body=el('div','book-body');
-    const intro=el('p','','Nell was first in line for the Night Express. Four rode, two stayed behind. The band plays again on Saturday. Can you find out why she lost her seat by then?');
+    const intro=el('p','','New Orleans, 11:59 p.m. A departure appears in a little green book. No track, no fare, no train in sight. Who keeps ordering supper for two?');
     const sub=el('p','explain','Try the scene by hand or solve the Rattle lesson to collect its clue. Only completed lessons earn practice stars. Jump to any stop.');
     const routes=el('div','book-row');
     const schedule=el('p','explain');
@@ -6231,8 +7565,8 @@ function createStory({$,node,stationId,starred}){
     function pin(t){
       if(book.theory!==t){syncBook({theory:t});renderRide();}
       for(const b of pins.children)b.setAttribute('aria-pressed',String(b.textContent===t));
-      feedback.textContent=book.found.includes(20)&&t?conclusions[theories.indexOf(t)]:
-        t?'Pinned for San Francisco. You can change your mind.':'What happened to Nell? Pin a hunch for the final replay.';
+      feedback.textContent=(book.opened.includes(12)||book.found.includes(20))&&t?conclusions[theories.indexOf(t)]:
+        t?'Pinned for Denver. You can change your mind.':'What is the Midnight Limited?';
       if(scene.n===20&&book.found.includes(20))updateTheory();
     }
     for(const t of theories)pins.append(btn(t,()=>pin(t)));
@@ -6247,7 +7581,11 @@ function createStory({$,node,stationId,starred}){
       if(n===scene.n)row.setAttribute('aria-current','step');
       row.append(el('b','',id+'  '+city),el('span','',episode(id).title),el('span','',starred(id)?'★ Practiced':found?'Clue filed':'Visit →'));
       body.append(row);
-      if(found)body.append(el('p','book-clue',episode(id).clue));
+      if(found){
+        const choice=n===12&&book.trip?' You sent the newlyweds to '+(book.trip==='reno'?'Reno.':'the observation car.'):'';
+        const summary=book.opened.includes(n)?episode(id).clue+choice:'Clue filed. Finish the scene to read the summary.';
+        body.append(el('p','book-clue',summary));
+      }
       row.title=name;
     }
     d.replaceChildren(head,body);
@@ -6262,6 +7600,7 @@ function createStory({$,node,stationId,starred}){
     puzzles.hush();
     $('#condition').focus({preventScroll:true});
     $(window.innerWidth<891?'.workspace':'.desk').scrollIntoView({block:'start'});
+    $('#condition').scrollIntoView({block:'nearest'});
   }
   function renderRide(){
     const {n}=scene;
@@ -6270,7 +7609,7 @@ function createStory({$,node,stationId,starred}){
     const resultNext=$('.story-next');
     if(resultNext)setNext(resultNext);
     bar.replaceChildren(btn(starred(stationId(n))?'Review Rattle ↓':'Solve in Rattle ↓',goCode,'to-code'));
-    if([3,5,12].includes(n)&&!book.theory)bar.append(btn('Pin a theory',showBook));
+    if([3,5,9].includes(n)&&!book.theory)bar.append(btn('Pin a theory',showBook));
     if(next)bar.append(btn((book.express?'Express to ':'Ride to ')+byStop(next).city+' →',()=>jumpTo(next),'ride-on'));
     else bar.append(btn('Review case',showBook));
   }
@@ -6280,14 +7619,14 @@ function createStory({$,node,stationId,starred}){
     syncBook();
     const n=Number(stop.id);
     scene={n,...episode(stop.id)};
-    const {title,who,quote,task}=scene;
+    const {title,task}=scene;
     const root=$('#story');
     root.hidden=false;
     document.title=title+' · '+stop.city+' · Frontier Express';
     $('.sign h1').textContent=title;
     $('.eyebrow').textContent='Stop '+stop.id+' · '+stop.city+', '+stop.state;
     const header=el('div','case-strip');
-    const name=el('div','case-name','First in Line');
+    const name=el('div','case-name',titleOfStory);
     name.append(el('span','act-label','Act '+acts(n)));
     const tools=el('div','case-tools');
     const mode=btn(book.express?'9-stop express ▾':'All 20 stops ▾',showBook,'mode');
@@ -6299,12 +7638,7 @@ function createStory({$,node,stationId,starred}){
     header.append(name,tools);
     const spread=el('div','spread');
     const ticket=el('section','telegram');
-    const stamp=el('div','portrait');
-    // All paths come from the four local sprite patterns.
-    stamp.innerHTML=portrait(who);
-    const copy=el('div','wire-copy');
-    copy.append(el('div','sender',speakers[who]),el('p','voice',quote));
-    ticket.append(stamp,copy);
+    ticket.setAttribute('aria-label','Traveling companions');
     stage=el('div','action');
     spread.append(ticket,stage);
     const bottom=el('div','story-foot');
@@ -6313,34 +7647,138 @@ function createStory({$,node,stationId,starred}){
     bottom.append(subject,el('div','story-travel'));
     root.replaceChildren(header,spread,bottom);
     if(n===20)puzzles.mountRehearsal();
-    root.setAttribute('aria-label','First in Line · '+title);
-    if(book.found.includes(n))finishScene(false);
-    else {beginPuzzle();renderRide();}
+    root.setAttribute('aria-label',titleOfStory+' · '+title);
+    if(book.opened.includes(n))showReceipt(false);
+    else if(book.found.includes(n)){
+      if(n===20)showReceipt(false,true);
+      else {read('start',false);renderRide();}
+    }else {beginPuzzle();renderRide();}
+  }
+  // Only local pixel artwork is inserted as SVG. Story and ticket text use textContent.
+  function speaker(who,voice,art){
+    const ticket=$('#story .telegram');
+    const stamp=el('div','portrait');
+    stamp.innerHTML=portrait(who);
+    const copy=el('div','wire-copy');
+    copy.append(el('div','sender',speakers[who]),el('p','voice',voice));
+    ticket.replaceChildren(stamp,copy);
+    ticket.classList.toggle('illustrated',!!art);
+    if(art){
+      const picture=el('div','vignette');
+      picture.innerHTML=vignette(art);
+      ticket.append(picture);
+    }
   }
   function beginPuzzle(){
+    const {n,who,quote}=scene;
+    speaker(who,quote,({1:'desk',11:'lunch',12:'wire'})[n]);
     puzzles.begin(scene,stage,finishScene,book.found.includes(9));
+    stage.classList.remove('filed');
+    delete stage.dataset.page;
+    if(n===1||n===20){
+      const pages=n===1?[
+        ['Five tickets west','Each summer Henri, Marie and Albert buy their younger friends supper. This year Shannon and Ludwig are paying. Their table is in San Francisco.'],
+        ['Opening Saturday','Shannon built the automatic signals. Ludwig wrote the operating book. The two of them will throw the lever together. The night operators have picked their day jobs.']
+      ]:[
+        ['Opening Saturday','Shannon and Ludwig throw the lever together. Twenty lamps answer. The night desks close.'],
+        ['Sunday to Friday','Ada takes the exhibition coach from New Orleans. Its passengers name it after their thirty-year story, the Midnight Limited. The Denver operator opens the weekly club call.'],
+        ['Closing Saturday','Jo arrives separately from Reno. Ada is waiting for her. Your four remaining seats are on the short exhibition shuttle. The six requests came in before opening day.']
+      ];
+      const log=el('details','arrival-log');
+      log.append(el('summary','',n===1?'Your party · Five tickets west':'Arrivals book · Exhibition week'));
+      for(const [day,text] of pages)log.append(el('b','',day),el('p','',text));
+      stage.prepend(log);
+    }
+    if(stage.contains(document.activeElement)){
+      stage.scrollIntoView({block:'nearest'});
+      document.activeElement.scrollIntoView({block:'nearest'});
+    }
   }
   function updateTheory(){
     const t=$('.verdict-theory');
-    if(t)t.textContent=book.theory?'Your theory · '+book.theory+'. '+conclusions[theories.indexOf(book.theory)]:'The 0 belonged to the second person. Nell held a valid ticket and four seats were open.';
+    if(t)t.textContent='The clerk kept one name per car. On the line for car 1, Kit’s name covered Nell’s.'+
+      (book.theory?' Your theory · '+book.theory+'. '+conclusions[theories.indexOf(book.theory)]:'');
   }
-  function finishScene(focus=true){
-    const {n,clue}=scene;
-    puzzles.hush();addClue(n);
+  function fileTag(skip=false){
+    const tag=el('div','file-tag','Clue filed · '+byStop(scene.n).city);
+    tag.append(skip?btn('Skip scene',()=>showReceipt(true),'replay skip-scene'):btn('↺ Replay',beginPuzzle,'replay'));
+    return tag;
+  }
+  function focusStory(element){
+    element.tabIndex=-1;
+    element.focus({preventScroll:true});
+    const panel=$('#story .spread');
+    const rect=panel.getBoundingClientRect();
+    if(rect.top<0||rect.bottom>innerHeight)panel.scrollIntoView({block:'start'});
+    element.scrollIntoView({block:'nearest'});
+  }
+  function read(key,focus=true){
+    puzzles.hush();
+    if(key==='file')return showReceipt(true);
+    const {n}=scene;
+    const page=dispatches(n,book.trip)[key];
+    if(page.moves.some(([,to])=>to==='file'))openClue(n);
+    speaker(page.who,page.voice,page.art);
+    const title=el('h3','paper-heading',page.title);
+    const note=el('p','paper-note',page.note);
+    note.id='paper-note';
+    title.setAttribute('aria-describedby','speaking paper-note');
+    $('.telegram .voice').id='speaking';
+    stage.replaceChildren(fileTag(true),title,note);
+    stage.dataset.page=key;
+    if(page.slips){
+      const papers=el('div','paper-pair');
+      for(const [label,entry] of page.slips){
+        const paper=el('div','paper-slip');
+        if(label)paper.append(el('small','',label));
+        paper.append(el('b','',entry));
+        papers.append(paper);
+      }
+      stage.append(papers);
+    }
+    if(n===12&&key==='book'){
+      stage.append(el('p','byline','By Jo, Reno'+(book.trip?' · and our visiting inspector':'')));
+    }
+    if(page.taps)puzzles.addCall(stage);
+    const moves=el('div','buttons scene-choices');
+    for(const [label,to] of page.moves){
+      moves.append(btn(label,()=>{
+        if(n===12&&key==='write')syncBook({trip:to==='book'?null:to});
+        read(to);
+      },'control'));
+    }
+    stage.append(moves);
+    if(focus)focusStory(title);
+  }
+  // The puzzle and the grader can both file a clue. Only hand play opens the
+  // illustrated discovery automatically. A returning player can always reread it.
+  function finishScene(byHand=true){
+    puzzles.hush();
+    addClue(scene.n);
+    renderRide();
+    if(byHand&&scene.n!==20){
+      stage.classList.add('filed');
+      read('start');
+    }else showReceipt(byHand,byHand);
+  }
+  function showReceipt(focus,boarding=false){
+    puzzles.hush();
+    const {n,who,quote,clue}=scene;
+    if(!boarding)openClue(n);
+    delete stage.dataset.page;
+    speaker(who,quote);
     stage.classList.add('filed');
-    const tag=el('div','file-tag','Clue filed · '+byStop(n).city);
-    const replay=btn('↺ Replay',beginPuzzle,'replay');
-    tag.append(replay);
-    const lead=el('p','clue',clue);
-    lead.tabIndex=-1;
-    stage.replaceChildren(tag,lead);
+    const lead=el('p','clue',boarding?
+      'Nell boards first. Lou goes to the desk with car 0. Kit has a valid request, but the shuttle is full.':clue);
+    stage.replaceChildren(fileTag(),lead);
     if(n===20)puzzles.finale(stage,updateTheory);
     if(n===1&&!starred('01'))stage.append(el('p','score','Solve the rule below to earn a practice star, or ride on for the next clue.'));
     if(n===8)stage.append(el('div','cargo-ledger','4 wagons  ×  3 crates   +   2 on the dock  =  14'));
     if(n===9)stage.append(el('div','cargo-ledger','AMARILLO   /   8    5    3    1'));
-    if(n===17)stage.append(el('div','cargo-ledger','101   →   2 occupied      ·      0011   →   2 occupied'));
+    if(n===17)stage.append(el('div','cargo-ledger','101 → 1, 1, 2   /   0011 → 0, 0, 1, 2'));
+    stage.append(btn(n===20?'At the platform →':n===11?'Read No News →':'Read the scene →',()=>read('start'),'open-scene'));
     renderRide();
-    if(focus)lead.focus({preventScroll:true});
+    if(focus)focusStory(lead);
   }
   return {enter,close,complete,invalidate:puzzles.invalidate};
 }

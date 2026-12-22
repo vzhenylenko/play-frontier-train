@@ -14,11 +14,15 @@ A railway puzzle game for programmers learning [Rattle](https://github.com/anthr
 
 The 20 station guides include 62 worked examples. Change the input to see the diagram and the resulting values update together.
 
-## First in Line
+## The Midnight Limited
 
-Nell was first in line. Her cornet made the Night Express. She didn’t. Find out what happened before the band plays again in San Francisco.
+At 11:59 p.m. a train leaves New Orleans. Nobody sees it go. Its dining car orders two slices of peach pie and one fork.
 
-Try a puzzle by hand or solve the Rattle lesson at each station to collect a clue. Open the **Casebook** to pin a theory or switch to the nine-stop express. Watch the river give way to the prairie, moonlit mountains, desert and bay. At the last stop, listen to two different versions of the same six ticket requests.
+Travel with Henri, Marie, Albert, Shannon and Ludwig. Inspect the green book, turn over the [telegrams in Pueblo](https://vzhenylenko.github.io/play-frontier-train/#/signal/11) and write a line of the story in [Denver](https://vzhenylenko.github.io/play-frontier-train/#/signal/12). A detail at supper remembers your choice.
+
+Try the hand puzzle or go straight to **Solve in Rattle**. Both paths file clues. Open the **Casebook** to read them, pin a theory or choose the nine-stop Express. You can skip a scene and read it later. Earlier practice stars and drafts carry over.
+
+In San Francisco, **Play my rule** turns the requests into a six-beat tune. Try **Five for car 1** and **Five invalid first** against the same expression. The ticket strips and the operators’ call work with sound off.
 
 ## Try a lesson
 
