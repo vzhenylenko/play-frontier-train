@@ -16,6 +16,12 @@ Every station has a **See data flow** link. Select an input to trace the logic, 
 
 Fifteen stations accept original expressions in a [limited practice language](https://vzhenylenko.github.io/play-frontier-train/#/guide/game). Stations 11, 12, 15, 17 and 18 use listed repairs for ownership, borrowing, proof and loop exercises. Practice stars stay separate from verified Rattle clearance.
 
-The browser cannot compile arbitrary Rattle programs. Dallas offers a reviewed executable for one condition while additional builds are pending. Drafts and stars stay in your browser.
+Dallas has four reviewed Rattle builds. The compiler rejects `n < 256` for overflow. The other three have runnable programs. Try `n < 254` to see why a safe condition can still block the wrong train. Both `n < 255` and `n <= 254` pass **Test all 256**. Answer the follow-up question to clear the station.
+
+The browser runs those prebuilt programs and cannot compile arbitrary Rattle code. Drafts, practice stars and clearance stay in your browser.
+
+## Check the release
+
+The compiler ran under QEMU. To compare each accepted program with the recorded output and the expected result for every byte, run `python3 -I checks/dallas.py` on native x86-64 Linux. The check only runs the three reviewed binaries with pinned SHA-256 hashes.
 
 To play offline, download [the standalone game](docs/index.html) and open it in Chrome. [Third-party notices](docs/notices.txt)
