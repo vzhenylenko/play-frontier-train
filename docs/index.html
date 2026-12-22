@@ -559,6 +559,7 @@ html:has(#atlas[open]){overflow:hidden}
 .yard .risk-head,.yard .reference-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
 .yard .risk-head{justify-content:space-between}
 .yard .risk-head .mini{margin:0}
+.yard #flow-guide,.yard #guide{scroll-margin-block:8px}
 .yard #flow-guide{padding:5px 8px;min-height:32px;color:var(--accent);font-size:13px}
 .yard #lesson-help{color:var(--accent)}
 @media(pointer:coarse){.yard #flow-guide{min-height:44px}}
@@ -806,6 +807,157 @@ html:has(#atlas[open]){overflow:hidden}
 @media (pointer:coarse) {
   #travel-guide button,#travel-guide summary,#travel-guide select { min-height:44px }
 }
+
+/* A torn telegraph order beside the controls for this stop. */
+.yard #story{--green:#81e3ba;margin-top:17px}
+.yard .case-strip,.yard .story-foot,.yard .case-tools,.yard .case-name,.yard .buttons,.yard .story-travel,.yard .book-row,.yard .file-tag{display:flex;align-items:center;gap:9px}
+.yard .case-strip,.yard .story-foot,.yard .file-tag{justify-content:space-between}
+.yard .case-strip{margin-bottom:10px}
+.yard .case-name{font:34px/.9 var(--face);color:var(--accent);gap:16px}
+.yard .act-label,.yard .sender,.yard .file-tag{font:700 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.yard .act-label{color:var(--dim);border-left:1px solid var(--edge);padding:3px 0 3px 17px}
+.yard #story button,.yard #casebook button{white-space:normal;min-height:39px}
+.yard #story .mode{background:none;box-shadow:none;border:none;color:var(--dim);font-size:13px;font-weight:400;padding-inline:5px}
+.yard #story .note-open{color:var(--accent);border-color:#746145;background:#302e32}
+.yard .spread{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);background:var(--panel);border:1px solid #455870;box-shadow:0 3px 0 var(--ink),0 0 0 2px var(--ink);border-radius:3px}
+.yard .telegram{position:relative;display:flex;align-items:center;gap:clamp(12px,1.6cqw,24px);background:linear-gradient(#fff1ca,#ffe4ae);color:#171f34;margin:-1px 0 -1px -1px;padding:22px clamp(16px,2cqw,28px);min-height:166px}
+.yard .telegram:before{content:'';position:absolute;inset:7px 11px 7px 7px;pointer-events:none;border-block:1px solid #cc9756}
+.yard .telegram:after{content:'';position:absolute;right:0;top:0;bottom:0;width:6px;background:radial-gradient(circle at right,var(--panel) 4px,transparent 4.5px) right top/6px 15px repeat-y}
+.yard .portrait{width:clamp(88px,8.35cqw,128px);flex:none;align-self:center}
+.yard .portrait svg{display:block;width:100%;filter:drop-shadow(0 3px 0 #c488575c)}
+.yard .sender{color:#843d2a;margin-bottom:7px}
+.yard .voice{font:600 clamp(17px,1.55cqw,23px)/1.26 Georgia,serif;text-wrap:pretty}
+.yard .action{padding:19px clamp(17px,2.1cqw,32px);display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.yard .instruction,.yard .clue{font-size:clamp(16px,1.32cqw,18px);line-height:1.4}
+.yard .puzzle{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.yard .puzzle:empty,.yard .response:empty{display:none}
+.yard .readout,.yard .mail-car,.yard .lamp,.yard .now,.yard .cargo-ledger{font:600 14px/1.3 var(--mono)}
+.yard .readout,.yard .lamp,.yard .mail-car{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;min-width:33px;background:#131f31;border:1px solid var(--edge);color:#e4e8de;border-radius:3px}
+.yard .mail-car{background:#bb4938;color:#fff6da;box-shadow:inset 0 -2px #781f20;border-color:#f48c56}
+.yard .lamp{background:var(--ink);color:var(--accent)}
+.yard .sleeper{height:12px;flex:1;background:linear-gradient(transparent 1px,#76879a 1px 3px,transparent 3px 9px,#76879a 9px 11px,transparent 11px),repeating-linear-gradient(90deg,transparent 0 4px,#51627a 4px 9px,transparent 9px 15px)}
+.yard .buttons,.yard .story-travel,.yard .book-row{flex-wrap:wrap}
+.yard .buttons button{background:#314765;border:1px solid #647d9c;color:#f4f5e6;font-weight:700;font-size:15px;padding:8px 18px}
+.yard .buttons button:hover{border-color:var(--accent)}
+.yard .response,.yard .action .score,.yard .action .verdict-theory{font-size:15px;color:var(--green)}
+.yard .response.miss{color:#ffae93}
+.yard .file-tag{color:var(--green)}
+.yard .cargo-ledger,.yard .now{color:var(--accent)}
+.yard .cargo-ledger{white-space:pre-wrap}
+.yard .file-tag .replay{font-size:13px;color:var(--dim);padding:5px 9px}
+.yard .story-foot{gap:16px;padding:13px 0;border-bottom:1px solid var(--edge)}
+.yard .assignment{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--dim);line-height:1.3}
+.yard .assignment b{font:400 25px/.95 var(--face);color:var(--text)}
+.yard .story-travel{flex:none;justify-content:flex-end}
+.yard .story-travel .to-code{background:var(--accent);color:#201b1b;border-color:#ffde8e;box-shadow:inset 0 -2px #d3984c,0 2px var(--ink)}
+.yard .story-receipt{border-left:3px solid var(--accent);margin-top:12px;padding:2px 13px;color:var(--text)}
+.yard .story-receipt b{color:var(--accent)}
+.yard .story-receipt button{margin-top:6px}
+.yard .wagon{background:linear-gradient(transparent 68%,#bd4e38 68% 88%,#461f29 88%);display:inline-flex;align-items:end;justify-content:center;gap:2px;min-height:31px;width:54px;padding-bottom:9px;border-bottom:2px solid #b89973}
+.yard .crate{background:#dc9c55;border:2px solid #ffd790;width:13px;height:13px}
+.yard .selected,.yard .punch-cell.selected{background:#53432d;color:var(--accent);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.yard .strips{width:100%;display:grid;gap:7px}
+.yard .punch{display:grid;grid-template-columns:85px repeat(6,minmax(0,1fr));align-items:center;gap:5px}
+.yard .punch-cell{display:grid;text-align:center;gap:2px;padding:5px 0;border:1px solid var(--edge);background:var(--ink);font:15px/1 var(--mono)}
+.yard .punch-cell b{font-size:17px}
+.yard .punch-cell.swapped{color:var(--accent);border-color:#b08a56}
+.yard .punch-cell.beat-now{background:var(--accent);color:var(--ink)}
+.yard .strip-title{color:var(--dim);font:600 13px var(--mono)}
+.yard .action .score{color:var(--dim)}
+.yard #casebook{width:min(680px,94vw);max-height:88dvh;border:2px solid #516787;box-shadow:0 6px var(--ink);background:var(--panel);color:var(--text);padding:0;margin:auto;scroll-padding-top:85px}
+.yard #casebook::backdrop{background:#090f1fdc}
+.yard #casebook h2{color:var(--accent)}
+.yard #casebook h3{font:30px/1 var(--face);margin:20px 0 9px}
+.yard #casebook .book-act{color:var(--accent);margin-top:26px}
+.yard #casebook .book-body{padding:18px 24px 26px}
+.yard #casebook .explain,.yard #casebook .book-clue{font-size:14px;color:var(--dim);margin-top:8px}
+.yard #casebook .book-clue{margin:8px 0 15px 12px;padding-inline:12px;border-left:2px solid #62728b}
+.yard #casebook .book-row [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.yard #casebook .book-stop{display:grid;grid-template-columns:1fr 1.1fr auto;gap:10px;width:100%;text-align:left;justify-content:space-between;padding:10px;margin:6px 0}
+.yard .book-stop span{font-weight:400}
+.yard .book-stop span:last-child{color:var(--green);font-size:12px}
+.yard #casebook .book-stop.through{background:#152338;color:var(--dim)}
+.yard #casebook .book-stop[aria-current]{border-color:var(--accent)}
+.yard #story :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.yard #story .clue:focus{outline:none}
+.yard .desk{scroll-margin-top:14px}
+@container (max-width:1040px){
+ .yard .telegram{gap:12px}
+ .yard .portrait{width:70px}
+ .yard .voice{font-size:16px}
+ .yard .case-name{font-size:29px;gap:12px}
+ .yard .act-label{letter-spacing:.04em;padding-left:12px}
+ .yard .story-travel{max-width:47%}
+}
+@container (max-width:780px){
+ .yard .case-name{align-items:flex-start;flex-direction:column;gap:4px}
+ .yard .act-label{border:none;padding:0;font-size:11px}
+ .yard .spread{grid-template-columns:1fr}
+ .yard .telegram{min-height:115px;justify-content:center;padding:18px}
+ .yard .telegram:after{display:none}
+ .yard .telegram:before{right:7px}
+ .yard .portrait{position:absolute;width:78px;top:50%;transform:translateY(-50%);left:13px}
+ .yard .wire-copy{padding-left:86px}
+ .yard .action{padding:15px 17px;gap:10px}
+ .yard .story-foot{align-items:flex-start;flex-direction:column;gap:12px}
+ .yard .story-travel{max-width:100%;justify-content:flex-start}
+ .yard .buttons button{padding-inline:12px}
+ .yard #story .buttons button{min-height:44px}
+}
+@container (max-width:540px){
+ .yard #story{margin-top:15px}
+ .yard #story .mode{display:none}
+ .yard .case-name{font-size:28px}
+ .yard .act-label{font-size:10px}
+ .yard .case-strip{gap:5px}
+ .yard #story .note-open{font-size:13px;padding:6px 9px;white-space:nowrap}
+ .yard .voice{font-size:16px;line-height:1.28}
+ .yard .sender{font-size:11px}
+ .yard .portrait{width:68px}
+ .yard .wire-copy{padding-left:72px}
+ .yard .telegram{padding-right:14px}
+ .yard .case-tools{flex:none}
+ .yard .buttons,.yard .story-travel{gap:7px}
+ .yard .story-travel button,.yard .buttons button{font-size:14px;padding-inline:10px}
+ .yard .puzzle{gap:5px}
+ .yard .readout{font-size:13px;min-width:28px;padding:5px 7px}
+ .yard .wagon{width:48px}
+ .yard #casebook .book-body{padding:12px 14px 20px}
+ .yard #casebook .book-stop{grid-template-columns:1fr auto}
+ .yard #casebook .book-stop span:nth-child(2){grid-row:2;grid-column:1/-1}
+ .yard #casebook .book-row button{padding:8px;font-size:13px}
+ .yard h1{font-size:clamp(34px,10cqw,44px)}
+}
+.yard .rehearsal{margin:10px 18px 2px;padding:12px 14px;border:1px solid var(--edge);background:#172639}
+.yard .rehearse-title{display:flex;align-items:center;justify-content:space-between;color:var(--accent);gap:8px;flex-wrap:wrap;font-size:14px}
+.yard .rehearsal .strips:not(:empty){margin:10px 0}
+.yard .rehearsal .strips{container-type:inline-size}
+.yard .rehearsal .caption{margin-top:7px}
+.yard .punch-cell small{font-size:12px}
+.yard .punch-cell .request-num{color:var(--dim);font-size:11px;margin-top:2px;margin-bottom:2px}
+.yard .beat-now .request-num{color:var(--ink)}
+.yard #story .replay{flex:none;white-space:nowrap}
+.yard #story .telegram .voice{overflow-wrap:anywhere}
+.yard .workspace{scroll-margin-top:12px}
+.yard .note-open:focus-visible,.yard .buttons .control:focus-visible{outline-offset:2px}
+@container (max-width:560px){
+ .yard .rehearsal{margin:9px 8px;padding:10px}
+ .yard .punch{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .yard .punch .strip-title{grid-column:1/-1}
+ .yard .punch-cell small{font-size:11px}
+ .yard .punch-cell .request-num{font-size:11px}
+}
+
+/* Keep the silhouettes clear of the title, including short phone viewports. */
+@container (min-width:626px){
+ .yard .scene:after{background:linear-gradient(90deg,#0c1428ed 0%,#101a2bd4 19%,#14213e9e 39%,#14213e6b 47%,transparent 58%)}
+ .yard .scene h1{text-shadow:0 4px var(--ink),-2px 0 #101928,2px 0 #101928,0 -1px #101928}
+}
+@container (max-width:625px){
+ .yard .scene{height:clamp(171px,calc(126px + 12cqw),182px)}
+ .yard .scene:after{background:linear-gradient(180deg,#232e49 calc(100% - 109px),transparent calc(100% - 96px))}
+ .yard .scene canvas{right:-29px}
+}
 </style>
 </head>
 <body>
@@ -828,12 +980,13 @@ html:has(#atlas[open]){overflow:hidden}
    <button class="mapOpen" id="guide" aria-label="Travel guide" disabled><span>Travel guide</span></button>
   </header>
   <div class="scene">
-    <canvas width="600" height="88" aria-hidden="true"></canvas>
+    <canvas width="600" height="88" role="img"></canvas>
     <div class="sign">
      <div class="eyebrow">The Frontier Train</div>
      <h1 tabindex="-1"></h1>
     </div>
   </div>
+  <section id="story" aria-label="First in Line" hidden></section>
   <p id="loading" role="status">Checking lesson files…</p>
   <div class="desk" hidden>
     <section class="brief">
@@ -911,6 +1064,7 @@ html:has(#atlas[open]){overflow:hidden}
    <div class="dialogBody"></div>
   </dialog>
  </main>
+ <dialog id="casebook" aria-labelledby="book-title"></dialog>
  <dialog id="atlas" aria-labelledby="atlas-heading">
    <div class="atlas-heading">
     <h2 id="atlas-heading">The Frontier Train</h2>
@@ -1336,9 +1490,483 @@ async function readEmbedded(input) {
   return new Response(bytes,{headers:{'Content-Length':String(bytes.length)}});
 }
 const workerURL=URL.createObjectURL(new Blob(['const embedded = ',JSON.stringify(embedded),';',"'use strict';\n\nasync function readEmbedded(input) {\n  const url = new URL(input);\n  const prefix = 'https://offline.invalid/rail/';\n  const name = url.href.slice(prefix.length);\n  if (!url.href.startsWith(prefix) || !Object.hasOwn(embedded,name))\n    return new Response(null,{status:404});\n  const bytes = Uint8Array.from(atob(embedded[name]), c => c.charCodeAt(0));\n  return new Response(bytes,{headers:{'Content-Length':String(bytes.length)}});\n}\n// A trusted batch is the unit of execution. This worker does not accept editor\n// text, object URLs, learner uploads, or a remote compilation endpoint.\nconst {executeELF,executeRust} = (()=>{\n// The only guest protocol supported here is the exhaustive byte driver of\n// lesson 06. No imports are supplied to the Rust reference. See vendor/NOTICE.\nconst MiB = 1024 ** 2;\nconst guestMiB = 384;\nconst instructionLimit = 50_000_000;\n\nfunction executeRust(bytes) {\n  const module = new WebAssembly.Module(bytes);\n  if (WebAssembly.Module.imports(module).length) throw Error('Rust reference must be self-contained.');\n  const {memory, run_next} = new WebAssembly.Instance(module).exports;\n  if (typeof run_next !== 'function') throw Error('Missing run_next adapter.');\n  const values = [];\n  for (let n = 0; n < 256; n++) {\n    const v = run_next(n);\n    if (memory && memory.buffer.byteLength > 16 * MiB) throw Error('Rust memory limit exceeded.');\n    if (!Number.isInteger(v) || v < -1 || v > 255) throw Error('Invalid Rust result.');\n    values.push(v);\n  }\n  return values;\n}\n\nfunction parseBatch(stdout) {\n  // Require the trailing newline, 256 canonical integers and no extra text.\n  const rows = stdout.split('\\n');\n  if (rows.pop() !== '' || rows.length !== 256) throw Error('Expected 256 terminated rows.');\n  return rows.map((line, n) => {\n    if (!/^(?:-1|0|[1-9][0-9]{0,2})$/.test(line) || +line > 255) {\n      throw Error('Bad driver result for input ' + n + '.');\n    }\n    return +line;\n  });\n}\n\nfunction executeELF(elf, emulator) {\n  // This is a static x86-64 guest. The user's program bytes are never translated\n  // into JavaScript. All host interactions are confined to these five imports.\n  if (elf.length < 64 || ![127,69,76,70,2,1].every((b,i) => elf[i] === b) ||\n      elf[18] !== 62 || elf[19] !== 0) throw Error('Expected a Linux x86-64 ELF executable.');\n  let stdout = '', stderr = '', totalBytes = 0;\n  const decoder = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});\n  const {exports:vm} = new WebAssembly.Instance(new WebAssembly.Module(emulator), {\n    env: {\n      js_write(fd, ptr, length) {\n        if (length < 0 || (totalBytes += length) > 4096) throw Error('Driver output limit exceeded.');\n        const text = decoder.decode(new Uint8Array(vm.memory.buffer, ptr, length));\n        if (fd === 1) stdout += text;\n        else if (fd === 2) stderr += text;\n        else throw Error('Unexpected file descriptor.');\n      },\n      js_now: () => performance.now(),\n      js_wall: () => Date.now(),\n      js_random(ptr, length) {\n        crypto.getRandomValues(new Uint8Array(vm.memory.buffer, ptr, length));\n      },\n      js_jit() { throw Error('Guest JIT disabled.'); }\n    }\n  });\n  const put = bytes => {\n    const ptr = vm.eib_alloc(bytes.length);\n    new Uint8Array(vm.memory.buffer, ptr, bytes.length).set(bytes);\n    return ptr;\n  };\n  const message = () => decoder.decode(new Uint8Array(vm.memory.buffer, vm.eib_msg_ptr(),\n                                                         Math.min(280, vm.eib_msg_len())));\n  const argv = new TextEncoder().encode('lesson\\0\\0\\0');\n  // Flags 2 and 4 forward stdout and stderr. Flag 8 turns off dynamic JIT.\n  if (vm.eib_boot(put(elf), elf.length, put(argv), argv.length, guestMiB, 80, 24, 2|4|8)) {\n    throw Error('ELF boot failed. ' + message());\n  }\n  vm.eib_eof();\n  const slice = 250_000;\n  for (let remaining = instructionLimit; remaining > 0; remaining -= slice) {\n    const state = vm.eib_run(slice);\n    if (vm.memory.buffer.byteLength > 512 * MiB) throw Error('Emulator memory limit exceeded.');\n    if (state === 0) continue;\n    if (state === 1) throw Error('A batch driver cannot wait for input.');\n    if (state !== 2) throw Error('Guest failed. ' + message());\n    if (vm.eib_exit_code() !== 0 || stderr) {\n      throw Error('Driver exit ' + vm.eib_exit_code() + '. ' + stderr.slice(0, 240));\n    }\n    if (vm.eib_ignored_len()) throw Error('Unsupported guest operation.');\n    return parseBatch(stdout);\n  }\n  throw new DOMException('Driver instruction budget exhausted.', 'TimeoutError');\n}\n\nreturn {executeELF,executeRust};})();\n\n\nconst emulatorUrl = new URL('./vendor/emu.wasm', \"https://offline.invalid/rail/runtime/worker.mjs\");\nconst emulatorHash = 'cc52c9ccbfdf47b8c335e43b8dbbb06b95923fdb5e10a946fd161285e2c44785';\nconst root = new URL('../', \"https://offline.invalid/rail/runtime/worker.mjs\");\nconst MiB = 1024 ** 2;\n\nasync function load(url, expected, max) {\n  if (!['http:', 'https:'].includes(url.protocol) || url.origin !== root.origin ||\n      !url.pathname.startsWith(root.pathname) || url.username || url.password ||\n      url.search || url.hash || /%2e|%2f|%5c/i.test(url.pathname)) {\n    throw Error('Only packaged assets in the current project may run.');\n  }\n  if (!crypto.subtle) throw Error('Asset checks require HTTPS or localhost.');\n  const response = await readEmbedded(url, {cache:'no-store', credentials:'omit', redirect:'error', mode:'same-origin'});\n  if (!response.ok || !response.body) throw Error('Executable asset unavailable.');\n  if (Number(response.headers.get('content-length')) > max) throw Error('Oversized asset.');\n  const reader = response.body.getReader();\n  const chunks = [];\n  let size = 0;\n  for (;;) {\n    const {done, value} = await reader.read();\n    if (done) break;\n    size += value.byteLength;\n    if (size > max) {\n      await reader.cancel();\n      throw Error('Oversized asset.');\n    }\n    chunks.push(value);\n  }\n  const bytes = new Uint8Array(await new Blob(chunks).arrayBuffer());\n  const hash = await crypto.subtle.digest('SHA-256', bytes);\n  const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');\n  if (hex !== expected) throw Error('Artifact identity mismatch. Reload the approved build.');\n  return bytes;\n}\n\nself.onmessage = async ({data:id}) => {\n  self.onmessage = null;\n  let status = 'unavailable';\n  try {\n    const rust = id.language === 'rust';\n    const bytes = await load(new URL(id.artifactUrl), id.artifactSha256, rust ? MiB : 8 * MiB);\n    const emu = rust ? null : await load(emulatorUrl, emulatorHash, MiB);\n    status = 'trap';\n    const values = rust ? executeRust(bytes) : executeELF(bytes, emu);\n    self.postMessage({...id, status:'ok', values});\n  } catch (error) {\n    self.postMessage({...id, status:error.name === 'TimeoutError' ? 'timeout' : status,\n                      message:String(error.message || error).slice(0, 300)});\n  }\n};\n"],{type:'text/javascript'}));
+const {episode} = (()=>{
+// Keys are the permanent station IDs, independent of lesson version hashes.
+const stories={
+  "01": {
+    "title": "The telegram",
+    "who": "nell",
+    "quote": "“Last Saturday I was first in line. My cornet made the Night Express. I didn’t.”",
+    "prompt": "Nell wired from San Francisco. You’re the inspector on the next train west. Set the signal for a track with one mail car still on it.",
+    "clue": "Ada wires back from the ticket office. “Four boarded. Two diverted. Every seat accounted for.” You have until Saturday’s show to find out where Nell’s place went.",
+    "task": "Set a signal that works for every possible car count."
+  },
+  "02": {
+    "title": "The dead heat",
+    "who": "bo",
+    "quote": "“Photo finish by the river. Fifty apiece. The speed board says we’re both parked.”",
+    "prompt": "The two engines tied. Send the higher speed to the announcer, even if it’s a draw.",
+    "clue": "The announcer names both engines. A shared reading can belong to two trains. Keep that in mind when you see two stubs with the same number.",
+    "task": "Fix the branch for both orders and a tie."
+  },
+  "03": {
+    "title": "Nine from nowhere",
+    "who": "ada",
+    "quote": "“My clerk swears the race report is fine. Nine is at least three, and it’s certainly at least eight.”",
+    "prompt": "In the second heat the engines clocked 3 and 8. Pull the slip that passes both lower bounds but invents a speed.",
+    "clue": "Ada reopens Nell’s complaint. “Our report promises four seats were filled. I can’t find a line that says who sat in them.”",
+    "task": "Finish the promise so a made-up maximum fails."
+  },
+  "04": {
+    "title": "Door number six",
+    "who": "bo",
+    "quote": "“Last mail coach before the Texas line. The lost property bag is behind door six. Mind the paint.”",
+    "prompt": "Six doors are labeled 1 to 6. Choose the controller code for the last one.",
+    "clue": "Inside the bag you find a ticket stub stamped 0. Across the back, in pencil, someone has written “Ask the relief crew.”",
+    "task": "Give the controller a contract for all six doors."
+  },
+  "05": {
+    "title": "A ticket worth zero",
+    "who": "ada",
+    "quote": "“Half the night crew thinks zero means a blank ticket. In Marshall it buys the front seat.”",
+    "prompt": "Sort the local tickets. Codes 0 through 5 go to the punch. Send the rest to the desk before anyone punches them.",
+    "clue": "The stub is real, but Marshall uses local codes. Nell’s ticket came from a different office. Pin a theory in your casebook before the train pulls out.",
+    "task": "Guard the handoff to the punch clerk."
+  },
+  "06": {
+    "title": "Room for one",
+    "who": "bo",
+    "quote": "“That car by the water tower holds the Express ticket press. Hitch it to the fullest train with room for one more.”",
+    "prompt": "Couple the press car to the longest train that can still take one. The counter stops at 255.",
+    "clue": "At 254, the crew waves you through. Someone had set the cutoff one car too low. A rule can avoid every overflow and still leave somebody behind.",
+    "task": "Keep every safe departure open. Try Set signals, or use the recorded Dallas builds."
+  },
+  "07": {
+    "title": "The runaway hook",
+    "who": "bo",
+    "quote": "“Last week that hook came back towing a cow. Let’s see if it can stop at zero.”",
+    "prompt": "The crew left the press car alone on a siding. Uncouple it, then handle a second tug on the empty track.",
+    "clue": "One car comes free. The second tug takes nothing. Under the chassis is a torn label for two paper reels shipped through Wichita Falls.",
+    "task": "Protect the subtraction on empty sidings."
+  },
+  "08": {
+    "title": "The odd crates",
+    "who": "kit",
+    "quote": "“Four wagons. Fourteen crates. One little bridge over the Wichita. Balance my load, will you?”",
+    "prompt": "Load one layer across all four wagons at a time. When you can’t make another full layer, seal the load.",
+    "clue": "Three crates per wagon. The two left on the dock held the paper rolls. Kit, the drummer, collected them and left you a sketch of a platform board.",
+    "task": "Make zero cargo legal while ruling out zero wagons."
+  },
+  "09": {
+    "title": "Chalk on the board",
+    "who": "kit",
+    "quote": "“I made a rubbing of the old board. Follow the first slot, and hang on to the paper.”",
+    "prompt": "The board starts at slot 0. Find the slot that sends you to platform 8.",
+    "clue": "Keep the rubbing, 8 · 5 · 3 · 1. Kit hands you one roll. “I took the other to the records office. Nell had me carry her cornet. I thought she was right behind me.”",
+    "task": "Protect the lookup without banning the last slot."
+  },
+  "10": {
+    "title": "The long reel",
+    "who": "bo",
+    "quote": "“The pass reader only goes up to 255. The boss says to trim a digit off anything bigger.”",
+    "prompt": "Route each reel by its length. Keep the exact reading on the small display whenever it fits. Divert the rest.",
+    "clue": "The wide reader saves the very last line of Kit’s roll. It says “Receipt 0.” Ride or refund?",
+    "task": "Check the wider number before the cast."
+  },
+  "11": {
+    "title": "The silent till",
+    "who": "ada",
+    "quote": "“Kit’s paper roll ends with a zero. Did the passenger ride or cancel? My till would print zero either way.”",
+    "prompt": "Reenact a cancellation of ticket 0. Hand the original ticket to the right clerk exactly once.",
+    "clue": "The refund clerk takes it. A ride on ticket 0 also prints 0. That receipt alone can’t tell you what happened to Nell. You need the order of events.",
+    "task": "Make every path spend or refund its ticket exactly once."
+  },
+  "12": {
+    "title": "Two witnesses",
+    "who": "kit",
+    "quote": "“I read nine. The mountain crew read zero. Then we noticed the cleaner standing there with the cloth.”",
+    "prompt": "Let each inspector copy the original counter. Wipe the slate only after both have finished reading.",
+    "clue": "Both read nine. They use the same routine to copy the Express list. Both copies put car 1 first and last. “That last one was me,” Kit says.",
+    "task": "Finish both shared reads before the exclusive reset."
+  },
+  "13": {
+    "title": "The double bill",
+    "who": "bo",
+    "quote": "“One repair per visit. Someone’s billing me for doing two at once. Wish I knew how.”",
+    "prompt": "Pick the entry that records exactly one repair and respects a limit of twelve.",
+    "clue": "The mechanic fixes one tooth on the press. It can print the changes between punches again. Ada asks for a copy of each change, in order.",
+    "task": "Relate the count after a repair to the count before it."
+  },
+  "14": {
+    "title": "The twelfth chair",
+    "who": "nell",
+    "quote": "“Greetings from the bay! We tried boarding our rehearsal coach. Eleven players and the bass player’s hat on the last chair.”",
+    "prompt": "Replay Nell’s rehearsal. With eleven aboard, decide what to do with Nell and then a late arrival. This coach holds twelve.",
+    "clue": "Twelve is legal. The next rider waits. Nell remembers Saturday. “They took all our names first. Then they called the list. I was first at the window, and they never called me.”",
+    "task": "Keep the capacity guarantee before and after boarding."
+  },
+  "15": {
+    "title": "The fork at dusk",
+    "who": "ada",
+    "quote": "“Two tracks split by the sandstone arch. I’ve seen the switch work. I want the paperwork for both.”",
+    "prompt": "Stamp both proof branches. Send the larger load through the switch. The left track is for x < y, the right for everything else.",
+    "clue": "The tie travels right, still carrying five. Ada stamps the switch diagram. “Five against five. I’d have forgotten the tie.”",
+    "task": "Complete both arms of the AnTT proof."
+  },
+  "16": {
+    "title": "Salt by the half",
+    "who": "bo",
+    "quote": "“We get half the salt in each wagon, rounded down. What if the wagons carry one crate apiece?”",
+    "prompt": "Halve each wagon separately, round down, then combine. Start with tiny loads and finish with the two biggest.",
+    "clue": "The small loads yield zero. The largest pair yields 254. Bo unrolls the Express office’s order for replacement slates. Four lines, one per car. Where would a fifth name go?",
+    "task": "State the bound on the sum of the two halves."
+  },
+  "17": {
+    "title": "Lantern count",
+    "who": "kit",
+    "quote": "“No lights in this desert but our windows. I’ll keep the beat. Don’t count a window until we get to it.”",
+    "prompt": "Walk past the three cars. A lit car is occupied. Record the running count after each step.",
+    "clue": "You counted 1, 1, 2 on train 101. Kit counted 0, 0, 1, 2 on train 0011. Both have two occupied cars. The last count hides the whole walk.",
+    "task": "Make the loop count exactly the occupied cars seen so far."
+  },
+  "18": {
+    "title": "One more step",
+    "who": "bo",
+    "quote": "“It’s snowing in the pass. Our watchman has checked the same car six times. He says he’s waiting for it to empty.”",
+    "prompt": "Find the first vacancy. Start at index 0. A full train must send you to the end, even in the dark.",
+    "clue": "At the end of the full train the watchman finds a claim check for the second roll. “Public ticket 1 · Sacramento.”",
+    "task": "Make each repeat leave fewer cars to inspect."
+  },
+  "19": {
+    "title": "Platform eight",
+    "who": "kit",
+    "quote": "“That chalk rubbing from Amarillo fits this board exactly. One difference from Marshall, though. Public tickets start at one.”",
+    "prompt": "Send ticket 0 to the desk. Then route ticket 1 through the right slot to its track. Tickets 1 through 4 are valid.",
+    "clue": "The second roll is waiting at track 8. Six requests came in, in this order, for cars 1 · 0 · 3 · 4 · 2 · 1. Nell came first. Kit came last.",
+    "task": "Make the slot helper promise the exact index the reader needs."
+  },
+  "20": {
+    "title": "The midnight show",
+    "who": "nell",
+    "quote": "“I was first, car one. Kit was last, same car. He rode. I didn’t. Will you play that night back for me?”",
+    "prompt": "Rebuild Saturday’s boarding strip. Four seats total. Accept cars 1–4 in order while seats remain. Different people can ask for the same car.",
+    "clue": "The clerk copied all six requests before calling anyone. On the line for car 1, Kit’s name rubbed out Nell’s. You give each arrival a line of their own. Tonight the band plays on the platform. Kit lifts his sticks. Nell comes in on the first beat.",
+    "task": "Give every arriving request a fair decision, including repeats."
+  }
+};
+
+function episode(id){
+  return stories[id];
+}
+
+return {episode};})();
+const {playBand,stopBand} = (()=>{
+// Six requests, six quarter notes at 120 bpm. Only Nell follows the punch strip.
+const firstInLineBand = (() => {
+  let context, current;
+  const takes = new Map();
+
+  function render(log) {
+    const rate = 32000;
+    const beat = rate / 2;
+    const tape = context.createBuffer(1, 6 * beat, rate);
+    const samples = tape.getChannelData(0);
+    const bass = [116.54, 146.83, 98, 87.31, 146.83, 116.54];
+    const horn = [349.23, 440, 587.33, 523.25, 466.16, 392];
+    const length = [.32, .20, .26, .19, .43, .34];
+    const turn = 2 * Math.PI;
+    // Restart the same brush noise for both takes.
+    let seed = 73, previous = 0;
+    for (let i = 0; i < 6; i++) {
+      let phase = 0;
+      for (let j = 0; j < beat; j++) {
+        const t = j / rate;
+        const edge = Math.min(1, (.5 - t) / .03);
+        const pluck = turn * bass[i] * (t + .0007 * (1 - Math.exp(-55 * t)));
+        let sound = .18 * Math.min(1, t / .009) * Math.exp(-6.8 * t)
+          * (Math.sin(pluck) + .4 * Math.sin(2 * pluck) + .16 * Math.sin(3 * pluck));
+
+        // Kit sweeps the snare, with a light skip on the swung offbeat.
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const noise = seed / 2147483648 - 1;
+        const sweep = (i % 2 ? .052 : .029) * Math.exp(-13 * t);
+        const skip = t > 1 / 3 ? .023 * Math.exp(-40 * (t - 1 / 3)) : 0;
+        sound += (noise - previous * .68) * (sweep + skip);
+        previous = noise;
+
+        // A short scoop, bright attack and soft vibrato on the held brass notes.
+        if (log[i] === 'B' && t < length[i]) {
+          const bend = 1 - .028 * Math.exp(-58 * t) + .003 * Math.sin(turn * 5.4 * t);
+          phase += turn * horn[i] * bend / rate;
+          const breath = Math.min(1, t / .023, (length[i] - t) / .074);
+          const brass = .39 * Math.sin(2 * phase) + .23 * Math.sin(3 * phase)
+            + .12 * Math.sin(4 * phase) + .06 * Math.sin(5 * phase);
+          sound += .23 * breath * (Math.sin(phase) + (.76 + .46 * Math.exp(-16 * t)) * brass);
+        }
+        samples[i * beat + j] = sound * edge;
+      }
+    }
+    return tape;
+  }
+
+  function stop() {
+    const take = current;
+    current = null;
+    if (!take) return;
+    try {
+      const now = context.currentTime;
+      take.gain.gain.setTargetAtTime(0, now, .004);
+      take.source.stop(now + .02);
+    } catch {
+      try { take.source.disconnect(); } catch {}
+    }
+  }
+
+  function play(log) {
+    if (!/^[BD]{6}$/.test(log)) return false;
+    try {
+      stop();
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return false;
+      if (!context || context.state === 'closed') context = new Audio();
+      if (context.state !== 'running') context.resume()?.catch(() => {});
+      if (!takes.has(log)) {
+        if (takes.size >= 4) takes.delete(takes.keys().next().value);
+        takes.set(log, render(log));
+      }
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      source.buffer = takes.get(log);
+      source.connect(gain);
+      gain.connect(context.destination);
+      source.onended = () => {
+        if (current?.source === source) current = null;
+        source.disconnect();
+        gain.disconnect();
+      };
+      current = {source, gain};
+      source.start(context.currentTime + .035);
+      return true;
+    } catch {
+      stop();
+      return false;
+    }
+  }
+  return {play, stop};
+})();
+
+function playBand(log) { return firstInLineBand.play(log); }
+function stopBand() { firstInLineBand.stop(); }
+
+return {playBand,stopBand};})();
+const {portrait} = (()=>{
+// Four original 40-pixel stamps. Runs of ink share one SVG path per colour.
+function portrait(who) {
+  const ink = {
+    '#':'#141e34', X:'#31334e', x:'#584560', W:'#fff8d9', w:'#dfd7be',
+    Y:'#ffdf65', y:'#e99d35', o:'#9f5025', R:'#ff6741', r:'#d63334', b:'#891d3d',
+    T:'#73e1c4', t:'#229893', g:'#13606d', G:'#193a52',
+    B:'#a3d9ee', l:'#508cc3', d:'#305588', D:'#213865',
+    P:'#c881a8', p:'#924975', V:'#572d58', v:'#382543',
+  };
+  const plates = {
+    nell: [{
+      H:'#302139', h:'#5a3246', S:'#ffb275', s:'#cf754a', a:'#994334', A:'#652933',
+    }, [
+      '       ###',
+      '      #YY#   ########',
+      '      #YWY###RRRRrrrr###',
+      '      #yYY#RRRrrrrrrrrrr#',
+      '       #Yy#Rrrrrrrrrrrrbr#',
+      '      #ryY#rrrrrrrrrrrrbb#',
+      '     #rr#Y#rrrrrrrrrrrbbbb#',
+      '     #rrr#y#rrrrrrbbbbbvvv#',
+      '     #rrr###bbbbvvvXX###rrr#',
+      '     #rv#WYY#vvXX###rrrRRRRr#',
+      '     #v#WYYy#X###rrRRRrrrbbb#',
+      '    ##v#Yyyo##rrRRrrrbb#####',
+      '   #rrr###rrRRrrrbb##HHhH#',
+      '  #RrrrrRRrrrrbb##HhH##H##',
+      '  #rrrbbbbbb##hH##aaaaa#H#',
+      '  #bbbb####HhH##asssssss##',
+      '   ####HhH#HH#aaaaasssaa#',
+      '    #HHHH#HH#aas###ssS####',
+      '   #HhH#HHHH#asssssSsSsss#',
+      '   #HHH#asaHsaasW##SsW##s#',
+      '    #HH#sAa#saaas##ssS##s#',
+      '   #HhHH#sA#saasssssasSss#',
+      '   #HHHH#YY#aaaaasssaSSs#',
+      '    ##H#Y##Y#assssssaaa#',
+      '     #H#Y##y#aas#WWWWh#',
+      '      ###yy#AaasaArrrs#',
+      '        ###aAAaasssss#',
+      '          #aaAAAaaa##             ###',
+      '         ##sssaaA##             ##yY#',
+      '       ##bb#ssss#b##   #Y#Y#Y###yYYW#',
+      '     ##rrrbr#sss#rr### #y#y#yyYYWWYW#',
+      '    #RRrrrrrr#ss#r#YWWYYYYYYYYYYYYYW#',
+      '   #Rrrrrr#rrr#Y#b###yy#y#y#y###yyYY#',
+      '   #rrrrbr#bbr#y#b# #YW#Y#Y#Y#  ##yY#',
+      '  #rrrbbrrbb##b#rr##YWWYYYYYy#    ###',
+      '  #rrrbbrrrrrb#r#r#syy###o#o#',
+      '  #rrb#rrrrrrb#r#bsSsssyyyY#',
+      '  #bbb#bbbbbbb#b#b#assssaa#',
+      '  #bbb#brbbbbb#Y#bb#aaaaa#',
+      '  ########################',
+    ]],
+    kit: [{
+      H:'#71303a', h:'#ae4933', c:'#f67a36', S:'#ffe3a0', s:'#ffb16b', a:'#db7450', A:'#98413b',
+    }, [
+      '',
+      '            #######',
+      '          ##TTTTttt###',
+      '       ###Tttttttttttt##',
+      '     ##TTttttttttttttggg#',
+      '    #Ttttttttttttggggggg#',
+      '    #ttttttttggggg#YYY#gg#',
+      '    #ttttgggggGGG#YWWWY#G#',
+      '     #gggGGG##YYY#WYyYW#YY#',
+      '      #G#YYYyyooo#YYYYY#oo#',
+      '      ##yyooGGGggg#####gggg##',
+      '     #hh##GGGgggttttttttttttt#',
+      '    #hccch##ttgggggggggGGG###',
+      '    #chhhHhh######GGG#####',
+      '    #hHHhchh#hhhaaaaaass#',
+      '   #hhchhH##h##aassssssss#',
+      '   #hHHHh#hh#assHHHssSSHH#',
+      '    #hhhH##H#asssssssSSss#',
+      '    #H#asa#H#asSW##ssSW##s#',
+      '    #H#sAa#H#asss##ssSs##s#',
+      '     ##ass#Hasass##ssSs##s#',
+      '     #h#aa#assaasassaSSSs#',
+      '      #hh#asasaassssaaaa#',
+      '      #HH#aasssssssSSss#       ##',
+      '       ##AaaassssHHHHH#       #WY#  ##',
+      '        #aAAasssssaaa#        #Yy# #WY#',
+      '       ##aaaAAasssss#         #y#  #Yy#',
+      '      #gg#ssaaA#####         #Yy# #y#',
+      '      #tg##sssss#t#          #Yo##Yy#',
+      '    ##ttg#Yyyyyy#t##        #Yy# #Yo#',
+      '   #YTtttg######gttt##      #Yo##Yy#',
+      '  #YYYttttggggggtttttY#    #Yy##Yo#',
+      '  #yyygg##Yyyyyyyyy#YY#    #Yo#Yy#',
+      ' #Tttg#tg#y#ttttttY#yy#   #Yy#Yo#',
+      ' #tttg#tg#Yyyyyyyyy#gt#  #sSSsss#',
+      ' #ttgg#gg#y#ggggggY#gt###assssssa#',
+      ' #tggg#gg#Yyyyyyyyy#gt##YY#aaaaa#',
+      ' #gggg#gg#o#ggggggy#gg#yyYY#aaa#',
+      ' #gggg#gggggggggggggg#gggyyy###',
+      ' #############################',
+    ]],
+    ada: [{
+      H:'#7d7687', h:'#b7afae', c:'#e9e1c9', S:'#ffe1ac', s:'#efaa79', a:'#c0705b', A:'#8f4547',
+    }, [
+      '',
+      '               ########',
+      '            ###cchhhhhc##',
+      '          ##cccchhhhHhhcc#',
+      '         #cchhhhHHH#Hhhhc##',
+      '    ######hhhhhHHH#s#Hhhhch#',
+      '   #hchhH#hhhhhHH#ss#Hhhhhc#',
+      '  #hhchHH#hhhhhH#sSSs#Hhhhc#',
+      '  #hhhHH#hhhhhH#sSSSSs#Hhhhh#',
+      '  #hhHHH#hhhHH#assSSSss#Hhhh#',
+      '  #hHHH#hhhHH#aassSSSSss#HHh#',
+      '   #HHH#hhHH#aasssssssssaa#H#',
+      '    ###XhHH#aasXXXXssssXXX##',
+      '      #HHHH#assssssSSssssss#',
+      '      #HHH###################',
+      '       #H##TTWWWWW#s#TTWWWWW#',
+      '       #a#tWW##WWt###tWW##WWt#',
+      '       #s#tWW##Wtt#S#tWW##Wtt#',
+      '       #a##tttttt#sSs#tttttt#',
+      '        #a#######ssSSs######',
+      '        #W#aaaasssaaSassss#',
+      '        #y#aaasssssssssaas#',
+      '         ###aasassssssss#s#',
+      '          #AaasaAbaaaAbas#',
+      '          #aAaasssrrrssss#',
+      '          #aaAaassssssss#',
+      '         ##saaAAaaasss##',
+      '        #Ww#ssaaAA####',
+      '       #p#Ww#sssss#wW#',
+      '      #pp#WWw#sss#wWW##',
+      '    ##pPp#WWWW#s#wWWWWp##',
+      '   #pPppp#WWWWw#wWWWWW#pp#',
+      '  #pPppppp#WW#YYY#WWW#pppp#',
+      '  #ppp#Vppp##YWTtY###pppVp#',
+      ' #pppp#VVppp#YttgY#ppppV#pp#',
+      ' #pppp#pVVppp#yyy#ppppVp#pp#',
+      ' #pppV#ppVVpp#wwW#pppVpp#Vp#',
+      ' #pppV#VppVVpp#w#pppVppV#Vp#',
+      ' #VpVV#VVppVVp#W#ppVppVV#VV#',
+      ' ###########################',
+    ]],
+    bo: [{
+      H:'#603242', h:'#925046', c:'#dc8754', S:'#ffcb80', s:'#e79452', a:'#b25f47', A:'#7b3940',
+    }, [
+      '            ###########',
+      '        ####BBlddBBlldd###',
+      '      ##dBBllddBBlllddBBl##',
+      '     #ldBBllddBBlllddBBllld#',
+      '    #ldBBllddBBlllddBBllldd#',
+      '    #dBBllddBBlllddBBlllddB#',
+      '    #BBllddBBlllddBBlllddBB#',
+      '     #llddBB################',
+      '     #dd####DDDDDDD#YYY#DDD#',
+      '     ###DDDDDDDDDDD#YyY#DDD#',
+      '      #DDDD###llllll###llll###',
+      '      #H###BBllllllllllldddddd#',
+      '     #hHHH########dddddd#######',
+      '     #HhhH#aaaasss######ass#',
+      '    #hhHHH#a#####assss#####a#',
+      '    #HHHHH#hhhhHHsssSshhhhH#',
+      '     #Hasa#asssssassSSsssss#',
+      '     #aAsa#assW##sssSSsW##s#',
+      '     #asSa#asss##ssaSSss##s#',
+      '     #aasH#aasssssaSSSSsssa#',
+      '     #HaaH#aaaaaasssssSsaas#',
+      '     #HHhh#HHHHHHHHaaaaHHHH#',
+      '     #HhhHHhhhhhHHHhHHHhhhhH#',
+      '      #HhHHhHHHHHhhHhhHHHHHH#',
+      '      #HhHHHhaas#WWWWW#ss#HH#',
+      '       #HHHHHhaaa#####aa#HHH#',
+      '       #aHHHHHhhaaaaaahhHHH#',
+      '       #aaHHHHHHhhhhhhHHHH#',
+      '      #bb#aaHHHHHHHHHHHHH#',
+      '      #rrb#aaa###########',
+      '     #l#rrrbbbaaaaaabb#l#',
+      '   ##ll##brrrrbbbbbbr##ll##',
+      '  #BB#dd#W#bbbrrrrbb#W#dd#B##',
+      ' #Bll#dd#WWww#Rrrr#wWW#dd#llB#',
+      ' #lll#dd#WWw#rr#br#WWw#dd#lll#',
+      ' #llldyydddddddddddddddyydlll#',
+      '#llld#YY#ddddddddddddd#YY#dll#',
+      '#lldd####ddddddddddddd####ddl#',
+      '#llddDDDDddlllllllllddDDDDddd#',
+      '##############################',
+    ]],
+  };
+  const [tones, rows] = Object.hasOwn(plates, who) ? plates[who] : plates.nell;
+  const colors = { ...ink, ...tones };
+  const runs = new Map();
+  const offset = Math.floor((40 - Math.max(...rows.map(r => r.length))) / 2);
+  rows.forEach((row, y) => {
+    for (const match of row.matchAll(/([^ ])\1*/g)) {
+      const tint = colors[match[1]];
+      const n = match[0].length;
+      const path = 'M' + (match.index + offset) + ' ' + y + 'h' + n + 'v1h-' + n + 'z';
+      runs.set(tint, (runs.get(tint) || '') + path);
+    }
+  });
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" shape-rendering="crispEdges">' +
+    Array.from(runs, ([color, d]) => '<path fill="' + color + '" d="' + d + '"/>').join('') + '</svg>';
+}
+
+return {portrait};})();
 const {landscape} = (()=>{
 // Original 600 x 88 pixel landscape. All coordinates are on the native pixel grid.
-function landscape(canvas,cleared) {
+function landscape(canvas,cleared,stop=1) {
   const ctx=canvas.getContext('2d');
   let seed=7682;
   function rand(n){seed=(seed*16807)%2147483647;return Math.floor(seed*n/2147483647);}
@@ -1352,102 +1980,759 @@ function landscape(canvas,cleared) {
       const w=Math.round(Math.sqrt(r*r-i*i));box(x-w,y+i,w*2+1,1,c);
     }
   }
-  const ink='#111d32',pine='#182942',peach='#f79567',gold='#ffe8a4';
-  ['#333860','#464676','#625082','#915883','#b9607d','#df766e','#f49069','#ffac70','#ffce87'].forEach((c,i)=>box(0,i*6,600,88-i*6,c));
-  disc(461,35,28,'#ffb970');disc(461,35,24,'#ffdf8a');disc(461,35,21,'#fff2b2');
-  for(let i=0;i<126;i++){
-    const x=rand(600),y=rand(31);
-    if(x>425&&x<495)continue;
-    box(x,y,1,1,['#9884a4','#ffc69b','#c48c9b'][rand(3)]);
-    if(i%21===1){box(x-1,y,3,1,gold);box(x,y-1,1,3,gold);}
+  const ink='#111d32',pine='#182942',gold='#ffe8a4';
+
+  // The route crosses the Rockies and returns to mountain scenery in Reno.
+  function sceneForStop(){
+    if(stop<=4)return ['river',drawBayou,'Cypress trees line the Louisiana river at dusk.'];
+    if(stop<=9)return ['prairie',drawPrairie,'The last light falls across the Texas prairie.'];
+    if(stop<=13||stop===18)return ['mountains',drawMountains,'The moon rises over pine trees and snowy mountain peaks.'];
+    if(stop<=17)return ['desert',drawDesert,'The high desert at twilight.'];
+    if(stop===19)return ['prairie',drawPrairie,'Orchards and farmland fill the Sacramento valley.'];
+    return ['bay',drawBay,'The lights of the Golden Gate Bridge reflect in San Francisco Bay.'];
   }
-  function cloud(x,y,s){
-    for(let i=0;i<s;i++){
-      const w=rand(19)+3,h=rand(4)+1,k=rand(36)-18;
-      box(x+k,y-h,w,h,'#e58282');box(x+k,y,w,1,'#ffb27d');
+
+  // Paint from back to front. Restarting the seed on every call keeps even
+  // the pines and smoke identical on a return trip to the same station.
+  const [region,paint,description]=sceneForStop();
+  canvas.dataset.region=region;
+  canvas.setAttribute('aria-label','The Frontier Train. '+description);
+  const foreground=paint();
+  drawTrain();
+  foreground?.();
+
+  function drawTrain(){
+    box(0,71,600,17,'#13223b');box(0,71,600,1,'#f49d65');box(0,74,600,1,'#45516b');
+    for(let x=0;x<610;x+=6)box(x,72,3,2,'#5d515f');
+    for(let x=20;x<600;x+=26){line(x,76,x+11,87,'#34415b',2);line(x+26,76,x+15,87,'#34415b',2);}
+    function wheel(x){disc(x,68,3,'#101a2e');disc(x,68,2,'#536077');box(x,68,1,1,'#f4b577');}
+    for(let x=177;x<440;x+=66){
+      box(x-3,62,5,3,ink);box(x,51,63,16,ink);box(x+2,49,59,2,ink);box(x+2,50,59,1,'#ffce8d');box(x+1,51,61,1,'#b2acb1');
+      box(x+1,53,61,11,'#e7c8a1');box(x+1,54,61,6,'#3f455e');
+      box(x+1,61,61,2,'#d24c44');box(x+3,65,56,2,'#65434a');
+      for(let k=0;k<8;k++){
+        const v=x+5+k*7;box(v,55,5,4,k===3?'#87919a':'#ffc06a');box(v,55,5,1,'#fff0a9');box(v+3,57,1,2,'#d38f64');
+      }
+      [7,13,49,55].forEach(k=>wheel(x+k));
     }
-    box(x-30,y+3,26,1,'#ffc58a');
+    const x=442;
+    box(x-2,58,68,8,ink);box(x,50,54,16,'#8a363c');box(x+2,47,42,3,ink);box(x+2,48,43,1,'#fac28a');
+    box(x+11,44,10,4,ink);box(x+10,43,12,2,'#626177');box(x+16,45,5,1,'#c78963');
+    box(x+39,42,19,23,ink);box(x+40,43,17,18,'#e8563d');box(x+36,41,22,2,ink);
+    box(x+37,41,20,1,'#ffe49a');box(x+41,45,14,8,ink);box(x+42,46,5,5,'#b3d1c4');box(x+49,46,5,5,'#ffe689');
+    box(x+42,46,3,2,'#7391a5');box(x+49,46,3,2,'#e89758');
+    box(x+1,50,39,9,'#de4f38');box(x+2,50,38,1,'#ff9861');
+    for(let j=0;j<5;j++)box(x+5+j*6,52,4,5,'#892f3a');
+    box(x+1,58,56,3,'#ffbd60');box(x+1,58,56,1,'#fff2b5');box(x+1,62,58,2,'#e63c30');
+    box(x+58,54,5,11,'#f27e3e');box(x+63,56,3,9,'#ad3d3a');
+    box(x+64,56,3,3,'#fffabe');box(x+58,58,5,3,'#ffdc82');box(x+48,55,6,1,gold);
+    for(let j=0;j<4;j++)line(x+53+j*3,64,x+57+j*3,68,'#e78743');
+    [7,13,19,39,45,51].forEach(k=>wheel(x+k));
+    for(let j=1;j<39;j++)box(x+66+j,57-j/8,1,1+j/4,'rgba(255,226,127,'+(0.48-j/85)+')');
+    for(let k=0;k<12;k++){
+      let cx=x+14-k*5,cy=39-Math.floor(Math.sqrt(k)*6);
+      box(cx,cy,4+rand(5),2+rand(4),'#ef9e8888');box(cx+1,cy,4+rand(5),1,'#ffbc8a');
+    }
+    function light(x,y){
+      box(x-1,y,3,71-y,ink);box(x-4,y,9,18,ink);box(x-3,y-1,7,1,ink);box(x-5,69,11,2,ink);
+      const c=cleared?'#78f2a9':'#ff634b';
+      disc(x,y+4,2,cleared?'#463545':c);disc(x,y+12,2,cleared?c:'#364856');
+      box(x-1,y+(cleared?11:3),2,1,'#fff3b6');box(x+1,y+19,1,9,'#dfcba3');
+      for(let i=0;i<5;i++)box(x-4,y+18+i*4,3,1,ink);
+    }
+    light(528,32);
   }
-  cloud(365,18,9);cloud(504,24,7);cloud(297,29,7);cloud(406,32,5);cloud(572,10,10);
-  for(const [x,y] of [[431,21],[437,18],[421,24],[485,13]]){box(x,y,1,1,ink);box(x-2,y-1,2,1,ink);box(x+1,y-1,2,1,ink);}
-  function ridge(points,shade,lit,snow){
-    for(let i=1;i<points.length;i++){
-      const [x0,y0]=points[i-1], [x1,y1]=points[i];
-      for(let x=x0;x<x1;x++){
-        const y=Math.floor(y0+(y1-y0)*(x-x0)/(x1-x0)+rand(3)/2);
-        const sunny=x0<461?y1>y0:y1<y0;
-        box(x,y,1,88-y,shade);
-        if(sunny)box(x,y,1,rand(5)+3+Math.sin(x/3)*2,lit);
-        if(snow&&y<30)box(x,y,1,rand(3)+(30-y)/3,sunny?'#ffd09d':'#ba95aa');
+
+  function drawMountains(){
+    ['#333860','#464676','#625082','#915883','#b9607d','#df766e','#f49069','#ffac70','#ffce87'].forEach((c,i)=>box(0,i*6,600,88-i*6,c));
+    disc(461,35,28,'#ffb970');disc(461,35,24,'#ffdf8a');disc(461,35,21,'#fff2b2');
+    for(let i=0;i<126;i++){
+      const x=rand(600),y=rand(31);
+      if(x>425&&x<495)continue;
+      box(x,y,1,1,['#9884a4','#ffc69b','#c48c9b'][rand(3)]);
+      if(i%21===1){box(x-1,y,3,1,gold);box(x,y-1,1,3,gold);}
+    }
+    function cloud(x,y,s){
+      for(let i=0;i<s;i++){
+        const w=rand(19)+3,h=rand(4)+1,k=rand(36)-18;
+        box(x+k,y-h,w,h,'#e58282');box(x+k,y,w,1,'#ffb27d');
+      }
+      box(x-30,y+3,26,1,'#ffc58a');
+    }
+    cloud(365,18,9);cloud(504,24,7);cloud(297,29,7);cloud(406,32,5);cloud(572,10,10);
+    for(const [x,y] of [[431,21],[437,18],[421,24],[485,13]]){box(x,y,1,1,ink);box(x-2,y-1,2,1,ink);box(x+1,y-1,2,1,ink);}
+    function ridge(points,shade,lit,snow){
+      for(let i=1;i<points.length;i++){
+        const [x0,y0]=points[i-1], [x1,y1]=points[i];
+        for(let x=x0;x<x1;x++){
+          const y=Math.floor(y0+(y1-y0)*(x-x0)/(x1-x0)+rand(3)/2);
+          const sunny=x0<461?y1>y0:y1<y0;
+          box(x,y,1,88-y,shade);
+          if(sunny)box(x,y,1,rand(5)+3+Math.sin(x/3)*2,lit);
+          if(snow&&y<30)box(x,y,1,rand(3)+(30-y)/3,sunny?'#ffd09d':'#ba95aa');
+        }
+      }
+    }
+    ridge([[0,16],[180,28],[219,40],[265,12],[292,32],[329,10],[341,20],[347,18],[380,41],[405,28],[442,48],[464,44],[494,31],[509,38],[543,9],[557,21],[575,16],[600,40]],'#785681','#b36a86',true);
+    ridge([[0,30],[220,15],[280,51],[313,32],[334,41],[363,29],[396,49],[418,41],[445,55],[483,39],[500,43],[536,27],[567,36],[600,17]],'#484372','#714a75');
+    function fir(x,y,h,c){
+      box(x-1,y-h,2,h,c);
+      for(let k=4;k<h-1;k+=3){
+        const w=Math.floor(k/5)+1;
+        for(let v=-w;v<=w;v++)box(x+v,y-h+k+Math.abs(v)*0.55,1,3+rand(3),c);
+      }
+    }
+    for(let x=0;x<600;x+=2+rand(4)) {
+      const h=rand(12)+22+9*Math.sin(x*0.07);
+      fir(x,76,Math.floor(h),'#303458');
+    }
+    for(let x=0;x<640;x+=4+rand(6)) {
+      fir(x,82,rand(17)+(x>542||x<305?41:19),pine);
+    }
+    for(let x=15;x<600;x+=79){
+      const y=34;
+      box(x,y,2,38,ink);box(x-4,y+3,10,1,ink);box(x-3,y+1,1,2,ink);box(x+4,y+1,1,2,ink);
+      for(let j=0;j<79;j++)box(x+4+j,y+1+Math.sin(j/79*Math.PI)*4,1,1,'#342d4b');
+    }
+    return ()=>{
+      for(const v of [[12,75],[35,60],[55,50],[132,41],[254,44],[267,68],[282,56],[297,45],[576,59],[595,83],[560,40]])fir(v[0],81,v[1],ink);
+      for(let x=0;x<600;x+=4)if(x<325||x>548)box(x,80-rand(7),5,18,ink);
+    };
+  }
+
+  // Louisiana on the 600 × 88 panorama grid. Water starts just below the far bank.
+  function drawBayou() {
+    const moon = [0,482,470,485,460][stop];
+    const sky = stop <= 2
+      ? ['#2c3261','#463a70','#674477','#a65075','#d96670','#ef826c','#ff9e72','#ffbe84','#ffc886']
+      : ['#1c3159','#31366b','#4e427f','#765082','#98537e','#cb616f','#e27c7a','#fd9975','#ffad77'];
+    sky.forEach((color,i)=>box(0,4*i,600,4,color));
+    for(let i=0;i<128;i++){
+      const x=rand(600), y=rand(19);
+      box(x,y,1,1,i%7?'#c19dba':gold);
+      if(i%17===0){box(x-1,y,3,1,'#efad8a');box(x,y-1,1,3,gold);}
+    }
+    disc(moon,24,24,'#ff997944');
+    disc(moon,24,21,'#ff926f77');
+    disc(moon,24,18,'#ffb478');
+    disc(moon,24,16,'#ffdf99');
+    disc(moon,24,14,'#ffefbc');
+    for(let i=0;i<6;i++)box(moon-16+rand(12),27+i*2,7+rand(12),1,'#ffc481');
+
+    // Long wind-stretched clouds with a bright rim facing the river.
+    for(const [x,y,w] of [[102,19,58],[231,10,41],[296,24,58],[353,14,36],
+        [418,23,38],[moon+30,16,23],[moon-29,29,27],[565,25,37]]){
+      const rim=y<17?'#f48377':'#ffb27d';
+      for(let i=0;i<10;i++){
+        const xx=x+rand(2*w)-w,h=1+rand(4),len=5+rand(15);
+        box(xx,y-h,len,h,y<17?'#984d77':'#dd6b73');
+        box(xx,y,len,1,rim);
+      }
+      box(x-16,y+2,w,1,rim);
+    }
+
+    // Two dark banks with a gap in the middle for the moonlit channel.
+    for(let k=0;k<2;k++){
+      const color=k?'#453f68':'#925877';
+      for(let x=0;x<600;){
+        const w=2+rand(5);
+        const y=(k?34:31)-rand(4)-Math.round(2*Math.sin(x/19));
+        if(Math.abs(x-moon)>22 || k===0){
+          box(x,y,w,37-y,color);
+          if(rand(3)===0)box(x+1,y-2,2,2,color);
+        }
+        x+=w;
+      }
+    }
+    box(0,36,600,1,'#3c4164');
+    ['#f09377','#bb6578','#805675','#514c79','#36547a','#2f6178','#23576e','#1d435e','#173550']
+      .forEach((color,i)=>box(0,37+4*i,600,4,color));
+    for(let i=0;i<265;i++){
+      const y=37+rand(34);
+      box(rand(600),y,rand(15)+2,1,y<47?'#ffb17b88':i%2?'#4aa7a0aa':'#233257aa');
+    }
+    for(let y=37;y<=70;y++){
+      const a=rand(17)+6;
+      box(moon-a+rand(10)-5,y,a*2,1,y<50?'#ffad7799':'#f4817588');
+      if(y%3!==0)box(moon-rand(13),y,7+rand(14),1,y<48?gold:'#ffa36d');
+    }
+
+    function steamer(x) {
+      const hull='#382f53', light='#ffd182';
+      for(let i=0;i<18;i++){
+        box(x+rand(47),42+rand(9),2+rand(7),1,i%3?hull:'#df926c');
+      }
+      for(const s of [29,39]){
+        for(let i=0;i<6;i++){
+          box(x+s-i*4,17-i,5+rand(4),1+rand(2),'#f7947c');
+        }
+        box(x+s,20,3,13,hull); box(x+s-1,18,5,2,hull);
+        box(x+s,21,1,8,'#b95a5d'); box(x+s,22,3,1,light);
+      }
+      box(x+18,23,9,5,hull);box(x+17,23,11,1,hull);
+      box(x+22,19,1,5,hull);box(x+18,19,4,2,'#ee5744');
+      for(const k of [19,22,25])box(x+k,24,1,2,light);
+      for(let j=0;j<2;j++){
+        const y=27+j*6,dx=j?4:9,w=j?42:32;
+        box(x+dx,y,w,6,hull);box(x+dx-2,y,w+4,1,hull);
+        box(x+dx,y+1,w,1,'#f4a575');
+        for(let u=2;u<w-1;u+=4)box(x+dx+u,y+2,2,3,light);
+      }
+      disc(x+6,36,6,hull);disc(x+6,36,5,'#cb5555');
+      for(const [dx,dy] of [[5,0],[0,5],[3,3],[3,-3]])line(x+6-dx,36-dy,x+6+dx,36+dy,hull);
+      disc(x+6,36,1,light);
+      box(x+1,39,49,2,hull);box(x+4,41,43,1,hull);
+      box(x+47,38,5,1,hull);box(x+45,33,1,5,hull);box(x+45,32,1,1,gold);
+      box(x-7,42,18,1,light);box(x+39,42,10,1,light);
+    }
+    if(stop<=2)steamer(stop===1?345:363);
+    else {
+      // The levee's old wooden landing, with a lamp at each end.
+      const x=stop===3?350:375;
+      box(x-9,37,50,2,ink);
+      for(let i=0;i<6;i++)box(x+i*8,36,2,8,ink);
+      box(x+6,27,19,10,'#343555');
+      for(let i=0;i<6;i++)box(x+3+i,28-i,25-2*i,1,'#242c4b');
+      box(x+18,22,2,4,ink);box(x+9,31,4,4,gold);box(x+19,30,3,7,ink);
+      for(const p of [x,x+38]){
+        box(p,31,1,7,ink);box(p-1,30,3,3,'#fa9751');box(p,30,1,2,gold);
+        for(let i=0;i<5;i++)box(p-rand(5),40+i*2,4+rand(3),1,'#ffbe7a');
+      }
+    }
+    for(const [x,y] of [[415,15],[424,11],[432,14],[442,9]]){
+      box(x,y,1,1,ink);box(x-2,y-1,2,1,ink);box(x+1,y-1,2,1,ink);
+    }
+
+    function cypress(x,y,h,w,shade,leaf){
+      const top=y-h;
+      box(x-9,y,19,1,shade);
+      for(let i=0;i<8;i++)box(x-10+rand(18),y+2+rand(7),3+rand(6),1,shade);
+      for(let i=0;i<8;i++)box(x-i, y-7+i, i*2+1,1,shade);
+      line(x-1,y-2,x+2,top+10,shade,3);
+      line(x+1,y-4,x+4,top+11,leaf);
+      for(const [dir,f] of [[1,.7],[-1,1],[1,1.15],[-1,.6],[0,.5]]){
+        const a=x+Math.round(dir*w*f*.67),b=top+Math.round(f*13);
+        line(x+1,top+28,a,b,shade,2);
+        line(a,b,a+dir*8,b-2,shade);
+        for(let i=-8;i<=8;i+=2){
+          const k=rand(4),l=rand(4);
+          box(a+i,b-5-k,4,7+k+l,shade);
+          box(a+i,b-5-k,4,2,leaf);
+          if(rand(4))box(a+i,b+1,1,3+rand(10),i%4?leaf:shade);
+        }
+      }
+    }
+    for(let x=0;x<600;x+=9+rand(16)){
+      if(x>305&&x<553)continue;
+      cypress(x,43+rand(7),23+rand(12),8+rand(5),'#2e3a5a','#464a68');
+    }
+    for(const [x,y,h,w] of [[7,63,66,26],[71,61,48,19],[218,60,58,26],
+        [301,60,64,22],[321,55,46,14],[565,56,49,19],[584,64,66,26]]){
+      cypress(x,y,h,w,'#172940','#245064');
+    }
+    for(let i=0;i<66;i++){
+      const x=rand(600);
+      if(x>331&&x<546)continue;
+      const y=16+rand(48);
+      box(x-1,y-1,3,3,'#d1e16c42');box(x,y,1,1,'#faff8d');
+    }
+    return ()=>{
+      for(const x of [4,22,64,128,560,578,595]){
+        for(let i=0;i<14;i++)line(x,87,x+rand(23)-11,65+rand(18),ink,2);
+        box(x,61,1,27,ink);box(x-1,58,3,7,ink);box(x,58,1,4,'#9e5551');
+        box(x-10,83,20,5,ink);
+      }
+    };
+  }
+
+  // A low horizon leaves room for a Texas sky. The last valley opens into orchards.
+  function drawPrairie() {
+    const valley = stop === 19;
+    const [sun, level, marker, farm] = ({
+      5: [472, 26, 338, 547], 6: [475, 30, 551, 344],
+      7: [354, 32, 510, 317], 8: [468, 34, 361, 314],
+      9: [362, 36, 550, 315], 19: [474, 27, 355, 549]
+    })[stop];
+    const shade = '#342540', iron = '#5d3750', rust = '#a34d48';
+    const sky = valley ? ['#406383','#65859c','#8c9eaa','#ccb2a7','#f1bf96','#ffcf8e','#ffdf96','#ffeca9']
+      : stop===5 ? ['#70477a','#945281','#c5697b','#e57870','#f28a65','#ffac71','#ffc57a','#ffdf88']
+      : stop===9 ? ['#353667','#544177','#724978','#aa5173','#dd605f','#f57950','#ffa955','#ffd57b']
+      : ['#4b3e78','#765086','#a35a85','#cd647c','#e87a6c','#ff995e','#ffb768','#ffd67b'];
+    sky.forEach((color,i) => box(0,i*5,600,71-i*5,color));
+    // Nested halos and the low, nearly white center of the sun.
+    for (const [radius,color] of [[40,'#ffa85344'],[31,'#ffbe5688'],[25,'#ffd571'],[21,'#ffe390'],[18,'#fff4b1']])
+      disc(sun,level,radius,color);
+
+    function bank(x,y,w,h) {
+      const top = y < 13 ? (valley ? '#696888' : '#67416f') : '#c45771';
+      const mid = valley ? '#e09a8a' : (y < 13 ? '#ac527a' : '#ed765f');
+      const rim = y < 13 ? '#fa8865' : '#ffbf70';
+      for (let i=0;i<w;i+=3) {
+        const u=i/w, sweep=Math.sin(u*Math.PI);
+        const height=Math.round(h*sweep*(.7+.23*Math.cos(16*u)+.12*Math.sin(34*u)))+rand(2);
+        if (!height) continue;
+        const b=y-Math.floor(2*Math.sin(u*5));
+        box(x+i,b-height,3,height,mid);
+        if (height>2) box(x+i,b-height,3,height-1-rand(2),top);
+        if (rand(6)) box(x+i,b,3,1,rim);
+      }
+      for (let i=0;i<5;i++) box(x+rand(w)-18,y+rand(6)-1,5+rand(23),1,i%2?mid:rim);
+    }
+    bank(4,16,152,13);
+    bank(96,30,146,7);
+    bank(178,9,130,11);
+    if (sun>400) bank(232,22,82,6);
+    bank(sun-143,11,128,12);
+    bank(sun+18,9,137,12);
+    if (sun<400) bank(510,12,115,9);
+    bank(sun+19,21,68,5);
+    bank(sun-92,level-3,79,4);
+    box(sun-24,level+1,34,1,'#ffe08b');
+    box(sun+6,level+5,43,1,'#ffcb73');
+    for (let i=0;i<60;i++) {
+      const x=rand(600), y=rand(21);
+      if (Math.abs(x-sun)>34) box(x,y,1,1,'#ffcb9777');
+    }
+    for (const [dx,dy] of [[0,0],[7,-3],[15,-2],[22,1],[29,5]]) {
+      const x=sun+(sun>400?-62:27)+dx, y=12+dy;
+      box(x-2,y,2,1,shade); box(x,y+1,1,1,shade); box(x+1,y,2,1,shade);
+    }
+
+    // Amber ridges, dark tree lines and alternating ribbons of stubble.
+    for (let x=0;x<600;x++) {
+      const roll=Math.sin(x/26+stop);
+      const far=Math.round(34+roll*2+2*Math.sin(x/13)- (valley ? 6*Math.abs(Math.cos(x/29)) : 0));
+      const middle=Math.round(40+Math.sin(x/39)*3+Math.sin(x/18)*2);
+      const near=Math.round(48-3*roll+3*Math.sin(x/49));
+      box(x,far,1,71-far,valley?'#9c7988':'#c86861');
+      box(x,far,1,1+rand(2),valley?'#ca9084':'#e98058');
+      box(x,middle-rand(2),1,18,valley?'#64617b':'#934660');
+      box(x,middle+2,1,7,valley?'#e1a764':'#ec9355');
+      box(x,near,1,71-near,valley?'#6d6951':'#753a4b');
+      box(x,near,1,rand(3)+2,valley?'#b6a651':'#c56040');
+      box(x,near+5,1,6,valley?'#bf9140':'#ef9850');
+    }
+    for (let i=0;i<130;i++) {
+      const x=rand(600), y=45+rand(22);
+      box(x,y,2+rand(9),1,rand(2)?'#ffca6444':'#58234544');
+    }
+
+    function barn(x,y) {
+      box(x-11,y-9,23,10,shade);
+      box(x-10,y-8,11,8,rust);
+      box(x+1,y-8,10,8,iron);
+      for (let k=0;k<6;k++) {
+        box(x-12+k,y-9-k,25-k*2,1,shade);
+        if (k<5) box(x-10+k,y-9-k,11-k*2,1,rust);
+      }
+      box(x-7,y-15,15,1,'#ffc579');
+      box(x-8,y-6,7,6,shade);
+      line(x-8,y-6,x-2,y-1,'#cb7660');
+      line(x-8,y-1,x-2,y-6,'#cb7660');
+      box(x-6,y-11,3,2,gold);
+      box(x+3,y-6,2,2,gold); box(x+7,y-6,2,2,gold);
+      box(x+13,y-13,6,14,iron); box(x+13,y-13,2,13,'#c17560');
+      box(x+12,y-14,8,2,shade); box(x+14,y-16,4,2,shade);
+    }
+    function pump(x,y) {
+      box(x,y,1,14,shade);
+      for (const d of [-1,1]) {
+        line(x+d*2,y+13,x+6*d,y+33,shade);
+        for (let j=0;j<3;j++) line(x+d*(2+j),y+13+6*j,x-d*(3+j),y+19+6*j,shade);
+      }
+      box(x,y,24,1,shade);
+      for (let i=0;i<6;i++) box(x+17+i,y-2-Math.floor(i/2),1,5+2*Math.floor(i/2),shade);
+      for (let i=0;i<12;i++) {
+        const a=Math.PI*i/6+.07;
+        line(x,y,x+Math.round(10*Math.cos(a)),y+Math.round(10*Math.sin(a)),shade);
+      }
+      for (let u=-13;u<=13;u++) for (let v=-13;v<=13;v++) {
+        const r=Math.hypot(u,v);
+        const blade=(Math.atan2(v,u)*6/Math.PI+12)%1;
+        if (r>6&&r<13.5&&blade<.56) box(x+u,y+v,1,1,blade<.1?iron:shade);
+      }
+      disc(x,y,2,shade); box(x-1,y-1,2,2,rust);
+    }
+    function tower(x) {
+      for (const d of [-1,1]) {
+        line(x+9*d,30,x+11*d,58,shade,2);
+        line(x+d*8,31,x-d*9,43,shade);
+        line(x+d*9,43,x-d*10,57,shade);
+      }
+      box(x-10,43,21,1,shade);
+      box(x-1,30,3,27,iron);
+      box(x-13,14,26,16,shade);
+      for (let i=0;i<12;i++) box(x-12+i*2,15,1,14,i<3?'#bb6453':iron);
+      for (const y of [16,21,27]) box(x-13,y,26,1,shade);
+      box(x-16,29,32,3,shade); box(x-16,29,20,1,'#dc8a58');
+      for (let i=0;i<7;i++) {
+        box(x-15+2*i,14-i,30-4*i,1,shade);
+        box(x-15+2*i,14-i,2,1,'#ffb96c');
+      }
+      box(x-1,5,2,4,shade);
+      box(x+13,16,1,42,shade); box(x+16,16,1,42,shade);
+      for (let y=16;y<58;y+=3) box(x+13,y,4,1,shade);
+    }
+    function tree(x,y,r) {
+      box(x-1,y-r*2,2,r*2,shade);
+      for (let i=0;i<7;i++) {
+        const a=i*.9;
+        disc(x+Math.round(Math.cos(a)*r/2),y-r-Math.round(Math.sin(a)*r/3)-4,
+          Math.ceil(r*.65),valley?'#304549':shade);
+      }
+      for (let i=0;i<r*2;i++) {
+        const dx=rand(2*r)-r;
+        box(x+dx,y-2*r-4+rand(r)+Math.floor(Math.abs(dx)/2),2,1,valley?'#9c9a50':iron);
+      }
+    }
+    barn(farm,stop===5||valley?46:40);
+    if (valley) {
+      for (let i=-6;i<10;i++) {
+        line(551+i*4,45,545+i*17,70,'#7b6642',2);
+        line(552+i*4,45,548+i*17,70,'#ffa758');
+      }
+      for (const x of [310,319,328,371,379,499,506,571,579]) {
+        const h=15+rand(12);
+        for (let j=0;j<h;j++) {
+          const w=Math.round(Math.sin(j/h*Math.PI)*3);
+          box(x-w,40-h+j,2*w+1,1,'#3f4752');
+        }
+      }
+      for (let x=12;x<600;x+=18) if (x<426||x>568) tree(x,45+rand(3),6+rand(3));
+      for (let x=8;x<600;x+=27) if (x<510||x>574) tree(x,61+rand(3),9);
+    } else {
+      if (stop===5) {
+        for (const x of [284,305,375,387,403,579,592]) tree(x,45,8+rand(6));
+      }
+      if (stop===6) tower(marker);
+      else pump(marker,stop===9?21:19);
+      if (stop===8) {
+        for (let j=0;j<18;j++) {
+          const x=551+Math.round(6*Math.sin(j/4));
+          box(x-j,45+j,9+j*3,1,'#785a80');
+          box(x-j+rand(j+4),45+j,5+rand(6),1,'#eb996b');
+        }
+        for (let x=535;x<590;x+=9) {
+          line(x,49,x+5,44,shade); line(x+5,44,x+9,49,shade);
+          if (x%2) box(x,50,2,5,shade);
+        }
+        box(535,49,55,2,shade);
+      }
+      if (stop===7) {
+        for (const [x,y] of [[546,55],[574,52],[160,51]]) {
+          box(x,y-6,13,6,shade); box(x+12,y-8,6,5,shade);
+          box(x+12,y-10,1,2,shade); box(x+18,y-10,1,3,shade);
+          box(x-1,y-6,1,5,shade); box(x-2,y-2,1,2,shade);
+          for (const dx of [1,3,9,11]) box(x+dx,y,1,4,shade);
+        }
+      }
+      for (let x=0;x<600;x+=15) {
+        box(x,61,2,10,shade); box(x,61,2,1,'#ed9860');
+        box(x,63,15,1,shade); box(x,67,15,1,shade);
+      }
+    }
+    // Seed heads silhouetted against the glowing field margins.
+    for (let x=0;x<600;x+=2) {
+      const h=2+rand(5);
+      box(x,71-h,2,h,ink);
+      if (rand(6)===0) {
+        line(x,70,x+3,62,ink); box(x+3,59,2,4,ink);
       }
     }
   }
-  ridge([[0,16],[180,28],[219,40],[265,12],[292,32],[329,10],[341,20],[347,18],[380,41],[405,28],[442,48],[464,44],[494,31],[509,38],[543,9],[557,21],[575,16],[600,40]],'#785681','#b36a86',true);
-  ridge([[0,30],[220,15],[280,51],[313,32],[334,41],[363,29],[396,49],[418,41],[445,55],[483,39],[500,43],[536,27],[567,36],[600,17]],'#484372','#714a75');
-  function fir(x,y,h,c){
-    box(x-1,y-h,2,h,c);
-    for(let k=4;k<h-1;k+=3){
-      const w=Math.floor(k/5)+1;
-      for(let v=-w;v<=w;v++)box(x+v,y-h+k+Math.abs(v)*0.55,1,3+rand(3),c);
+
+  // Twilight along the Colorado, across the salt flats and into the Great Basin.
+  // All outlines are drawn on the same 600 × 88 pixel grid as the train.
+  function drawDesert(){
+    const lake=stop===16, night=stop===17, arch=stop===15;
+    const moonX=[456,465,470,478][stop-14], moonY=[29,29,23,19][stop-14];
+    const sky=night?
+      ['#151d44','#202854','#2c3569','#3f447d','#54578e','#76649b','#986c9e','#b97695','#dc8c90','#ffb084']:
+      ['#222756','#30336a','#44407c','#594c90','#765998','#99649c','#bd7193','#e28583','#ffac78','#ffce8a'];
+    sky.forEach((color,i)=>box(0,5*i,600,71-5*i,color));
+    function star(x,y){
+      line(x-2,y,x+2,y,'#c6c2ed');line(x,y-2,x,y+2,'#cccaf6');
+      box(x,y,1,1,'#fffbd1');
     }
-  }
-  for(let x=0;x<600;x+=2+rand(4)) {
-    const h=rand(12)+22+9*Math.sin(x*0.07);
-    fir(x,76,Math.floor(h),'#303458');
-  }
-  for(let x=0;x<640;x+=4+rand(6)) {
-    fir(x,82,rand(17)+(x>542||x<305?41:19),pine);
-  }
-  for(let x=15;x<600;x+=79){
-    const y=34;
-    box(x,y,2,38,ink);box(x-4,y+3,10,1,ink);box(x-3,y+1,1,2,ink);box(x+4,y+1,1,2,ink);
-    for(let j=0;j<79;j++)box(x+4+j,y+1+Math.sin(j/79*Math.PI)*4,1,1,'#342d4b');
-  }
-  box(0,71,600,17,'#13223b');box(0,71,600,1,'#f49d65');box(0,74,600,1,'#45516b');
-  for(let x=0;x<610;x+=6)box(x,72,3,2,'#5d515f');
-  for(let x=20;x<600;x+=26){line(x,76,x+11,87,'#34415b',2);line(x+26,76,x+15,87,'#34415b',2);}
-  function wheel(x){disc(x,68,3,'#101a2e');disc(x,68,2,'#536077');box(x,68,1,1,'#f4b577');}
-  for(let x=177;x<440;x+=66){
-    box(x-3,62,5,3,ink);box(x,51,63,16,ink);box(x+2,49,59,2,ink);box(x+2,50,59,1,'#ffce8d');box(x+1,51,61,1,'#b2acb1');
-    box(x+1,53,61,11,'#e7c8a1');box(x+1,54,61,6,'#3f455e');
-    box(x+1,61,61,2,'#d24c44');box(x+3,65,56,2,'#65434a');
-    for(let k=0;k<8;k++){
-      const v=x+5+k*7;box(v,55,5,4,k===3?'#87919a':'#ffc06a');box(v,55,5,1,'#fff0a9');box(v+3,57,1,2,'#d38f64');
+    for(let i=0;i<145;i++){
+      const x=rand(600),y=rand(31);
+      if(Math.abs(x-moonX)<24)continue;
+      box(x,y,1,1,['#a7a7d7','#8788c6','#f1c6c5','#c3b6da'][rand(4)]);
     }
-    [7,13,49,55].forEach(k=>wheel(x+k));
+    for(const [x,y] of [[96,18],[242,6],[302,13],[375,6],[409,15],[512,9],[570,19]])star(x,y);
+    // Rising moon with pale seas and a narrow halo against the warm horizon.
+    disc(moonX,moonY,27,'#ffd1ae19');disc(moonX,moonY,20,'#ffddab29');
+    disc(moonX,moonY,15,'#ffe4bc68');disc(moonX,moonY,13,'#ffe5b6');
+    disc(moonX-1,moonY-1,12,'#fff6cb');
+    for(const [x,y,w,h] of [[-7,-7,5,2],[-9,-5,4,3],[-6,-4,3,4],[2,-9,4,2],
+      [5,-7,3,3],[4,2,5,2],[2,3,5,3],[0,5,4,2],[-6,6,2,2]]){
+      box(moonX+x,moonY+y,w,h,'#fce8bf');
+    }
+    function wisp(x,y,w){
+      const edge=night?'#ac81aa':'#f6a08b', body=night?'#6c5d95':'#ad6999';
+      box(x,y,w,1,body);box(x+7,y-1,w*.6,1,body);box(x+w*.3,y-2,w*.28,1,body);
+      box(x+3,y+1,w*.62,1,edge);box(x+w-6,y+1,11,1,edge);box(x-10,y+2,8,1,edge);
+    }
+    wisp(102,20,55);wisp(260,24,52);wisp(369,21,41);wisp(488,25,59);
+    wisp(535,17,43);wisp(moonX-44,moonY+5,37);
+    if(!arch)box(moonX+7,moonY+7,29,1,'#ffe1ae');
+
+    // Fill between pairs of edge crossings. The arch is one continuous rock
+    // outline, so the sky, hills and moon show through its opening.
+    function rock(color,p){
+      const heights=p.map(a=>a[1]);
+      for(let y=Math.min(...heights);y<Math.max(...heights);y++){
+        const xs=[];
+        for(let i=0;i<p.length;i++){
+          const [a,b]=p[i],[c,d]=p[(i+1)%p.length];
+          if((b<=y)!==(d<=y))xs.push(Math.round(a+(c-a)*(y+.5-b)/(d-b)));
+        }
+        xs.sort((a,b)=>a-b);
+        for(let i=0;i<xs.length;i+=2)box(xs[i],y,xs[i+1]-xs[i],1,color);
+      }
+    }
+    function ridge(color,edge,p){
+      rock(color,[[0,71],...p,[600,71]]);
+      for(let i=1;i<p.length;i++){
+        const [x,y]=p[i-1],[u,v]=p[i];
+        if((x<moonX)===(y<v))rock(edge,[[x,y],[u,v],[x+(u-x)*.5,y+5+(v-y)*.6]]);
+      }
+    }
+    ridge(night?'#645587':'#a9648c',night?'#bc7694':'#ffac83',
+      [[0,33],[85,41],[152,27],[203,41],[245,32],[270,42],[291,37],[316,41],
+       [339,31],[350,34],[369,29],[386,35],[397,34],[419,41],[429,38],[449,44],
+       [466,45],[486,39],[501,41],[531,33],[554,39],[574,32],[600,26]]);
+    if(lake||night){
+      ridge(night?'#403f72':'#665687',night?'#815982':'#c77e98',
+        [[0,23],[72,39],[164,30],[228,43],[258,32],[267,34],[287,25],[309,35],
+         [318,32],[334,39],[361,43],[389,38],[400,40],[422,35],[442,44],[459,47],
+         [506,43],[539,35],[546,35],[566,24],[573,29],[578,27],[600,38]]);
+      if(lake){
+        box(0,39,600,24,'#776999');box(0,39,600,1,'#ffd39d');
+        for(let i=0;i<108;i++){
+          const x=rand(600),y=40+rand(17);
+          box(x,y,3+rand(18),1,['#aea2c3','#daadbb','#ded7d5','#605884'][rand(4)]);
+        }
+        for(let y=39;y<55;y++)box(moonX-rand(18),y,11+rand(22),1,y%3?gold:'#ffae83');
+        rock('#e2c6c3',[[265,48],[318,45],[370,47],[332,49],[249,52]]);
+        rock('#cbb8d2',[[509,51],[543,49],[600,48],[600,56],[546,54],[531,53]]);
+        line(532,51,580,49,'#fff2d5');line(293,46,331,46,'#fff2d5');
+        star(355,45);star(428,42);star(542,47);star(561,51);
+      }else{
+        ridge('#302e59','#53426a',[[0,40],[80,28],[231,44],[286,33],[302,30],
+          [320,21],[331,16],[338,22],[352,26],[370,43],[401,41],[424,49],
+          [499,53],[520,45],[547,40],[557,29],[573,19],[587,26],[600,16]]);
+        // One last trail of lights in the valley before the pass.
+        for(let x=362;x<551;x+=2+rand(7))box(x,43+Math.floor((x-362)*.06)+rand(3),1+rand(2),1,gold);
+      }
+    }else{
+      // Wind-cut caps, vertical flutes, and broken talus slopes. The warm face
+      // turns inward on the right side of the valley.
+      function butte(x,y,w,h,flip=false){
+        const step=flip?-1:1;
+        const pt=(u,v)=>[x+Math.round(w*step*u/20),y+Math.round(h*v/30)];
+        const face=(color,p)=>rock(color,p.map(([u,v])=>pt(u,v)));
+        face('#553760',[[-16,30],[-2,19],[0,9],[-1,8],[0,2],[5,2],[5,0],[17,0],
+          [20,2],[19,5],[18,5],[18,12],[20,13],[20,18],[24,20],[26,23],[40,30]]);
+        face('#853f61',[[5,0],[17,0],[19,3],[0,4],[0,2],[5,2]]);
+        face('#9d4b69',[[2,3],[16,1],[17,14],[12,17],[11,9],[9,12],[8,20],[5,18]]);
+        face('#c65a62',[[13,2],[19,3],[18,11],[20,13],[20,17],[16,16],[15,7]]);
+        face('#ed845c',[[16,2],[20,2],[19,5],[18,5],[18,11],[16,9]]);
+        face('#aa4d64',[[8,20],[20,16],[24,20],[26,23],[40,30],[31,30],[19,22],[20,27]]);
+        face('#ea7759',[[18,17],[20,16],[24,20],[26,23],[38,29],[24,24]]);
+        face('#713c62',[[2,4],[4,3],[5,15],[2,20],[-8,25],[1,17]]);
+        for(const [u,v,a,b,c] of [[5,0,17,0,gold],[0,2,5,2,'#ffa66e'],[12,3,18,3,'#ef8d63'],
+          [10,6,11,12,'#6e3a65'],[14,13,19,13,'#873e61'],[18,16,21,17,'#ff985e'],[21,20,24,21,'#ffaf70']]){
+          line(...pt(u,v),...pt(a,b),c);
+        }
+      }
+      butte(75,14,50,49);butte(227,27,41,34);
+      butte(283,18,19,39);
+      // A broken fin next to the large mesa, with two narrow spires.
+      rock('#753e63',[[300,51],[319,36],[320,27],[323,26],[324,21],[328,21],
+        [329,34],[335,36],[358,31],[366,29],[367,18],[370,18],[372,35],[391,49]]);
+      rock('#c76059',[[324,21],[328,21],[329,34],[335,37],[327,35]]);
+      line(366,30,368,18,'#f2855e');line(368,18,370,18,gold);line(324,21,327,21,gold);
+      butte(335,10,27,46);
+      if(arch){
+        rock('#63365a',[[393,54],[412,42],[424,38],[429,31],[429,25],[433,24],[436,17],
+          [443,15],[448,10],[457,9],[461,6],[476,6],[485,9],[488,13],[493,15],[494,23],
+          [498,26],[497,34],[504,39],[511,42],[524,55],[481,55],[486,39],[485,28],
+          [481,22],[477,20],[475,16],[468,14],[461,14],[455,17],[450,22],[448,30],
+          [445,35],[445,46],[452,55]]);
+        rock('#aa4e62',[[430,33],[436,17],[443,15],[448,10],[457,9],[461,6],[476,6],
+          [485,9],[488,13],[480,11],[472,11],[459,10],[448,17],[444,24],[435,30]]);
+        rock('#de7158',[[437,18],[444,14],[449,10],[458,9],[461,6],[476,6],[486,10],
+          [470,8],[457,11],[449,13]]);
+        rock('#a94a5d',[[481,12],[490,15],[493,28],[496,31],[495,38],[502,43],[500,49],
+          [491,45],[490,35],[487,29],[487,21]]);
+        rock('#dc6d52',[[448,28],[450,22],[455,17],[461,14],[451,17],[442,32],[438,43],[445,35]]);
+        rock('#fb985a',[[471,14],[478,15],[483,20],[486,24],[486,31],[481,22],[477,20],[475,16]]);
+        line(461,6,475,6,gold);line(451,10,458,9,'#ffb275');line(445,34,448,26,'#ffba72');
+        line(485,28,486,37,'#f3875b');line(436,21,440,20,'#e27655');line(489,29,494,28,'#783f60');
+      }else{
+        butte(576,11,31,46,true);
+        rock('#60395e',[[561,50],[579,34],[581,21],[587,20],[589,16],[600,16],[600,53]]);
+        line(578,35,581,22,'#e77057');line(589,16,599,16,'#ffad70');
+        line(581,21,588,21,'#efa168');
+      }
+      if(arch)butte(602,15,19,40,true);
+    }
+    ridge('#323053','#654063',[[0,39],[81,52],[145,44],[176,53],[267,47],[312,52],
+      [362,42],[387,52],[443,57],[478,54],[532,59],[572,54],[600,40]]);
+    ridge('#222442','#3f3457',[[0,45],[93,55],[128,46],[152,52],[188,55],[285,65],
+      [338,58],[395,65],[469,61],[522,68],[556,63],[580,53],[600,54]]);
+    function sage(x,y,h,color){
+      for(const [u,v] of [[-6,-5],[-4,-3],[-2,-8],[1,-6],[3,-4],[6,-6]]){
+        const a=x+Math.round(h*u/8),b=y+Math.round(h*v/8);
+        line(x,y,a,b,color);box(a-1,b,3,2,color);
+        if(v<=-6){
+          box(a-2,b,5,3,color===ink?'#22304a':'#404267');
+          box(a,b-1,2,1,color===ink?'#647692':'#886287');
+        }
+      }
+    }
+    for(let x=0;x<600;x+=9+rand(18))sage(x,66+rand(4),5+rand(6),'#252442');
+    return ()=>{
+      for(const [x,h] of [[6,19],[31,11],[64,8],[88,15],[132,12],[560,11],[580,17],[597,23]]){
+        sage(x,79,h,ink);
+        disc(x,81,5+rand(4),ink);
+      }
+      for(let x=0;x<600;x+=4)if(x<154||x>552)box(x,79-rand(5),5,14,ink);
+    };
   }
-  const x=442;
-  box(x-2,58,68,8,ink);box(x,50,54,16,'#8a363c');box(x+2,47,42,3,ink);box(x+2,48,43,1,'#fac28a');
-  box(x+11,44,10,4,ink);box(x+10,43,12,2,'#626177');box(x+16,45,5,1,'#c78963');
-  box(x+39,42,19,23,ink);box(x+40,43,17,18,'#e8563d');box(x+36,41,22,2,ink);
-  box(x+37,41,20,1,'#ffe49a');box(x+41,45,14,8,ink);box(x+42,46,5,5,'#b3d1c4');box(x+49,46,5,5,'#ffe689');
-  box(x+42,46,3,2,'#7391a5');box(x+49,46,3,2,'#e89758');
-  box(x+1,50,39,9,'#de4f38');box(x+2,50,38,1,'#ff9861');
-  for(let j=0;j<5;j++)box(x+5+j*6,52,4,5,'#892f3a');
-  box(x+1,58,56,3,'#ffbd60');box(x+1,58,56,1,'#fff2b5');box(x+1,62,58,2,'#e63c30');
-  box(x+58,54,5,11,'#f27e3e');box(x+63,56,3,9,'#ad3d3a');
-  box(x+64,56,3,3,'#fffabe');box(x+58,58,5,3,'#ffdc82');box(x+48,55,6,1,gold);
-  for(let j=0;j<4;j++)line(x+53+j*3,64,x+57+j*3,68,'#e78743');
-  [7,13,19,39,45,51].forEach(k=>wheel(x+k));
-  for(let j=1;j<39;j++)box(x+66+j,57-j/8,1,1+j/4,'rgba(255,226,127,'+(0.48-j/85)+')');
-  for(let k=0;k<12;k++){
-    let cx=x+14-k*5,cy=39-Math.floor(Math.sqrt(k)*6);
-    box(cx,cy,4+rand(5),2+rand(4),'#ef9e8888');box(cx+1,cy,4+rand(5),1,'#ffbc8a');
+
+  // The last view west. City lamps and the bridge are one-pixel details
+  // on the same grid as the carriages. The bay continues beneath the rails.
+  function drawBay(){
+    const dark='#101935',plum='#343562',light='#ffcd7e';
+    const sky=['#182448','#222d59','#30366c','#413e7e','#594b8f','#745597',
+      '#945d98','#b16a95','#e18294','#faa085','#ffc289'];
+    sky.forEach((c,i)=>box(0,i*4,600,5,c));
+    for(let i=0;i<195;i++){
+      const x=rand(600),y=rand(29);
+      box(x,y,1,1,['#7580ac','#bfa4ca','#bdd8ef','#ffddc0'][rand(4)]);
+    }
+    for(const [x,y] of [[100,15],[188,7],[279,12],[319,9],[387,14],[449,7],[504,19],[556,11]]){
+      box(x-1,y,3,1,'#ffdbbb');box(x,y-1,1,3,'#fff5df');
+    }
+    // A disc of light in the centre of the suspension cables.
+    for(const [r,c] of [[25,'#ffd09b13'],[21,'#ffcf9833'],[18,'#ffc76e55'],[15,'#ffcc77'],[14,'#ffe491'],[12,'#fff4c4']])
+      disc(415,21,r,c);
+    for(const [x,y,w] of [[168,13,71],[288,18,34],[370,24,39],[433,17,42],[502,24,55],[563,15,32]]){
+      for(let j=0;j<8;j++)box(x+rand(w)-w/2,y+rand(3)-1,6+rand(16),1,j%3?'#cb86a3':'#efaa9c');
+      box(x-7,y-2,12,1,'#ffcca2');
+    }
+    // Headlands. The far shore is broken up by the last bank of fog.
+    for(let x=0;x<600;x++){
+      const y=Math.floor(36+5*Math.sin(x/33)+2*Math.sin(x/14)+rand(2));
+      box(x,y,1,46-y,'#615284');
+      if(x%3===0)box(x,y,1,1,'#9e6b96');
+    }
+    for(let i=0;i<65;i++)box(rand(600),35+rand(6),10+rand(37),1,'#ffc5ac36');
+    function blocks(start,end,high,far){
+      for(let x=start;x<end;){
+        const w=3+rand(7),y=42-rand(high)-2;
+        const color=far?'#494372':rand(2)?'#2c3058':'#292c50';
+        box(x,y,w,46-y,color);
+        box(x,y,1,46-y,far?'#8d6593':'#6b517a');
+        if(w>5)box(x+2,y-2,w-3,2,color);
+        for(let j=x+2;j<x+w-1;j+=2)for(let k=y+2;k<43;k+=3)
+          if(rand(4)===0)box(j,k,1,1,rand(2)?light:'#f29477');
+        x+=w+rand(2);
+      }
+    }
+    blocks(0,337,14,true);blocks(492,600,12,true);
+    // A tapered peak, rooftop antennas and lit towers along the shoreline.
+    for(let j=0;j<27;j++){
+      const w=Math.floor(j/5);
+      box(301-w,15+j,w+1,1,plum);box(302,15+j,w,1,'#956286');
+    }
+    box(301,12,1,5,plum);box(301,11,1,1,light);
+    blocks(0,321,11,false);blocks(537,600,9,false);
+    box(562,22,7,20,plum);box(561,21,9,3,plum);box(562,20,7,1,light);
+    for(let x=563;x<=567;x+=2)box(x,22,1,3,light);
+    box(0,43,600,2,'#393461');
+    for(let i=0;i<176;i++)box(rand(600),41+rand(3),1+rand(2),1,rand(2)?light:'#ec8465');
+    ['#726390','#524f80','#424e78','#30436a','#26395c'].forEach((c,i)=>box(0,45+i*6,600,6,c));
+    for(let i=0;i<460;i++){
+      const x=rand(600),y=45+rand(26);
+      box(x,y,2+rand(10),1,rand(3)?'#92b5da55':'#29376499');
+    }
+    for(const x of [47,147,252,296,351,413,419,481,518,536,565,592]){
+      for(let y=45;y<69;y+=1+rand(3))
+        box(x+rand(6)-3,y,1+rand(6),1,rand(2)?'#ffc57ac4':'#ff856ec0');
+    }
+    // A low, narrow deck gives the pair of towers most of the sky.
+    const a=351,b=481;
+    function cable(l,r,h){
+      for(let x=l;x<=r;x++){
+        const t=(x-l)/(r-l),y=Math.floor(6+h*4*t*(1-t));
+        if(x%5===0)box(x,y,1,34-y,'#763351');
+        box(x,y,1,2,'#842e44');box(x,y,1,1,'#ff8052');
+        if(x%10===0)box(x,y,1,1,gold);
+      }
+    }
+    // Anchor the outer cables at the shore instead of lifting them
+    // toward imaginary towers beyond the ends of the bridge.
+    for(let j=0;j<=87;j++){
+      const y=6+Math.round(27*(1-(1-j/87)**2));
+      for(const x of [a-j,b+j]){
+        if(j%5===0)box(x,y,1,34-y,'#763351');
+        box(x,y,1,2,'#842e44');box(x,y,1,1,'#ff8052');
+        if(j%10===0)box(x,y,1,1,gold);
+      }
+    }
+    cable(a,b,18);
+    box(262,34,307,3,'#602746');box(262,34,307,1,'#ff784c');
+    for(let x=263;x<=565;x+=5){
+      box(x,33,1,1,gold);
+      box(x+1,36,2,1,'#af4144');
+    }
+    function tower(x){
+      const edge='#622743',red='#db4437',glow='#ff8950';
+      box(x-9,43,19,3,'#30315a');box(x-7,41,15,2,'#622743');
+      for(const y of [7,12,20,29,36]){
+        box(x-5,y,11,3,edge);box(x-5,y,11,1,red);box(x-4,y+1,9,1,'#ac3842');
+      }
+      for(const side of [-1,1]){
+        const p=x+side*5;
+        box(p-2,5,4,37,edge);box(p-1,4,2,37,red);
+        box(p+(side===1?-1:0),6,1,35,glow);
+        box(p-1,3,2,1,light);box(p,2,1,1,'#ff5642');
+        for(let y=12;y<=31;y+=8)box(p-1,y,3,1,'#ff7349');
+        box(p-2,38,4,3,'#b0363f');
+      }
+    }
+    tower(a);tower(b);
+    // Ferry on the right, visible between the semaphore and edge of the phone.
+    box(548,51,18,2,ink);box(550,53,14,1,dark);box(550,48,13,3,'#f3b990');
+    box(554,46,7,2,'#ffe7bd');box(557,44,1,2,ink);
+    for(let j=551;j<563;j+=3)box(j,49,2,1,plum);
+    box(552,55,18,1,'#ed8a77');box(561,56,16,1,'#7c91b3');
+    for(let k=0;k<5;k++){
+      const x=512+k*5,y=[13,10,9,10,13][k];
+      if(k%2)continue;
+      box(x-2,y,2,1,'#fce5c7');box(x+1,y,2,1,'#fce5c7');box(x,y+1,1,1,'#fce5c7');
+    }
+    return ()=>{
+      for(const [x,h] of [[9,24],[25,14],[70,19],[92,10],[574,17],[587,24],[598,11]]){
+        const y=82-h;
+        box(x-1,y,6,h+7,dark);box(x-2,y,8,2,ink);box(x-1,y,5,1,'#8b6279');
+        box(x,y+2,1,h-2,'#2a3054');box(x-1,y+3,6,2,'#3d3552');
+      }
+      for(let i=0;i<34;i++){
+        const x=rand(2)?rand(186):550+rand(50);
+        box(x,83-rand(5),5+rand(14),10,dark);
+      }
+    };
   }
-  function light(x,y){
-    box(x-1,y,3,71-y,ink);box(x-4,y,9,18,ink);box(x-3,y-1,7,1,ink);box(x-5,69,11,2,ink);
-    const c=cleared?'#78f2a9':'#ff634b';
-    disc(x,y+4,2,cleared?'#463545':c);disc(x,y+12,2,cleared?c:'#364856');
-    box(x-1,y+(cleared?11:3),2,1,'#fff3b6');box(x+1,y+19,1,9,'#dfcba3');
-    for(let i=0;i<5;i++)box(x-4,y+18+i*4,3,1,ink);
-  }
-  light(528,32);
-  for(const v of [[12,75],[35,60],[55,50],[132,41],[254,44],[267,68],[282,56],[297,45],[576,59],[595,83],[560,40]])fir(v[0],81,v[1],ink);
-  for(let x=0;x<600;x+=4)if(x<325||x>548)box(x,80-rand(7),5,18,ink);
 }
 
 return {landscape};})();
 const {initMap} = (()=>{
+
+
 // Artwork coordinates are in the same space as the SVG track (1672 × 941).
 // IDs follow the published syllabus. A preview never dispatches a new program.
 const stops = [
@@ -1653,7 +2938,7 @@ function initMap(initialId, isCleared, onOpen, enter, starred, routeGuide) {
     select.value=stop.id;
     shortcuts.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.jump===stop.id)));
     byId('map-place').textContent=stop.city+', '+stop.state;
-    byId('map-note').textContent=stop.note;
+    byId('map-note').textContent=episode(stop.id).title+' · '+stop.note;
     byId('map-id').textContent=stop.id;
     byId('map-title').textContent=stop.name;
     byId('map-objective').textContent=stop.goal;
@@ -1719,12 +3004,12 @@ function initMap(initialId, isCleared, onOpen, enter, starred, routeGuide) {
     if(modal.open)modal.close();
     if(i>=0&&i!==current){
       current=i;
-      enter(stops[current]);
+      enter(stops[current],stops);
     }
     setRoute('#/signal/'+stops[current].id);
   };
   window.addEventListener('hashchange',restoreRoute);
-  enter(stops[current]);
+  enter(stops[current],stops);
   restoreRoute();
 }
 
@@ -2159,6 +3444,8 @@ function inside(panel, mode) {
     element('p','Your edits stay in the browser. A practice star records a completed exercise. A Rattle proof belongs to a particular version of the source.'));
 
   panel.append(
+    note('What does a clue mean?', 'You can try a scene by hand or jump straight to the code. Either route can file a clue. Earn a practice star by solving the code exercise and its follow-up question. Open Casebook to pin a theory or switch to the nine-stop express.'),
+    note('What does the music check?', 'At San Francisco, Play my rule turns six decisions into notes and rests. Another queue can expose a mistake even if these six sound right. Use Check expression to try the wider set of inputs.'),
     diagram('Expression practice','In your browser',['Your expression','Parse and type-check','Compare with the rule'])
       .show(['n < 200','Boolean guard','Find a mismatch']),
     element('p','Write your own expression using the names in the lesson. Practice checks it on the stated inputs. A passing score applies only to those inputs.','guide-detail'));
@@ -2380,6 +3667,579 @@ function compileExpression(source,types,expected,options={}){
 }
 
 return {compileExpression};})();
+const {createPuzzles} = (()=>{
+
+
+
+function createPuzzles({$,el,btn}){
+  let audioTimers=[];
+  function hush(){
+    stopBand();
+    audioTimers.forEach(clearTimeout);
+    audioTimers=[];
+    document.querySelectorAll('.beat-now').forEach(c=>c.classList.remove('beat-now'));
+  }
+
+  const riders=['Nell','Lou','May','Zee','Ira','Kit'];
+  const requests=[1,0,3,4,2,1];
+  // The fictional slate kept the last valid request per car before calling names.
+  const validCar=t=>t>=1&&t<=4;
+  const oldLog=requests.map((t,i)=>validCar(t)&&requests.lastIndexOf(t)===i?'B':'D').join('');
+  const fairLog=requests.map((t,i)=>validCar(t)&&requests.slice(0,i).filter(validCar).length<4?'B':'D').join('');
+  function strip(label,log='',active=-1,compare=''){
+    const row=el('div','punch');
+    row.append(el('span','strip-title',label));
+    requests.forEach((ticket,j)=>{
+      const cell=el('span','punch-cell'+(j===active?' selected':'')+(compare&&log[j]!==compare[j]?' swapped':''));
+      cell.append(el('small','',riders[j]),el('small','request-num',String(ticket)),el('b','',log[j]||'·'));
+      cell.setAttribute('aria-label',riders[j]+', car '+ticket+', '+({B:'board',D:'divert'}[log[j]]||'undecided'));
+      row.append(cell);
+    });
+    return row;
+  }
+  function finale(stage,updateTheory){
+    const v=el('p','verdict-theory');stage.append(v);updateTheory();
+    const rep=el('div','strips');
+    const target=fairLog;
+    const capt=el('p','score','Both strips show four aboard and two diverted. Only Nell and Kit swap places. B plays a cornet note. D leaves a rest.');
+    const playbar=el('div','buttons');
+    for(const [label,log] of [['Old slate',oldLog],['In order',target]]){
+      const row=strip(label,log,-1,log===target?oldLog:target);
+      rep.append(row);
+      const hear=btn('♫ '+label,()=>perform(log,row,capt));
+      playbar.append(hear);
+    }
+    playbar.append(btn('Stop',hush));
+    stage.append(rep,capt,playbar);
+  }
+
+  // Sonify the actual draft on the six riders. This rehearsal is a sample,
+  // not proof or practice credit. Count seats using the player's own decisions.
+  function perform(log,row,caption){
+    hush();
+    caption.querySelector('.sound-status')?.remove();
+    if(!playBand(log)){
+      caption.append(el('span','sound-status',' Sound unavailable. B marks a note, D marks a rest.'));
+    }
+    [...row.querySelectorAll('.punch-cell')].forEach((c,i)=>{
+      audioTimers.push(setTimeout(()=>c.classList.add('beat-now'),35+i*500),setTimeout(()=>c.classList.remove('beat-now'),525+i*500));
+    });
+  }
+  function mountRehearsal(){
+    const area=el('section','rehearsal');
+    const play=btn('♫ Play my rule',rehearse,'listen');
+    const heading=el('div','rehearse-title');
+    heading.append(el('b','','Sound check · Six requests'),play);
+    const score=el('div','strips');
+    const notes=el('p','caption','Try your edit on Nell’s queue. Each board plays a note. Each diversion leaves a rest.');
+    notes.setAttribute('role','status');
+    area.append(heading,score,notes);
+    $('.repairs').after(area);
+    function rehearse(){
+      hush();score.replaceChildren();
+      let b=0,log='',at=0;
+      try{
+        const fn=compileExpression($('#condition').value,{t:'u8',valid:'bool',b:'u32',i:'usize'},'bool');
+        for(const [i,t] of requests.entries()){
+          at=i;
+          const board=fn({t,b,i,valid:t>=1&&t<=4});
+          log+=board?'B':'D';
+          if(board)b++;
+        }
+      }catch(error){
+        notes.textContent='Couldn’t play this draft at '+riders[at]+'. '+error.message;
+        return;
+      }
+      const row=strip('Your rule',log,-1,fairLog);
+      score.append(row);
+      const miss=[...log].findIndex((mark,i)=>fairLog[i]!==mark);
+      const feedback=miss<0?'These six sound right. Check the expression on the other queues too.':
+        miss===1?'Lou boarded with car 0. That second note should be a rest.':
+        miss===5?'Kit finds four seats taken. The last beat belongs to the drums.':
+        riders[miss]+' lost a seat that was open. Listen for a missing note on beat '+(miss+1)+'.';
+      notes.textContent=b+' aboard · '+(requests.length-b)+' diverted. '+feedback;
+      perform(log,row,notes);
+    }
+  }
+  function invalidate(){
+    const area=$('.rehearsal');
+    if(!area)return;
+    hush();
+    area.querySelector('.strips').replaceChildren();
+    area.querySelector('p').textContent='Play the new draft on the six requests. This sample awards no stars.';
+  }
+
+  // Hand simulations never call the lesson grader or change its credit.
+  function begin(scene,stage,finishScene,hasRubbing){
+    hush();
+    const wasReplay=stage.classList.contains('filed');
+    stage.classList.remove('filed');
+    const tip=el('p','instruction',scene.prompt);
+    const puzzle=el('div','puzzle');
+    const choiceRow=el('div','buttons');
+    const response=el('div','response');
+    response.setAttribute('role','status');
+
+    stage.replaceChildren(tip,puzzle,choiceRow,response);
+    switch(scene.n){
+      case 1:{
+        let cars=1;
+        function showLamp(){
+          puzzle.replaceChildren(el('span',cars?'mail-car':'readout',cars?'▣  MAIL':'Track empty'),el('span','sleeper'),
+            el('span','lamp',cars?'1 car':'0 cars'));
+          buttons(['Set red','Set green'],i=>{
+            if(cars&&i)return tell('Stop! The mail car is still on your track. Hold the train.',true);
+            if(!cars&&!i)return tell('The mail car has moved. A red lamp keeps your train waiting.',true);
+            if(!cars)return finishScene();
+            cars=0;tell('The switch crew rolls the mail car clear. Now send your train.');showLamp();
+          });
+        }
+        showLamp();break;
+      }
+      case 2:
+        badges(['A   50 mph','B   50 mph']);
+        selectSlip(['Report 0','Report 50','Report 100'],1,
+          ['A tie doesn’t stop either engine.','','That adds the readings. The announcer wants a single speed.']);
+        break;
+      case 3:
+        badges(['Engine A · 3','Engine B · 8']);
+        selectSlip(['Pull 3','Pull 9','Pull 8'],1,
+          ['Three already fails the second lower bound. Find a fake that got through.','','Eight is both genuine and high enough.']);
+        break;
+      case 4:{
+        let code=0;
+        function dial(){
+          badges([0,1,2,3,4,5,6].map(i=>' '+i+' '),code);
+          puzzle.setAttribute('aria-label','Code '+code);
+          tell('Code '+code+'  →  '+(code<6?'door '+(code+1):'no such door'));
+        }
+        buttons(['−','+','Open door'],i=>{
+          if(i===2){
+            if(code===5)return finishScene();
+            return tell(code===6?'Six doors leave no code 6. Step back once.':'That opens door '+(code+1)+'. Your bag is behind door 6.',true);
+          }
+          code=(code+(i?1:6))%7;dial();
+        });
+        dial();break;
+      }
+      case 5:
+        series([
+          [['Ticket 0'],0,'Here zero buys the first seat.','Seat 1. One more valid stub is waiting.'],
+          [['Ticket 5'],0,'There are six codes including zero.','Seat 6. The relief clerk reaches for another.'],
+          [['Ticket 6'],1,'The punch would print seat 7. There are only six seats.']
+        ],['Punch','To desk']);break;
+      case 6:
+        badges(['Press car  +1','Limit 255']);
+        selectSlip(['253 cars','254 cars','255 cars'],1,
+          ['That works, but a longer train can take it. Save this train for a two-car pickup.','','Coupling here would require the counter to show 256.']);
+        break;
+      case 7:
+        series([
+          [['Siding · 1 car'],1,'The press car is still attached.','The hook comes around for a second pass.'],
+          [['Siding · 0 cars'],0,'There’s nothing to tug. Subtracting again would take you below zero.']
+        ],['Hold','Uncouple']);break;
+      case 8:{
+        let each=0;
+        function loadWagons(){
+          const ws=[1,2,3,4].map(i=>{
+            const w=el('span','wagon');
+            for(let j=0;j<each;j++)w.append(el('i','crate'));
+            w.setAttribute('aria-label','Wagon '+i+' holds '+each);return w;
+          });
+          puzzle.replaceChildren(...ws,el('span','readout',(14-4*each)+' left'));
+        }
+        buttons(['+ 1 per wagon','Seal load'],i=>{
+          if(i===1)return each===3?finishScene():tell('There are at least four crates left. Add another layer.',true);
+          if(each===3)return tell('Two crates won’t make a full layer. Leave them on the dock.',true);
+          each++;loadWagons();tell(each+' in each wagon · '+(14-4*each)+' left over');
+        });
+        loadWagons();break;
+      }
+      case 9:
+        badges(['8','5','3','1']);
+        selectSlip(['Slot 0','Slot 1','Slot 3','Slot 8'],0,
+          ['','Slot 1 sends you to platform 5.','Slot 3 is the last slot. It points to platform 1.','Eight is a platform number. The board only has four slots.']);
+        break;
+      case 10:
+        series([
+          [['Reel A · 255'],0,'The display can still show 255 exactly.','The last number that fits. Try the next one.'],
+          [['Reel B · 256'],1,'A byte has no room for 256. Keep the reading intact.']
+        ],['Show','Divert']);break;
+      case 11:
+        badges(['Ticket 0','CANCELED','Receipt 0']);
+        selectSlip(['Spend','Leave on desk','Refund'],2,
+          ['The till prints 0, but you sold a ride to someone who canceled.','The receipt might look right. Who took ownership of the ticket?','']);
+        break;
+      case 12:{
+        const readers=[];
+        function slate(){
+          badges(['Slate 9',...['A','B'].map(k=>k+' · '+(readers.includes(k)?'9':'?'))]);
+        }
+        buttons(['A reads','Wipe','B reads'],i=>{
+          if(i===1)return readers.length===2?finishScene():tell('An inspector still needs the original value. Finish the shared reads first.',true);
+          const who=i?'B':'A';
+          if(readers.includes(who))return tell(who+' has a copy. Check the other inspector.');
+          readers.push(who);slate();tell(readers.length===2?'Both have a copy. The slate is free.':who+' has finished. The other inspector is still reading.');
+        });
+        slate();break;
+      }
+      case 13:
+        badges(['Work order · 1 repair']);
+        selectSlip(['4 → 4','3 → 5','11 → 12','12 → 13'],2,
+          ['Same count. No work recorded.','Two repairs on a one-repair bill.','','The caller has to start below twelve.']);break;
+      case 14:
+        series([
+          [['11 aboard','Nell'],0,'There’s still one chair.','Nell sits down. One more passenger asks to come in.'],
+          [['12 aboard','Late arrival'],1,'Twelve is fine. Thirteen would break the seal.']
+        ],['Board','Wait']);break;
+      case 15:
+        series([
+          [['x = 3','y = 7'],0,'Three is less than seven. Try the left track.','Left stamped. Follow the other ordering.'],
+          [['x = 7','y = 3'],1,'Seven is greater. Check the other branch.','Right stamped. Which stamp covers a tie?'],
+          [['x = 5','y = 5'],1,'Equal isn’t less. The right track covers ties.']
+        ],['Left · true','Right · false']);break;
+      case 16:{
+        let round=0;
+        const showLoad=()=>badges(round?['255 ÷ 2','255 ÷ 2']:['1 ÷ 2','1 ÷ 2']);
+        showLoad();
+        buttons(['0 crates','1 crate'],i=>{
+          if(i===1)return tell('That’s what you get if you add first. Round each half down before combining.',true);
+          round=1;showLoad();tell('Zero from each. Now try the largest pair.');
+          selectSlip(['255','254','256'],1,['Each half rounds down to 127.','','A rounded-down half can never exceed 127.']);
+        });
+        break;
+      }
+      case 17:{
+        let i=0;
+        const cars=[1,0,1];
+        function walk(){
+          badges(cars.map((v,j)=>j>i?'?':v?'Lit · 1':'Dark · 0'),i);
+          buttons(['0','1','2','3'],j=>{
+            const wanted=cars.slice(0,i+1).reduce((a,b)=>a+b,0);
+            if(j!==wanted)return tell('Count only the lit cars up through the highlighted car. Leave the covered ones alone.',true);
+            if(++i===cars.length)return finishScene();
+            tell('After '+i+' inspected · '+j+' occupied. Now include the next car.');walk();
+          });
+        }
+        walk();break;
+      }
+      case 18:{
+        let cars=[1,1,0],i=0;
+        function search(){
+          badges([...cars.map((v,j)=>j+' · '+(v?'Full':'Free')),'End'],i);
+          buttons(['Step','Stop here'],j=>{
+            const done=i===cars.length;
+            if(j===0){
+              if(done)return tell('You’ve reached the end. There is no next car.',true);
+              if(!cars[i])return tell('Here’s a vacancy. Don’t walk past it.',true);
+              i++;tell((cars.length-i)+' left to check.');return search();
+            }
+            if(!done&&cars[i])return tell('Still occupied. Take one step.',true);
+            if(done)return finishScene();
+            cars=[1,1,1];i=0;tell('Found index 2. Try again with a completely full train.');search();
+          });
+        }
+        search();break;
+      }
+      case 19:{
+        badges(['Ticket 0','Tickets 1–4 only']);
+        buttons(['Slot 0','To desk'],j=>{
+          if(!j)return tell('Ticket 0 is invalid here. Subtracting one would go below zero.',true);
+          tell('Ticket 1 arrives. Which slot does it need?');
+          badges(['Ticket 1','Board · 8  5  3  1']);
+          buttons(['Slot 0','Slot 1','Slot 4'],k=>{
+            if(k!==0)return tell('Subtract one from the ticket number. The first slot is zero.',true);
+            badges(['Slot 0','Board · 8  5  3  1']);
+            tell(hasRubbing?'Your Amarillo rubbing is a match. Pick the track.':'Follow the first entry in the board.');
+            selectSlip(['Track 1','Track 5','Track 8'],2,['That’s the last entry.','That’s the second entry.','']);
+          });
+        });
+        break;
+      }
+      case 20: boarding();break;
+    }
+    if(wasReplay)choiceRow.firstElementChild?.focus({preventScroll:true});
+
+    function tell(text,error=false){
+      response.classList.toggle('miss',error);response.textContent=text;
+    }
+    function buttons(labels,select){
+      const here=stage.contains(document.activeElement);
+      choiceRow.replaceChildren(...labels.map((label,i)=>btn(label,()=>select(i),'control')));
+      if(here)choiceRow.firstElementChild.focus({preventScroll:true});
+    }
+    function badges(labels,active=-1){
+      puzzle.replaceChildren(...labels.map((s,i)=>el('span','readout'+(i===active?' selected':''),s)));
+    }
+    function selectSlip(labels,winner,why){
+      buttons(labels,i=>i===winner?finishScene():tell(why[i],true));
+    }
+    function series(steps,labels){
+      let i=0;
+      function draw(){
+        const [v,ok,why,after]=steps[i];
+        badges(v);
+        buttons(labels,j=>{
+          if(j!==ok){tell(why,true);return;}
+          if(++i===steps.length)return finishScene();
+          tell(after);draw();
+        });
+      }
+      draw();
+    }
+    function boarding(){
+      let log='',boarded=0;
+      const display=el('div','strips');
+      puzzle.replaceChildren(display);
+      function draw(){
+        const i=log.length,t=requests[i],left=4-boarded;
+        display.replaceChildren(strip('Your turn',log,i));
+        const now=el('div','now',riders[i]+'  ·  Car '+t+'  ·  '+left+(left===1?' seat':' seats')+' left');
+        display.append(now);
+        buttons(['Board','Divert'],j=>{
+          const legal=t>=1&&t<=4;
+          if(j===0&&!legal)return tell('There is no car 0 on this train. Send Lou to the desk.',true);
+          if(j===0&&!left)return tell('Kit has a valid request. Count the seats left before you let him board.',true);
+          if(j===1&&legal&&left)return tell(riders[i]+' has a valid request and a seat is open. Honor the order.',true);
+          if(!j)boarded++;
+          log+=j?'D':'B';
+          if(log.length===requests.length){finishScene();return;}
+          tell(j?'Invalid car. No seat used.':riders[i]+' takes seat '+boarded+'.');draw();
+        });
+      }
+      draw();
+    }
+  }
+  return {begin,finale,mountRehearsal,invalidate,hush};
+}
+
+return {createPuzzles};})();
+const {createStory} = (()=>{
+
+
+
+
+// No story interaction can write to lesson drafts, stars or clearance.
+function createStory({$,node,stationId,starred}){
+  let scene,stage,routeStops;
+  const storyKey='first-in-line:1:'+location.pathname;
+  const express=[1,3,6,9,11,12,17,19,20];
+  const chapters=['The missing solo','Cargo for the coast','The paper trail','Six beats to midnight'];
+  const speakers={nell:'Nell · Cornet',kit:'Kit · Drums',ada:'Ada · Chief clerk',bo:'Bo · Engineer'};
+  const theories=['Bad ticket','No seats left','Skipped in line'];
+  const conclusions=[
+    'The 0 belonged to the second person. Nell asked for car 1.',
+    'There were four empty seats when Nell came up. Kit was the one who arrived too late.',
+    'You called it. The first person lost her place when the last one asked for the same car.'
+  ];
+  const byStop=n=>routeStops[n-1];
+  const actIndex=n=>n<=5?0:n<=10?1:n<=15?2:3;
+  const acts=n=>['I','II','III','IV'][actIndex(n)]+' · '+chapters[actIndex(n)];
+  const nextTown=n=>book.express?express.find(i=>i>n):n<20?n+1:null;
+  const el=(tag,cls='',txt)=>node(tag,txt,cls);
+  function btn(text,fn,cls=''){
+    const b=el('button',cls,text);
+    b.type='button';b.onclick=fn;return b;
+  }
+  function jumpTo(n){
+    if($('#casebook').open)$('#casebook').close();
+    if(n===scene.n){window.scrollTo(0,0);return;}
+    location.hash='#/signal/'+stationId(n);
+  }
+  const puzzles=createPuzzles({$,el,btn});
+  const book={found:[],express:false,theory:null};
+  const pending={};
+  function close(){
+    puzzles.hush();
+    if($('#casebook').open)$('#casebook').close();
+  }
+
+  // Merge clues with the latest copy, including stars earned before this
+  // version of the route. Storage may be disabled for standalone files.
+  function syncBook(changes={}){
+    let saved;
+    try{saved=JSON.parse(localStorage.getItem(storyKey));}catch{}
+    const prior=Array.isArray(saved?.found)?saved.found.filter(n=>Number.isInteger(n)&&n>=1&&n<=20):[];
+    const practiced=routeStops.filter(s=>starred(s.id)).map(s=>Number(s.id));
+    const found=[...new Set([...prior,...book.found,...practiced])];
+    if(saved&&typeof saved==='object'){
+      book.express=saved.express===true;
+      book.theory=theories.includes(saved.theory)?saved.theory:null;
+    }
+    // A full store can still return an old route or theory. Keep the
+    // player's newer choices until a write has actually succeeded.
+    Object.assign(pending,changes);
+    Object.assign(book,{found},pending);
+    if(Object.keys(pending).length||found.some(n=>!prior.includes(n))){
+      try{
+        localStorage.setItem(storyKey,JSON.stringify(book));
+        for(const key of Object.keys(pending))delete pending[key];
+      }catch{}
+    }
+  }
+  function addClue(n){
+    if(!book.found.includes(n)){
+      book.found.push(n);
+      syncBook();
+    }
+    $('.note-open').textContent='Casebook · '+book.found.length+'/20';
+  }
+  function setNext(button){
+    const following=nextTown(scene.n);
+    button.textContent=following?'On to '+byStop(following).city+' →':'Open casebook';
+    button.onclick=()=>following?jumpTo(following):showBook();
+  }
+  function complete(){
+    finishScene(false);
+    const line=el('div','story-receipt');
+    line.append(el('b','',byStop(scene.n).city+' · '+scene.title),el('p','',scene.clue));
+    if(scene.n===20)line.append(btn('Hear the two strips ↑',()=>$('#story').scrollIntoView({block:'start'})));
+    const next=el('button','story-next');
+    setNext(next);
+    $('#result').append(line,next);
+    next.focus({preventScroll:true});
+    $('#result').scrollIntoView({block:'nearest'});
+  }
+  function showBook(){
+    puzzles.hush();
+    const d=$('#casebook');
+    const head=el('div','dialogHead');
+    const h=el('h2','','First in Line');h.id='book-title';
+    const close=btn('✕',()=>d.close());close.setAttribute('aria-label','Close casebook');
+    head.append(h,close);
+    const body=el('div','book-body');
+    const intro=el('p','','Nell was first in line for the Night Express. Four rode, two stayed behind. The band plays again on Saturday. Can you find out why she lost her seat by then?');
+    const sub=el('p','explain','Try the scene by hand or solve the Rattle lesson to collect its clue. Only completed lessons earn practice stars. Jump to any stop.');
+    const routes=el('div','book-row');
+    const schedule=el('p','explain');
+    function setTour(flag){
+      if(book.express!==flag){syncBook({express:flag});renderRide();}
+      $('.mode').textContent=flag?'9-stop express ▾':'All 20 stops ▾';
+      for(const [i,b] of [...routes.children].entries())b.setAttribute('aria-pressed',String(!!i===flag));
+      schedule.textContent=flag?'Use the express button below the scene · '+express.map(stationId).join(' → '):'All twenty cities in order. The map and arrow buttons always visit every stop.';
+      for(const b of d.querySelectorAll('[data-town]'))b.classList.toggle('through',flag&&!express.includes(Number(b.dataset.town)));
+    }
+    routes.append(btn('All 20 stops',()=>setTour(false)),btn('9-stop express',()=>setTour(true)));
+    const pins=el('div','book-row');
+    const feedback=el('p','explain');
+    function pin(t){
+      if(book.theory!==t){syncBook({theory:t});renderRide();}
+      for(const b of pins.children)b.setAttribute('aria-pressed',String(b.textContent===t));
+      feedback.textContent=book.found.includes(20)&&t?conclusions[theories.indexOf(t)]:
+        t?'Pinned for San Francisco. You can change your mind.':'What happened to Nell? Pin a hunch for the final replay.';
+      if(scene.n===20&&book.found.includes(20))updateTheory();
+    }
+    for(const t of theories)pins.append(btn(t,()=>pin(t)));
+    pin(book.theory);
+    body.append(intro,sub,el('h3','','Your route'),routes,schedule,el('h3','','Your theory'),pins,feedback);
+    for(const {id,city,name} of routeStops){
+      const n=Number(id);
+      if(n===1||actIndex(n)!==actIndex(n-1))body.append(el('h3','book-act',acts(n)));
+      const found=book.found.includes(n);
+      const row=btn('',()=>jumpTo(n),'book-stop');
+      row.dataset.town=n;
+      if(n===scene.n)row.setAttribute('aria-current','step');
+      row.append(el('b','',id+'  '+city),el('span','',episode(id).title),el('span','',starred(id)?'★ Practiced':found?'Clue filed':'Visit →'));
+      body.append(row);
+      if(found)body.append(el('p','book-clue',episode(id).clue));
+      row.title=name;
+    }
+    d.replaceChildren(head,body);
+    setTour(book.express);
+    d.showModal();d.scrollTop=0;
+    d.onclose=()=>{
+      if(document.activeElement===document.body&&scene.n===Number(d.querySelector('[aria-current=step]')?.dataset.town))
+        $('.note-open').focus({preventScroll:true});
+    };
+  }
+  function goCode(){
+    puzzles.hush();
+    $('#condition').focus({preventScroll:true});
+    $(window.innerWidth<891?'.workspace':'.desk').scrollIntoView({block:'start'});
+  }
+  function renderRide(){
+    const {n}=scene;
+    const bar=$('.story-travel');
+    const next=nextTown(n);
+    const resultNext=$('.story-next');
+    if(resultNext)setNext(resultNext);
+    bar.replaceChildren(btn(starred(stationId(n))?'Review Rattle ↓':'Solve in Rattle ↓',goCode,'to-code'));
+    if([3,5,12].includes(n)&&!book.theory)bar.append(btn('Pin a theory',showBook));
+    if(next)bar.append(btn((book.express?'Express to ':'Ride to ')+byStop(next).city+' →',()=>jumpTo(next),'ride-on'));
+    else bar.append(btn('Review case',showBook));
+  }
+  function enter(stop,stops){
+    close();
+    routeStops=stops;
+    syncBook();
+    const n=Number(stop.id);
+    scene={n,...episode(stop.id)};
+    const {title,who,quote,task}=scene;
+    const root=$('#story');
+    root.hidden=false;
+    document.title=title+' · '+stop.city+' · The Frontier Train';
+    $('.sign h1').textContent=title;
+    $('.eyebrow').textContent='Stop '+stop.id+' · '+stop.city+', '+stop.state;
+    const header=el('div','case-strip');
+    const name=el('div','case-name','First in Line');
+    name.append(el('span','act-label','Act '+acts(n)));
+    const tools=el('div','case-tools');
+    const mode=btn(book.express?'9-stop express ▾':'All 20 stops ▾',showBook,'mode');
+    const ledger=btn('Casebook · '+book.found.length+'/20',showBook,'note-open');
+    for(const button of [mode,ledger]){
+      button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','casebook');
+    }
+    tools.append(mode,ledger);
+    header.append(name,tools);
+    const spread=el('div','spread');
+    const ticket=el('section','telegram');
+    const stamp=el('div','portrait');
+    // All paths come from the four local sprite patterns.
+    stamp.innerHTML=portrait(who);
+    const copy=el('div','wire-copy');
+    copy.append(el('div','sender',speakers[who]),el('p','voice',quote));
+    ticket.append(stamp,copy);
+    stage=el('div','action');
+    spread.append(ticket,stage);
+    const bottom=el('div','story-foot');
+    const subject=el('div','assignment');
+    subject.append(el('b','',stop.name),el('span','',task));
+    bottom.append(subject,el('div','story-travel'));
+    root.replaceChildren(header,spread,bottom);
+    if(n===20)puzzles.mountRehearsal();
+    root.setAttribute('aria-label','First in Line · '+title);
+    if(book.found.includes(n))finishScene(false);
+    else {beginPuzzle();renderRide();}
+  }
+  function beginPuzzle(){
+    puzzles.begin(scene,stage,finishScene,book.found.includes(9));
+  }
+  function updateTheory(){
+    const t=$('.verdict-theory');
+    if(t)t.textContent=book.theory?'Your theory · '+book.theory+'. '+conclusions[theories.indexOf(book.theory)]:'The 0 belonged to the second person. Nell held a valid ticket and four seats were open.';
+  }
+  function finishScene(focus=true){
+    const {n,clue}=scene;
+    puzzles.hush();addClue(n);
+    stage.classList.add('filed');
+    const tag=el('div','file-tag','Clue filed · '+byStop(n).city);
+    const replay=btn('↺ Replay',beginPuzzle,'replay');
+    tag.append(replay);
+    const lead=el('p','clue',clue);
+    lead.tabIndex=-1;
+    stage.replaceChildren(tag,lead);
+    if(n===20)puzzles.finale(stage,updateTheory);
+    if(n===1&&!starred('01'))stage.append(el('p','score','Solve the rule below to earn a practice star, or ride on for the next clue.'));
+    if(n===8)stage.append(el('div','cargo-ledger','4 wagons  ×  3 crates   +   2 on the dock  =  14'));
+    if(n===9)stage.append(el('div','cargo-ledger','AMARILLO   /   8    5    3    1'));
+    if(n===17)stage.append(el('div','cargo-ledger','101   →   2 occupied      ·      0011   →   2 occupied'));
+    renderRide();
+    if(focus)lead.focus({preventScroll:true});
+  }
+  return {enter,close,complete,invalidate:puzzles.invalidate};
+}
+
+return {createStory};})();
 const {lessonMode,checkExpression,expressionInfo} = (()=>{
 
 
@@ -2692,7 +4552,7 @@ const {mountPractice} = (()=>{
 // Typed expressions and structural repairs have separate graders. Neither
 // can select a compiled build or issue a proof verdict.
 function mountPractice(item,ui){
-  const {$,node,icon,listing,section,show,log,comparisons,lessonMode,checkExpression,expressionInfo,saved,save,earn,runRust,travel}=ui;
+  const {$,node,icon,listing,section,show,log,comparisons,lessonMode,checkExpression,expressionInfo,saved,save,earn,runRust,story}=ui;
   const {id,cases,choices}=item;
   const info=lessonMode(id)==='expression'?expressionInfo(id):null;
   const proofFile=({'15':'Lib.antt','17':'Invariants.antt'})[id];
@@ -2778,10 +4638,7 @@ function mountPractice(item,ui){
         }
         $('.info').close();earn();
         log('ok','★ Practice complete · '+cases.length+' / '+cases.length+' cases',item.why);
-        const next=node('button',id==='20'?'Review the route':'Next station →');
-        next.onclick=()=>id==='20'?$('#map-open').click():travel(1);
-        $('#result').append(next);next.focus({preventScroll:true});
-        $('#result').scrollIntoView({block:'nearest'});
+        story.complete();
       };
       return b;
     });
@@ -2798,6 +4655,7 @@ function mountPractice(item,ui){
   }
   function edit(text,persist=true){
     if(field.value!==text)field.value=text;
+    if(id==='20')story.invalidate();
     field.style.width=Math.max(10,Math.min(40,text.length+2))+'ch';
     const index=match();
     select.selectedIndex=index;
@@ -2875,6 +4733,7 @@ function mountPractice(item,ui){
 }
 
 return {mountPractice};})();
+
 
 
 
@@ -2968,7 +4827,8 @@ function log(state,headline,body){
 const manifestHash=$('meta[name="lesson-sha256"]').content;
 const routeHash=$('meta[name="route-sha256"]').content;
 const template=$('.desk').cloneNode(true);
-const panorama=$('canvas');
+const panorama=$('.scene canvas');
+const story=createStory({$,node,stationId,starred});
 const unsaved=new Map();
 let course,dallas,currentId,key,saved;
 
@@ -3030,7 +4890,7 @@ function progress(){
   $('#lamps').replaceChildren(...lamps);
   $('#progress').textContent='★ '+stars+' / 20'+(isCleared('06')?' · 06 cleared':'');
   $('#destination').textContent=stars===20?'★ All 20 practiced':(starred(currentId)?'★ Practiced':'Station '+currentId+' / 20');
-  landscape(panorama,isCleared(currentId));
+  landscape(panorama,isCleared(currentId),Number(currentId));
 }
 function travel(step){location.hash='#/signal/'+stationId(Number(currentId)+step);}
 function earn(){
@@ -3256,6 +5116,7 @@ function launch(lesson){
     const extra=node('button','Try two cars →');
     extra.onclick=()=>show('Two more cars',node('p',lesson.transfer.question),section('Check your reasoning',lesson.transfer.answer));
     $('#result').append(extra);
+    story.complete();
   }
   function quiz(practice=false){
     const q=lesson.completion;
@@ -3470,7 +5331,7 @@ function runRust(id,index){
   }
   return rustModule.exports.run(Number(id),index);
 }
-function enter(stop){
+function enter(stop,stops){
   const travelling=!!activeLesson;
   activeLesson?.dispose();
   if($('.info').open)$('.info').close();
@@ -3479,9 +5340,6 @@ function enter(stop){
   key=draftKey(stop.id);
   saved=loadDraft(key);
   for(const panel of ['py','rs','ts'])saved[panel]=saved[panel]===true;
-  document.title=stop.name+' · '+stop.city+' · The Frontier Train';
-  $('.eyebrow').replaceChildren('Lesson '+stop.id,node('span','/ 20'),' · '+stop.city+', '+stop.state);
-  $('h1').textContent=stop.name;
   $('#source').disabled=false;
   $('#verdict').className='caption';
   $('#guide').disabled=false;
@@ -3492,9 +5350,10 @@ function enter(stop){
   $('#prev-station').onclick=()=>travel(-1);
   $('#next-station').onclick=()=>travel(1);
   activeLesson=stop.id==='06'?launch(dallas):mountPractice(course.lessons[stop.id],{
-    $,node,icon,listing,section,show,log,comparisons,lessonMode,checkExpression,expressionInfo,saved,save,earn,runRust,travel
+    $,node,icon,listing,section,show,log,comparisons,lessonMode,checkExpression,expressionInfo,saved,save,earn,runRust,story
   });
   progress();
+  story.enter(stop,stops);
   $('#loading').hidden=true;
   for(const sel of ['.desk','footer','.travel'])$(sel).hidden=false;
   if(travelling)$('h1').focus({preventScroll:true});
@@ -3515,6 +5374,7 @@ function openGuide(page,id){
   location.hash='#/guide/'+(page==='station'?id:page);
 }
 function routeGuide(hash){
+  story.close();
   const token=guideRoute.exec(hash)?.[1];
   if(!token&&guide.hidden)return false;
   if(token&&guide.hidden){
@@ -3524,7 +5384,7 @@ function routeGuide(hash){
     activeLesson?.onOpen?.();
     if($('.info').open)$('.info').close();
   }
-  for(const selector of ['.navbar','.scene','.desk','.travel','footer'])$(selector).hidden=!!token;
+  for(const selector of ['.navbar','.scene','#story','.desk','.travel','footer'])$(selector).hidden=!!token;
   if(!token){
     guide.hidden=true;
     guide.replaceChildren();
@@ -3547,7 +5407,8 @@ function routeGuide(hash){
   return true;
 }
 
-landscape(panorama,false);
+const initialRoute=/^#\/(?:signal|map|guide)\/(0[1-9]|1[0-9]|20)$/.exec(location.hash);
+landscape(panorama,false,Number(initialRoute?.[1]??'01'));
 Promise.all([verified('lesson.json',manifestHash),verified('route.json',routeHash)]).then(([pilot,route])=>{
   dallas=JSON.parse(pilot);
   course=JSON.parse(route);
@@ -3556,7 +5417,7 @@ Promise.all([verified('lesson.json',manifestHash),verified('route.json',routeHas
   const ref=guideRoute.exec(location.hash)?.[1];
   const first=requested?.[1]??(ref&&restoredId('guideHome')||(/^\d/.test(ref)?ref:'01'));
   if(!requested&&!ref)try{history.replaceState(null,'','#/signal/'+first);}catch{}
-  initMap(first,isCleared,()=>activeLesson?.onOpen?.(),enter,starred,routeGuide);
+  initMap(first,isCleared,()=>{story.close();activeLesson?.onOpen?.();},enter,starred,routeGuide);
 }).catch(e=>{
   $('#loading').textContent='Lesson unavailable. '+e.message+' Use the local preview server or the standalone build.';
 });

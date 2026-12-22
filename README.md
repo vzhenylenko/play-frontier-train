@@ -4,6 +4,12 @@
 
 Ride west from New Orleans through Denver to San Francisco. Each of the 20 stations teaches one idea from Rattle, from testing a signal to explaining why a loop finishes.
 
+## First in Line
+
+Nell was first in line. Her cornet made the Night Express. She didn’t. Find out what happened before the band plays again in San Francisco.
+
+Try a puzzle by hand or solve the Rattle lesson at each station to collect a clue. Open the **Casebook** to pin a theory or switch to the nine-stop express. Watch the river give way to the prairie, moonlit mountains, desert and bay. At the last stop, listen to two different versions of the same six ticket requests.
+
 ## Try a lesson
 
 - In [New Orleans](https://vzhenylenko.github.io/play-frontier-train/#/signal/01), type `!(n > 0)` and press Enter. Solve the follow-up question to earn a practice star.
@@ -18,7 +24,7 @@ Fifteen stations accept original expressions in a [limited practice language](ht
 
 Dallas has four reviewed Rattle builds. The compiler rejects `n < 256` for overflow. The other three have runnable programs. Try `n < 254` to see why a safe condition can still block the wrong train. Both `n < 255` and `n <= 254` pass **Test all 256**. Answer the follow-up question to clear the station.
 
-The browser runs those prebuilt programs and cannot compile arbitrary Rattle code. Drafts, practice stars and clearance stay in your browser.
+The browser runs those prebuilt programs and cannot compile arbitrary Rattle code. Drafts, practice stars, clearance and your casebook stay in your browser. Solving a puzzle by hand only records a clue.
 
 ## Check the release
 
